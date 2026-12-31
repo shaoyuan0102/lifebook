@@ -844,12 +844,8 @@
             <div class="flex items-center justify-between gap-2 pt-1">
               <select id="journal-category-select" class="paper-input py-2 px-3 text-[12px] w-auto">
                 <option value="札記">札記</option>
-                <option value="誦經">誦經</option>
-                <option value="瑜珈">瑜珈</option>
-                <option value="樂器">樂器</option>
-                <option value="心靈">心靈</option>
+                <option value="功課">功課</option>
                 <option value="生活">生活</option>
-                <option value="靈感">靈感</option>
                 <option value="感恩">感恩</option>
               </select>
               <button type="button" onclick="saveJournalEntry()" class="btn-primary px-5 py-2 text-[12px]">儲存紀錄</button>
@@ -2138,6 +2134,12 @@
 
     // ---------- 每日功課 (Checkable List) ----------
     const PRACTICE_ITEMS = ['誦經', '瑜珈', '鼓笛', '運動'];
+    const PRACTICE_CATEGORY_MAP = {
+      '誦經': '誦經',
+      '瑜珈': '瑜珈',
+      '鼓笛': '樂器',
+      '運動': '生活'
+    };
 
     function renderPracticeCheckins() {
       const wrap = document.getElementById('practice-checkin-list');
@@ -2175,13 +2177,29 @@
       const idx = list.indexOf(item);
       if (idx >= 0) {
         list.splice(idx, 1);
+        // 取消勾選時，同步移除當天自動產生的打卡日誌紀錄（保留手動撰寫或誦經計數紀錄）
+        appState.journal = appState.journal.filter(j => !(j.date === today && j.practiceItem === item));
       } else {
         list.push(item);
-        showToast(`已完成每日功課：${item}`);
+        // 完成打卡時，自動新增一筆至今日日誌
+        appState.journal.unshift({
+          id: 'j_prac_' + Date.now(),
+          date: today,
+          time: nowTime(),
+          type: '文字',
+          category: PRACTICE_CATEGORY_MAP[item] || '生活',
+          text: `完成每日功課：${item}。`,
+          photo: '',
+          audio: '',
+          practiceItem: item
+        });
+        showToast(`已完成每日功課：${item}（已自動寫入日誌）`);
       }
       appState.mindfulCheckins[today] = list;
       await saveState();
       renderPracticeCheckins();
+      renderJournal();
+      renderHomeStats();
     }
 
     // ---------- Journal & Diet Composer ----------
@@ -2285,7 +2303,7 @@
 
     function renderJournal() {
       if (!journalSelectedDate) journalSelectedDate = todayISO();
-      const cats = ['全部', '札記', '照片', '飲食', '行程', '閱讀', '誦經', '瑜珈', '樂器', '心靈', '生活', '靈感', '感恩'];
+      const cats = ['全部', '札記', '飲食', '行程', '閱讀', '功課', '照片'];
       const pillBox = document.getElementById('journal-filter-pills');
       if (pillBox) {
         pillBox.innerHTML = cats.map(c => {
@@ -2295,7 +2313,7 @@
             style="background-color: ${active ? 'var(--primary)' : 'var(--surface)'}; color: ${active ? 'var(--primary-ink)' : 'var(--text-secondary)'}; border: 1px solid ${active ? 'var(--primary)' : 'var(--border-strong)'};">${c}</button>`;
         }).join('');
       }
-
+      if (!cats.includes(journalFilter)) journalFilter = '全部';
       const items = [];
       appState.journal.forEach(j => {
         if (j.date !== journalSelectedDate) return;
@@ -2357,15 +2375,15 @@
           raw: n
         });
       });
-
-      items.sort((a, b) => (b.time || '00:00').localeCompare(a.time || '00:00'));
-
+      const practiceCats = ['誦經', '瑜珈', '樂器', '鼓笛', '運動', '心靈', '功課'];
       const list = items.filter(it => {
         if (journalFilter === '全部') return true;
         if (journalFilter === '照片') return (it.kind === 'journal' || it.kind === 'diet') && (Boolean(it.photo) || it.raw.type === '照片');
         if (journalFilter === '飲食') return it.kind === 'diet';
         if (journalFilter === '行程') return it.kind === 'todo';
         if (journalFilter === '閱讀') return it.kind === 'reading';
+        if (journalFilter === '功課') return it.kind === 'journal' && (practiceCats.includes(it.raw.category) || Boolean(it.raw.practiceItem));
+        if (journalFilter === '札記') return it.kind === 'journal' && !(practiceCats.includes(it.raw.category) || Boolean(it.raw.practiceItem));
         return it.kind === 'journal' && (it.raw.category === journalFilter || it.raw.type === journalFilter);
       });
 
@@ -3411,3 +3429,4 @@
     });
   </script>
 </body>
+</html>
