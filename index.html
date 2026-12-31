@@ -757,7 +757,10 @@
             <h2 class="font-serif-tc text-[14px] font-semibold tracking-[0.08em]" style="color: var(--text-secondary);">
               每日功課
             </h2>
-            <span id="practice-checkin-count" class="text-[11px] tabular-nums" style="color: var(--text-muted);">已完成 0/4</span>
+            <div class="flex items-center gap-2.5">
+              <span id="practice-checkin-count" class="text-[11px] tabular-nums" style="color: var(--text-muted);">已完成 0/4</span>
+              <button type="button" onclick="openPracticeEditModal()" class="text-[11px] underline hover:opacity-75" style="color: var(--primary);">編輯</button>
+            </div>
           </div>
           <div id="practice-checkin-list" class="paper-card divide-y overflow-hidden" style="border-color: var(--border);"></div>
         </div>
@@ -1581,7 +1584,7 @@
         <button type="button" onclick="closeModal('modal-todo-edit')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--text-muted);">✕</button>
       </div>
       <input id="edit-todo-id" type="hidden" />
-      <input id="edit-todo-text" type="text" placeholder="行程內容" class="paper-input" />
+      <input id="edit-todo-text" type="text" placeholder="行程內容…" class="paper-input" />
       <div class="grid grid-cols-3 gap-2">
         <input id="edit-todo-date" type="date" class="paper-input px-2 tabular-nums" />
         <input id="edit-todo-time" type="time" class="paper-input px-2 tabular-nums" />
@@ -1593,6 +1596,33 @@
       <div class="flex gap-2 pt-1">
         <button type="button" onclick="saveEditedTodo()" class="btn-primary flex-1 py-2.5 text-[13px]">儲存修改</button>
         <button type="button" onclick="closeModal('modal-todo-edit')" class="btn-ghost px-4 py-2.5 text-[13px]">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: 編輯每日功課 ==================== -->
+  <div id="modal-practice-edit" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-practice-edit')">
+    <div class="modal-sheet space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-tc text-[18px] font-semibold" style="color: var(--text);">編輯每日功課</h3>
+          <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">自訂屬於你的每日打卡項目（僅存於本機）</p>
+        </div>
+        <button type="button" onclick="closeModal('modal-practice-edit')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--text-muted);">✕</button>
+      </div>
+
+      <div id="practice-edit-list" class="space-y-2 max-h-60 overflow-y-auto pr-0.5"></div>
+
+      <div class="flex gap-2">
+        <input id="practice-new-input" type="text" placeholder="新增功課項目（例：冥想、伸展）"
+          onkeydown="if(event.key==='Enter') addPracticeDraftItem()"
+          class="paper-input flex-1" />
+        <button type="button" onclick="addPracticeDraftItem()" class="btn-ghost px-3.5 py-2 text-[12px] shrink-0">+ 新增</button>
+      </div>
+
+      <div class="flex gap-2 pt-2 hairline-t">
+        <button type="button" onclick="savePracticeItems()" class="btn-primary flex-1 py-2.5 text-[13px]">儲存清單</button>
+        <button type="button" onclick="closeModal('modal-practice-edit')" class="btn-ghost px-4 py-2.5 text-[13px]">取消</button>
       </div>
     </div>
   </div>
@@ -1820,6 +1850,7 @@
       const today = todayISO();
       return {
         pin: '',
+        practiceItems: ['誦經', '瑜珈', '鼓笛', '運動'],
         mindfulCheckins: {},
         timelineOrder: {},
         journal: [
@@ -1993,6 +2024,7 @@
           }
           appState = {
             pin: data.pin || '',
+            practiceItems: Array.isArray(data.practiceItems) ? data.practiceItems : ['誦經', '瑜珈', '鼓笛', '運動'],
             mindfulCheckins: data.mindfulCheckins && typeof data.mindfulCheckins === 'object' ? data.mindfulCheckins : {},
             timelineOrder: data.timelineOrder && typeof data.timelineOrder === 'object' ? data.timelineOrder : {},
             journal: Array.isArray(data.journal) ? data.journal : [],
@@ -2117,6 +2149,7 @@
             const books = Array.isArray(parsed.books) ? parsed.books : migrateBooksFromNotes(notes);
             appState = {
               pin: appState.pin || '',
+              practiceItems: Array.isArray(parsed.practiceItems) ? parsed.practiceItems : ['誦經', '瑜珈', '鼓笛', '運動'],
               mindfulCheckins: parsed.mindfulCheckins && typeof parsed.mindfulCheckins === 'object' ? parsed.mindfulCheckins : {},
               timelineOrder: parsed.timelineOrder && typeof parsed.timelineOrder === 'object' ? parsed.timelineOrder : {},
               journal: Array.isArray(parsed.journal) ? parsed.journal : [],
@@ -2294,13 +2327,19 @@
     }
 
     // ---------- 每日功課 (Checkable List) ----------
-    const PRACTICE_ITEMS = ['誦經', '瑜珈', '鼓笛', '運動'];
+    const DEFAULT_PRACTICE_ITEMS = ['誦經', '瑜珈', '鼓笛', '運動'];
     const PRACTICE_CATEGORY_MAP = {
       '誦經': '誦經',
       '瑜珈': '瑜珈',
       '鼓笛': '樂器',
       '運動': '生活'
     };
+    let practiceEditDraft = [];
+
+    function getPracticeItems() {
+      if (appState && Array.isArray(appState.practiceItems)) return appState.practiceItems;
+      return [...DEFAULT_PRACTICE_ITEMS];
+    }
 
     function renderPracticeCheckins() {
       const wrap = document.getElementById('practice-checkin-list');
@@ -2309,23 +2348,94 @@
       if (!appState.mindfulCheckins || typeof appState.mindfulCheckins !== 'object') {
         appState.mindfulCheckins = {};
       }
+      const items = getPracticeItems();
       const today = todayISO();
       const doneList = Array.isArray(appState.mindfulCheckins[today]) ? appState.mindfulCheckins[today] : [];
-      if (countEl) countEl.textContent = `已完成 ${doneList.length}/${PRACTICE_ITEMS.length}`;
-      wrap.innerHTML = PRACTICE_ITEMS.map((item, idx) => {
+      const doneCount = items.filter(it => doneList.includes(it)).length;
+      if (countEl) countEl.textContent = `已完成 ${doneCount}/${items.length}`;
+      if (!items.length) {
+        wrap.innerHTML = `<div class="px-4 py-5 text-center text-[12px]" style="color: var(--text-muted);">尚未設定每日功課，點擊右上角「編輯」新增項目。</div>`;
+        return;
+      }
+      wrap.innerHTML = items.map((item, idx) => {
         const active = doneList.includes(item);
-        return `<button type="button" onclick="togglePracticeCheckin('${item}')"
+        return `<button type="button" data-item="${esc(item)}" onclick="togglePracticeCheckin(this.dataset.item)"
           class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left transition active:opacity-75"
           style="${idx > 0 ? 'border-top: 1px solid var(--border);' : ''}">
           <span class="flex items-center gap-3">
             <span class="todo-check ${active ? 'checked' : ''}">
               ${active ? `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
             </span>
-            <span class="text-[13.5px] ${active ? 'line-through opacity-60' : ''}" style="color: var(--text);">${item}</span>
+            <span class="text-[13.5px] ${active ? 'line-through opacity-60' : ''}" style="color: var(--text);">${esc(item)}</span>
           </span>
           <span class="text-[11px]" style="color: ${active ? 'var(--primary)' : 'var(--text-muted)'};">${active ? '已完成' : '未完成'}</span>
         </button>`;
       }).join('');
+    }
+
+    function openPracticeEditModal() {
+      practiceEditDraft = [...getPracticeItems()];
+      const newInput = document.getElementById('practice-new-input');
+      if (newInput) newInput.value = '';
+      renderPracticeEditList();
+      openModal('modal-practice-edit');
+    }
+
+    function renderPracticeEditList() {
+      const box = document.getElementById('practice-edit-list');
+      if (!box) return;
+      if (!practiceEditDraft.length) {
+        box.innerHTML = `<div class="p-4 rounded-2xl text-center text-[12px]" style="background-color: var(--surface-subtle); color: var(--text-muted);">目前沒有項目，請在下方新增。</div>`;
+        return;
+      }
+      box.innerHTML = practiceEditDraft.map((item, idx) => `
+        <div class="flex items-center gap-2">
+          <input type="text" value="${esc(item)}" data-idx="${idx}"
+            oninput="updatePracticeDraftItem(Number(this.dataset.idx), this.value)"
+            class="paper-input flex-1 py-2 text-[13px]" />
+          <button type="button" data-idx="${idx}" onclick="removePracticeDraftItem(Number(this.dataset.idx))"
+            class="btn-ghost px-3 py-2 text-[11.5px] shrink-0" style="color: var(--danger);">刪除</button>
+        </div>
+      `).join('');
+    }
+
+    function updatePracticeDraftItem(idx, val) {
+      if (idx >= 0 && idx < practiceEditDraft.length) {
+        practiceEditDraft[idx] = val;
+      }
+    }
+
+    function removePracticeDraftItem(idx) {
+      if (idx >= 0 && idx < practiceEditDraft.length) {
+        practiceEditDraft.splice(idx, 1);
+        renderPracticeEditList();
+      }
+    }
+
+    function addPracticeDraftItem() {
+      const input = document.getElementById('practice-new-input');
+      const val = (input?.value || '').trim();
+      if (!val) { showToast('請輸入功課名稱'); return; }
+      if (practiceEditDraft.some(it => it.trim() === val)) {
+        showToast('已經有相同名稱的項目');
+        return;
+      }
+      practiceEditDraft.push(val);
+      if (input) input.value = '';
+      renderPracticeEditList();
+    }
+
+    async function savePracticeItems() {
+      const cleaned = [];
+      practiceEditDraft.forEach(raw => {
+        const name = (raw || '').trim();
+        if (name && !cleaned.includes(name)) cleaned.push(name);
+      });
+      appState.practiceItems = cleaned;
+      await saveState();
+      closeModal('modal-practice-edit');
+      renderPracticeCheckins();
+      showToast('已更新每日功課清單');
     }
 
     async function togglePracticeCheckin(item) {
@@ -2346,7 +2456,7 @@
           date: today,
           time: nowTime(),
           type: '文字',
-          category: PRACTICE_CATEGORY_MAP[item] || '生活',
+          category: PRACTICE_CATEGORY_MAP[item] || '功課',
           text: `完成每日功課：${item}。`,
           photo: '',
           audio: '',
