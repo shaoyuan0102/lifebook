@@ -623,6 +623,37 @@
       font-size: 12px;
       color: var(--text-muted);
     }
+
+    /* Timeline Drag & Drop */
+    .timeline-card {
+      transition: transform 0.16s ease, opacity 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .timeline-card.is-dragging {
+      opacity: 0.45;
+      transform: scale(0.985);
+      border-color: var(--primary);
+    }
+
+    .timeline-card.drag-over {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-tint);
+    }
+
+    .timeline-drag-handle {
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1;
+      padding: 2px 4px 2px 0;
+      letter-spacing: -1px;
+    }
+
+    .timeline-drag-handle:active {
+      cursor: grabbing;
+    }
   </style>
 </head>
 <body>
@@ -910,6 +941,9 @@
               <button id="btn-journal-today" type="button" onclick="setJournalDate(todayISO())"
                 class="hidden text-[10.5px] px-2 py-0.5 rounded-full"
                 style="background-color: var(--primary-tint); color: var(--primary);">回到今天</button>
+              <button id="btn-journal-reset-order" type="button" onclick="resetJournalOrder()"
+                class="hidden text-[10.5px] px-2 py-0.5 rounded-full"
+                style="background-color: var(--secondary-tint); color: var(--secondary);">依時間重排</button>
             </div>
           </div>
           <button type="button" onclick="shiftJournalDate(1)"
@@ -1190,6 +1224,32 @@
         </div>
       </div>
 
+      <!-- Built-in Metronome & Flute Reference Tone -->
+      <div id="tool-metro" class="hidden p-4 rounded-2xl space-y-3" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[12px] font-medium" style="color: var(--text);">樂器／太鼓節拍器</span>
+          <span class="font-serif-tc text-[18px] font-semibold tabular-nums" style="color: var(--primary);"><span id="metro-bpm-val">100</span> <span class="text-[11px] font-normal" style="color: var(--text-muted);">BPM</span></span>
+        </div>
+        <input id="metro-bpm-range" type="range" min="40" max="240" value="100" oninput="setMetroBpm(this.value)" class="w-full accent-[#2D4A3E]" />
+        <div class="flex items-center justify-between gap-1.5">
+          <button type="button" data-sig="0" onclick="setMetroSig(0)" class="metro-sig-btn flex-1 py-1 rounded-full text-[11px] transition">無重音</button>
+          <button type="button" data-sig="2" onclick="setMetroSig(2)" class="metro-sig-btn flex-1 py-1 rounded-full text-[11px] transition">2/4</button>
+          <button type="button" data-sig="3" onclick="setMetroSig(3)" class="metro-sig-btn flex-1 py-1 rounded-full text-[11px] transition">3/4</button>
+          <button type="button" data-sig="4" onclick="setMetroSig(4)" class="metro-sig-btn flex-1 py-1 rounded-full text-[11px] transition">4/4</button>
+        </div>
+        <button id="btn-metro-toggle" type="button" onclick="toggleMetronome()" class="btn-primary w-full py-2 text-[12px]">開始節拍</button>
+        <div class="pt-2 hairline-t space-y-1.5">
+          <div class="text-[11px]" style="color: var(--text-muted);">笛子對音參考音（點擊開啟／關閉）</div>
+          <div class="grid grid-cols-5 gap-1.5 text-[11px]">
+            <button type="button" onclick="toggleFluteTone(440, this)" class="btn-ghost py-1.5">A4</button>
+            <button type="button" onclick="toggleFluteTone(523.25, this)" class="btn-ghost py-1.5">C5</button>
+            <button type="button" onclick="toggleFluteTone(587.33, this)" class="btn-ghost py-1.5">D5</button>
+            <button type="button" onclick="toggleFluteTone(698.46, this)" class="btn-ghost py-1.5">F5</button>
+            <button type="button" onclick="toggleFluteTone(783.99, this)" class="btn-ghost py-1.5">G5</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Built-in Chanting Counter -->
       <div id="tool-mindful" class="hidden p-4 rounded-2xl space-y-3" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
         <div class="flex items-center justify-between gap-2">
@@ -1459,6 +1519,84 @@
     <img id="lightbox-img" alt="照片預覽" class="max-w-full max-h-[85dvh] rounded-2xl shadow-2xl" />
   </div>
 
+  <!-- ==================== MODAL: 編輯時間軸項目（札記／飲食／行程） ==================== -->
+  <div id="modal-journal-edit" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-journal-edit')">
+    <div class="modal-sheet space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-tc text-[18px] font-semibold" style="color: var(--text);">編輯日誌紀錄</h3>
+        <button type="button" onclick="closeModal('modal-journal-edit')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--text-muted);">✕</button>
+      </div>
+      <input id="edit-journal-id" type="hidden" />
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="edit-journal-date" type="date" class="paper-input tabular-nums" />
+        <input id="edit-journal-time" type="time" class="paper-input tabular-nums" />
+      </div>
+      <select id="edit-journal-category" class="paper-input">
+        <option value="札記">札記</option>
+        <option value="功課">功課</option>
+        <option value="誦經">誦經</option>
+        <option value="瑜珈">瑜珈</option>
+        <option value="樂器">樂器</option>
+        <option value="生活">生活</option>
+        <option value="感恩">感恩</option>
+      </select>
+      <textarea id="edit-journal-text" rows="4" placeholder="紀錄內容…" class="paper-input resize-none leading-relaxed"></textarea>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="saveEditedJournal()" class="btn-primary flex-1 py-2.5 text-[13px]">儲存修改</button>
+        <button type="button" onclick="closeModal('modal-journal-edit')" class="btn-ghost px-4 py-2.5 text-[13px]">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-diet-edit" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-diet-edit')">
+    <div class="modal-sheet space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-tc text-[18px] font-semibold" style="color: var(--text);">編輯飲食紀錄</h3>
+        <button type="button" onclick="closeModal('modal-diet-edit')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--text-muted);">✕</button>
+      </div>
+      <input id="edit-diet-id" type="hidden" />
+      <div class="grid grid-cols-3 gap-2">
+        <input id="edit-diet-date" type="date" class="paper-input px-2 tabular-nums" />
+        <input id="edit-diet-time" type="time" class="paper-input px-2 tabular-nums" />
+        <select id="edit-diet-meal" class="paper-input px-2">
+          <option value="早餐">早餐</option>
+          <option value="午餐">午餐</option>
+          <option value="晚餐">晚餐</option>
+          <option value="點心">點心</option>
+        </select>
+      </div>
+      <input id="edit-diet-food" type="text" placeholder="吃了什麼？" class="paper-input" />
+      <input id="edit-diet-note" type="text" placeholder="心得或備註（選填）" class="paper-input" />
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="saveEditedDiet()" class="btn-primary flex-1 py-2.5 text-[13px]">儲存修改</button>
+        <button type="button" onclick="closeModal('modal-diet-edit')" class="btn-ghost px-4 py-2.5 text-[13px]">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-todo-edit" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-todo-edit')">
+    <div class="modal-sheet space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-tc text-[18px] font-semibold" style="color: var(--text);">編輯行程</h3>
+        <button type="button" onclick="closeModal('modal-todo-edit')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--text-muted);">✕</button>
+      </div>
+      <input id="edit-todo-id" type="hidden" />
+      <input id="edit-todo-text" type="text" placeholder="行程內容" class="paper-input" />
+      <div class="grid grid-cols-3 gap-2">
+        <input id="edit-todo-date" type="date" class="paper-input px-2 tabular-nums" />
+        <input id="edit-todo-time" type="time" class="paper-input px-2 tabular-nums" />
+        <select id="edit-todo-prio" class="paper-input px-2">
+          <option value="normal">一般</option>
+          <option value="high">重要</option>
+        </select>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="saveEditedTodo()" class="btn-primary flex-1 py-2.5 text-[13px]">儲存修改</button>
+        <button type="button" onclick="closeModal('modal-todo-edit')" class="btn-ghost px-4 py-2.5 text-[13px]">取消</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== PRIVACY LOCK OVERLAY ==================== -->
   <div id="lock-overlay" class="hidden fixed inset-0 z-[80] flex flex-col items-center justify-center p-6" style="background-color: var(--bg);">
     <div class="w-full max-w-[300px] text-center space-y-5">
@@ -1608,6 +1746,20 @@
         .replace(/'/g, '&#39;');
     }
 
+    function isSafeImageSrc(src) {
+      return typeof src === 'string' && src.startsWith('data:image/');
+    }
+
+    function isSafeHttpUrl(url) {
+      if (!url) return false;
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch (e) {
+        return false;
+      }
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1626,6 +1778,10 @@
     function closeModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.add('hidden');
+      if (id === 'modal-assistant') {
+        stopMetronome();
+        stopFluteTone();
+      }
     }
 
     function openLightbox(src) {
@@ -1665,6 +1821,7 @@
       return {
         pin: '',
         mindfulCheckins: {},
+        timelineOrder: {},
         journal: [
           {
             id: 'j_seed_2',
@@ -1837,6 +1994,7 @@
           appState = {
             pin: data.pin || '',
             mindfulCheckins: data.mindfulCheckins && typeof data.mindfulCheckins === 'object' ? data.mindfulCheckins : {},
+            timelineOrder: data.timelineOrder && typeof data.timelineOrder === 'object' ? data.timelineOrder : {},
             journal: Array.isArray(data.journal) ? data.journal : [],
             todos: Array.isArray(data.todos) ? data.todos : [],
             diet: Array.isArray(data.diet) ? data.diet : [],
@@ -1912,7 +2070,9 @@
 
     async function exportBackupJson() {
       try {
-        const json = JSON.stringify(appState, null, 2);
+        const exportObj = { ...appState };
+        delete exportObj.pin;
+        const json = JSON.stringify(exportObj, null, 2);
         const fileName = `lifebook-backup-${todayISO()}.json`;
         const file = new File([json], fileName, { type: 'application/json' });
 
@@ -1956,8 +2116,9 @@
             const notes = Array.isArray(parsed.readingNotes) ? parsed.readingNotes : [];
             const books = Array.isArray(parsed.books) ? parsed.books : migrateBooksFromNotes(notes);
             appState = {
-              pin: parsed.pin || '',
+              pin: appState.pin || '',
               mindfulCheckins: parsed.mindfulCheckins && typeof parsed.mindfulCheckins === 'object' ? parsed.mindfulCheckins : {},
+              timelineOrder: parsed.timelineOrder && typeof parsed.timelineOrder === 'object' ? parsed.timelineOrder : {},
               journal: Array.isArray(parsed.journal) ? parsed.journal : [],
               todos: Array.isArray(parsed.todos) ? parsed.todos : [],
               diet: Array.isArray(parsed.diet) ? parsed.diet : [],
@@ -2177,11 +2338,9 @@
       const idx = list.indexOf(item);
       if (idx >= 0) {
         list.splice(idx, 1);
-        // 取消勾選時，同步移除當天自動產生的打卡日誌紀錄（保留手動撰寫或誦經計數紀錄）
         appState.journal = appState.journal.filter(j => !(j.date === today && j.practiceItem === item));
       } else {
         list.push(item);
-        // 完成打卡時，自動新增一筆至今日日誌
         appState.journal.unshift({
           id: 'j_prac_' + Date.now(),
           date: today,
@@ -2274,6 +2433,109 @@
       showToast('已刪除紀錄');
     }
 
+    function openJournalEditModal(id) {
+      const item = appState.journal.find(j => j.id === id);
+      if (!item) return;
+      document.getElementById('edit-journal-id').value = item.id;
+      document.getElementById('edit-journal-date').value = item.date || todayISO();
+      document.getElementById('edit-journal-time').value = item.time || '';
+      const catEl = document.getElementById('edit-journal-category');
+      if (catEl) {
+        catEl.value = Array.from(catEl.options).some(o => o.value === item.category) ? item.category : '札記';
+      }
+      document.getElementById('edit-journal-text').value = item.text || '';
+      openModal('modal-journal-edit');
+    }
+
+    async function saveEditedJournal() {
+      const id = document.getElementById('edit-journal-id').value;
+      const item = appState.journal.find(j => j.id === id);
+      if (!item) return;
+      const text = (document.getElementById('edit-journal-text').value || '').trim();
+      if (!text && !item.photo) {
+        showToast('內容不能為空');
+        return;
+      }
+      item.date = document.getElementById('edit-journal-date').value || item.date;
+      item.time = document.getElementById('edit-journal-time').value || '';
+      item.category = document.getElementById('edit-journal-category').value || '札記';
+      item.text = text;
+      await saveState();
+      closeModal('modal-journal-edit');
+      renderJournal();
+      renderHomeStats();
+      showToast('已更新日誌紀錄');
+    }
+
+    function openDietEditModal(id) {
+      const item = appState.diet.find(d => d.id === id);
+      if (!item) return;
+      document.getElementById('edit-diet-id').value = item.id;
+      document.getElementById('edit-diet-date').value = item.date || todayISO();
+      document.getElementById('edit-diet-time').value = item.time || '';
+      document.getElementById('edit-diet-meal').value = item.meal || '早餐';
+      document.getElementById('edit-diet-food').value = item.food || '';
+      document.getElementById('edit-diet-note').value = item.note || '';
+      openModal('modal-diet-edit');
+    }
+
+    async function saveEditedDiet() {
+      const id = document.getElementById('edit-diet-id').value;
+      const item = appState.diet.find(d => d.id === id);
+      if (!item) return;
+      const food = (document.getElementById('edit-diet-food').value || '').trim();
+      if (!food && !item.photo) {
+        showToast('請輸入飲食內容');
+        return;
+      }
+      const meal = document.getElementById('edit-diet-meal').value || item.meal;
+      const est = estimateNutrition(food, meal, Boolean(item.photo));
+      item.date = document.getElementById('edit-diet-date').value || item.date;
+      item.time = document.getElementById('edit-diet-time').value || '';
+      item.meal = meal;
+      item.food = food || item.food;
+      item.kcal = est.kcal;
+      item.protein = est.protein;
+      item.note = (document.getElementById('edit-diet-note').value || '').trim();
+      await saveState();
+      closeModal('modal-diet-edit');
+      renderJournal();
+      renderHomeStats();
+      showToast('已更新飲食紀錄');
+    }
+
+    function openTodoEditModal(id) {
+      const item = appState.todos.find(t => t.id === id);
+      if (!item) return;
+      document.getElementById('edit-todo-id').value = item.id;
+      document.getElementById('edit-todo-text').value = item.text || '';
+      document.getElementById('edit-todo-date').value = item.date || todayISO();
+      document.getElementById('edit-todo-time').value = item.time || '';
+      document.getElementById('edit-todo-prio').value = item.prio || 'normal';
+      openModal('modal-todo-edit');
+    }
+
+    async function saveEditedTodo() {
+      const id = document.getElementById('edit-todo-id').value;
+      const item = appState.todos.find(t => t.id === id);
+      if (!item) return;
+      const text = (document.getElementById('edit-todo-text').value || '').trim();
+      if (!text) {
+        showToast('請輸入行程內容');
+        return;
+      }
+      item.text = text;
+      item.date = document.getElementById('edit-todo-date').value || item.date;
+      item.time = document.getElementById('edit-todo-time').value || '';
+      item.prio = document.getElementById('edit-todo-prio').value || 'normal';
+      await saveState();
+      closeModal('modal-todo-edit');
+      renderTodos();
+      renderJournal();
+      renderHomeStats();
+      showToast('已更新行程');
+    }
+
     function setJournalFilter(cat) {
       journalFilter = cat;
       renderJournal();
@@ -2299,6 +2561,123 @@
       const d = String(base.getDate()).padStart(2, '0');
       journalSelectedDate = `${y}-${m}-${d}`;
       renderJournal();
+    }
+
+    let draggingTimelineKey = '';
+
+    function timeToMinutes(t) {
+      if (!t || !/^\d{1,2}:\d{2}$/.test(t)) return 99999;
+      const [h, m] = t.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    async function reorderTimelineItems(fromKey, toKey) {
+      if (!fromKey || !toKey || fromKey === toKey) return;
+      const dateKey = journalSelectedDate || todayISO();
+      const wrap = document.getElementById('journal-timeline');
+      if (!wrap) return;
+      const currentVisible = Array.from(wrap.querySelectorAll('[data-order-key]')).map(el => el.dataset.orderKey);
+      if (!appState.timelineOrder || typeof appState.timelineOrder !== 'object') {
+        appState.timelineOrder = {};
+      }
+      const saved = Array.isArray(appState.timelineOrder[dateKey]) ? [...appState.timelineOrder[dateKey]] : [];
+      const merged = saved.length ? saved : [...currentVisible];
+      currentVisible.forEach(k => {
+        if (!merged.includes(k)) merged.push(k);
+      });
+      const fromIdx = merged.indexOf(fromKey);
+      const toIdx = merged.indexOf(toKey);
+      if (fromIdx < 0 || toIdx < 0) return;
+      const [moved] = merged.splice(fromIdx, 1);
+      merged.splice(toIdx, 0, moved);
+      appState.timelineOrder[dateKey] = merged;
+      await saveState();
+      renderJournal();
+      showToast('已更新時間軸順序');
+    }
+
+    async function resetJournalOrder() {
+      const dateKey = journalSelectedDate || todayISO();
+      if (appState.timelineOrder && appState.timelineOrder[dateKey]) {
+        delete appState.timelineOrder[dateKey];
+        await saveState();
+        renderJournal();
+        showToast('已恢復依時間排序');
+      }
+    }
+
+    function bindTimelineDragEvents() {
+      const wrap = document.getElementById('journal-timeline');
+      if (!wrap) return;
+      const cards = wrap.querySelectorAll('.timeline-card');
+      cards.forEach(card => {
+        card.addEventListener('dragstart', e => {
+          draggingTimelineKey = card.dataset.orderKey || '';
+          card.classList.add('is-dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', draggingTimelineKey);
+          }
+        });
+        card.addEventListener('dragend', () => {
+          card.classList.remove('is-dragging');
+          wrap.querySelectorAll('.timeline-card').forEach(c => c.classList.remove('drag-over'));
+          draggingTimelineKey = '';
+        });
+        card.addEventListener('dragover', e => {
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          if (card.dataset.orderKey !== draggingTimelineKey) {
+            card.classList.add('drag-over');
+          }
+        });
+        card.addEventListener('dragleave', () => {
+          card.classList.remove('drag-over');
+        });
+        card.addEventListener('drop', async e => {
+          e.preventDefault();
+          card.classList.remove('drag-over');
+          const fromKey = draggingTimelineKey || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+          const toKey = card.dataset.orderKey || '';
+          draggingTimelineKey = '';
+          await reorderTimelineItems(fromKey, toKey);
+        });
+
+        // Touch drag via handle for mobile devices
+        const handle = card.querySelector('.timeline-drag-handle');
+        if (handle) {
+          let touchTargetKey = '';
+          handle.addEventListener('touchstart', () => {
+            draggingTimelineKey = card.dataset.orderKey || '';
+            touchTargetKey = '';
+            card.classList.add('is-dragging');
+          }, { passive: true });
+          handle.addEventListener('touchmove', e => {
+            if (!draggingTimelineKey) return;
+            const touch = e.touches && e.touches[0];
+            if (!touch) return;
+            e.preventDefault();
+            const el = document.elementFromPoint(touch.clientX, touch.clientY);
+            const targetCard = el && el.closest ? el.closest('.timeline-card') : null;
+            wrap.querySelectorAll('.timeline-card').forEach(c => c.classList.remove('drag-over'));
+            if (targetCard && targetCard.dataset.orderKey !== draggingTimelineKey) {
+              targetCard.classList.add('drag-over');
+              touchTargetKey = targetCard.dataset.orderKey || '';
+            }
+          }, { passive: false });
+          handle.addEventListener('touchend', async () => {
+            card.classList.remove('is-dragging');
+            wrap.querySelectorAll('.timeline-card').forEach(c => c.classList.remove('drag-over'));
+            const fromKey = draggingTimelineKey;
+            const toKey = touchTargetKey;
+            draggingTimelineKey = '';
+            touchTargetKey = '';
+            if (fromKey && toKey && fromKey !== toKey) {
+              await reorderTimelineItems(fromKey, toKey);
+            }
+          });
+        }
+      });
     }
 
     function renderJournal() {
@@ -2387,10 +2766,29 @@
         return it.kind === 'journal' && (it.raw.category === journalFilter || it.raw.type === journalFilter);
       });
 
+      list.forEach(it => {
+        it.orderKey = `${it.kind}:${it.id}`;
+      });
+      list.sort((a, b) => timeToMinutes(a.time) - timeToMinutes(b.time));
+
+      const customOrder = appState.timelineOrder && Array.isArray(appState.timelineOrder[journalSelectedDate])
+        ? appState.timelineOrder[journalSelectedDate]
+        : null;
+      if (customOrder && customOrder.length) {
+        const idxMap = new Map(customOrder.map((k, i) => [k, i]));
+        list.sort((a, b) => {
+          const ia = idxMap.has(a.orderKey) ? idxMap.get(a.orderKey) : 99999;
+          const ib = idxMap.has(b.orderKey) ? idxMap.get(b.orderKey) : 99999;
+          if (ia !== ib) return ia - ib;
+          return timeToMinutes(a.time) - timeToMinutes(b.time);
+        });
+      }
+
       const picker = document.getElementById('journal-date-picker');
       const weekdayEl = document.getElementById('journal-date-weekday');
       const countEl = document.getElementById('journal-date-count');
       const todayBtn = document.getElementById('btn-journal-today');
+      const resetOrderBtn = document.getElementById('btn-journal-reset-order');
       if (picker) picker.value = journalSelectedDate;
       if (weekdayEl) {
         const weeks = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
@@ -2399,6 +2797,7 @@
       }
       if (countEl) countEl.textContent = `${list.length} 則紀錄`;
       if (todayBtn) todayBtn.classList.toggle('hidden', journalSelectedDate === todayISO());
+      if (resetOrderBtn) resetOrderBtn.classList.toggle('hidden', !(customOrder && customOrder.length));
 
       const wrap = document.getElementById('journal-timeline');
       if (!wrap) return;
@@ -2408,38 +2807,47 @@
       }
 
       wrap.innerHTML = list.map(it => {
+        const safePhoto = isSafeImageSrc(it.photo) ? esc(it.photo) : '';
         let body = '';
         let actionBtn = '';
         if (it.kind === 'journal') {
-          actionBtn = `<button type="button" onclick="deleteJournalEntry('${it.id}')" class="hover:opacity-70" style="color: var(--text-muted);">刪除</button>`;
+          actionBtn = `<div class="flex items-center gap-2">
+            <button type="button" data-id="${esc(it.id)}" onclick="openJournalEditModal(this.dataset.id)" class="hover:opacity-70 underline" style="color: var(--primary);">編輯</button>
+            <button type="button" data-id="${esc(it.id)}" onclick="deleteJournalEntry(this.dataset.id)" class="hover:opacity-70" style="color: var(--text-muted);">刪除</button>
+          </div>`;
           body = `${it.text ? `<p class="text-[13.5px] leading-[1.75] whitespace-pre-wrap" style="color: var(--text);">${esc(it.text)}</p>` : ''}
-            ${it.photo ? `<img src="${it.photo}" alt="日誌照片" onclick="openLightbox(this.src)" class="w-full max-h-64 object-cover rounded-xl cursor-zoom-in" />` : ''}`;
+            ${safePhoto ? `<img src="${safePhoto}" alt="日誌照片" onclick="openLightbox(this.src)" class="w-full max-h-64 object-cover rounded-xl cursor-zoom-in" />` : ''}`;
         } else if (it.kind === 'diet') {
-          actionBtn = `<button type="button" onclick="deleteDietEntry('${it.id}')" class="hover:opacity-70" style="color: var(--text-muted);">刪除</button>`;
+          actionBtn = `<div class="flex items-center gap-2">
+            <button type="button" data-id="${esc(it.id)}" onclick="openDietEditModal(this.dataset.id)" class="hover:opacity-70 underline" style="color: var(--primary);">編輯</button>
+            <button type="button" data-id="${esc(it.id)}" onclick="deleteDietEntry(this.dataset.id)" class="hover:opacity-70" style="color: var(--text-muted);">刪除</button>
+          </div>`;
           body = `<div class="text-[13.5px] font-medium" style="color: var(--text);">${esc(it.title)}</div>
             <div class="text-[11px] tabular-nums" style="color: var(--primary);">${esc(it.meta)}</div>
             ${it.text ? `<p class="text-[12px]" style="color: var(--text-secondary);">${esc(it.text)}</p>` : ''}
-            ${it.photo ? `<img src="${it.photo}" alt="餐點照片" onclick="openLightbox(this.src)" class="w-full max-h-56 object-cover rounded-xl cursor-zoom-in" />` : ''}`;
+            ${safePhoto ? `<img src="${safePhoto}" alt="餐點照片" onclick="openLightbox(this.src)" class="w-full max-h-56 object-cover rounded-xl cursor-zoom-in" />` : ''}`;
         } else if (it.kind === 'todo') {
           actionBtn = `<div class="flex items-center gap-2">
-            <button type="button" onclick="addTodoToGoogleCalendar('${it.id}')" class="text-[10.5px] px-2 py-0.5 rounded-full transition hover:opacity-80" style="background-color: var(--secondary-tint); color: var(--secondary);">+ 日曆</button>
-            <button type="button" onclick="toggleTodo('${it.id}')" class="text-[10.5px] px-2 py-0.5 rounded-full transition" style="background-color: ${it.done ? 'var(--primary-tint)' : 'var(--surface-subtle)'}; color: ${it.done ? 'var(--primary)' : 'var(--text-muted)'};">${it.done ? '已完成' : '標記完成'}</button>
-            <button type="button" onclick="deleteTodo('${it.id}')" class="hover:opacity-70" style="color: var(--text-muted);">刪除</button>
+            <button type="button" data-id="${esc(it.id)}" onclick="addTodoToGoogleCalendar(this.dataset.id)" class="text-[10.5px] px-2 py-0.5 rounded-full transition hover:opacity-80" style="background-color: var(--secondary-tint); color: var(--secondary);">+ 日曆</button>
+            <button type="button" data-id="${esc(it.id)}" onclick="toggleTodo(this.dataset.id)" class="text-[10.5px] px-2 py-0.5 rounded-full transition" style="background-color: ${it.done ? 'var(--primary-tint)' : 'var(--surface-subtle)'}; color: ${it.done ? 'var(--primary)' : 'var(--text-muted)'};">${it.done ? '已完成' : '標記完成'}</button>
+            <button type="button" data-id="${esc(it.id)}" onclick="openTodoEditModal(this.dataset.id)" class="hover:opacity-70 underline" style="color: var(--primary);">編輯</button>
+            <button type="button" data-id="${esc(it.id)}" onclick="deleteTodo(this.dataset.id)" class="hover:opacity-70" style="color: var(--text-muted);">刪除</button>
           </div>`;
           body = `<div class="text-[13.5px] ${it.done ? 'line-through opacity-65' : ''}" style="color: var(--text);">${esc(it.title)}</div>`;
         } else if (it.kind === 'reading') {
           actionBtn = `<div class="flex items-center gap-2">
-            <button type="button" onclick="openReadingNoteModal('${it.id}')" class="hover:opacity-70 underline" style="color: var(--primary);">編輯</button>
-            <button type="button" onclick="deleteReadingNote('${it.id}')" class="hover:opacity-70" style="color: var(--text-muted);">刪除</button>
+            <button type="button" data-id="${esc(it.id)}" onclick="openReadingNoteModal(this.dataset.id)" class="hover:opacity-70 underline" style="color: var(--primary);">編輯</button>
+            <button type="button" data-id="${esc(it.id)}" onclick="deleteReadingNote(this.dataset.id)" class="hover:opacity-70" style="color: var(--text-muted);">刪除</button>
           </div>`;
           body = `<div class="font-serif-tc text-[14px] font-semibold" style="color: var(--text);">${esc(it.title)}</div>
             ${it.quote ? `<blockquote class="quote-bar font-serif-tc text-[13px] leading-[1.7]" style="color: var(--text);">${esc(it.quote)}</blockquote>` : ''}
             ${it.text ? `<p class="text-[12px] leading-[1.65]" style="color: var(--text-secondary);">${esc(it.text)}</p>` : ''}`;
         }
         return `
-          <article class="paper-card p-4 space-y-2">
+          <article class="paper-card timeline-card p-4 space-y-2" draggable="true" data-order-key="${esc(it.orderKey)}">
             <div class="flex items-center justify-between text-[11px]" style="color: var(--text-muted);">
               <div class="flex items-center gap-2 tabular-nums">
+                <span class="timeline-drag-handle" title="拖曳調整順序" aria-label="拖曳調整順序">⋮⋮</span>
                 <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${it.dotColor};"></span>
                 <span>${esc(it.date)}${it.time ? ` ${esc(it.time)}` : ''}</span>
                 <span>·</span>
@@ -2451,6 +2859,7 @@
           </article>
         `;
       }).join('');
+      bindTimelineDragEvents();
     }
 
     // ---------- Todos ----------
@@ -2530,7 +2939,7 @@
 
       const rowHtml = t => `
         <div class="paper-card px-4 py-3 flex items-center justify-between gap-3">
-          <button type="button" onclick="toggleTodo('${t.id}')" class="flex items-center gap-3 min-w-0 flex-1 text-left">
+          <button type="button" data-id="${esc(t.id)}" onclick="toggleTodo(this.dataset.id)" class="flex items-center gap-3 min-w-0 flex-1 text-left">
             <span class="todo-check ${t.done ? 'checked' : ''}">
               ${t.done ? `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
             </span>
@@ -2541,8 +2950,8 @@
               ${t.time ? `<div class="text-[11px] tabular-nums mt-0.5" style="color: var(--text-muted);">${esc(t.time)}</div>` : ''}
             </div>
           </button>
-          <button type="button" onclick="addTodoToGoogleCalendar('${t.id}')" class="text-[11px] shrink-0 px-2 py-1 rounded-full transition hover:opacity-80" style="background-color: var(--secondary-tint); color: var(--secondary);">+ 日曆</button>
-          <button type="button" onclick="deleteTodo('${t.id}')" class="text-[11px] shrink-0 px-1.5 py-1 hover:opacity-70" style="color: var(--text-muted);">刪除</button>
+          <button type="button" data-id="${esc(t.id)}" onclick="addTodoToGoogleCalendar(this.dataset.id)" class="text-[11px] shrink-0 px-2 py-1 rounded-full transition hover:opacity-80" style="background-color: var(--secondary-tint); color: var(--secondary);">+ 日曆</button>
+          <button type="button" data-id="${esc(t.id)}" onclick="deleteTodo(this.dataset.id)" class="text-[11px] shrink-0 px-1.5 py-1 hover:opacity-70" style="color: var(--text-muted);">刪除</button>
         </div>
       `;
 
@@ -2697,6 +3106,10 @@
 
     function saveHyreadUrl() {
       const val = (document.getElementById('hyread-url-input')?.value || '').trim();
+      if (val && !isSafeHttpUrl(val)) {
+        showToast('請輸入以 https:// 或 http:// 開頭的合法網址');
+        return;
+      }
       try { localStorage.setItem(HYREAD_URL_KEY, val); } catch (e) {}
       updateHyreadUI();
       showToast(val ? '已儲存 HyRead 連結' : '已清除連結，改回手動匯入模式');
@@ -2704,7 +3117,7 @@
 
     function openHyreadModal() {
       const url = getHyreadUrl();
-      if (url) {
+      if (url && isSafeHttpUrl(url)) {
         window.open(url, '_blank', 'noopener');
       } else {
         openHyreadImportModal();
@@ -2930,7 +3343,7 @@
         <div class="p-3.5 rounded-2xl space-y-1.5" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
           <div class="flex items-center justify-between text-[10.5px]" style="color: var(--text-muted);">
             <span class="tabular-nums">${esc(n.date)}${n.page ? ` · ${esc(n.page)}` : ''} · ${esc(n.type || '佳句劃線')}</span>
-            <button type="button" onclick="closeModal('modal-book-detail'); openReadingNoteModal('${n.id}')" class="underline" style="color: var(--primary);">編輯</button>
+            <button type="button" data-id="${esc(n.id)}" onclick="closeModal('modal-book-detail'); openReadingNoteModal(this.dataset.id)" class="underline" style="color: var(--primary);">編輯</button>
           </div>
           ${n.quote ? `<blockquote class="quote-bar font-serif-tc text-[13px] leading-[1.7]" style="color: var(--text);">${esc(n.quote)}</blockquote>` : ''}
           ${n.reflection ? `<p class="text-[12px] leading-[1.65]" style="color: var(--text-secondary);">${esc(n.reflection)}</p>` : ''}
@@ -3113,8 +3526,8 @@
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0 text-[11px]">
-              <button type="button" onclick="openReadingNoteModal('${n.id}')" class="underline" style="color: var(--primary);">編輯</button>
-              <button type="button" onclick="deleteReadingNote('${n.id}')" style="color: var(--text-muted);">刪除</button>
+              <button type="button" data-id="${esc(n.id)}" onclick="openReadingNoteModal(this.dataset.id)" class="underline" style="color: var(--primary);">編輯</button>
+              <button type="button" data-id="${esc(n.id)}" onclick="deleteReadingNote(this.dataset.id)" style="color: var(--text-muted);">刪除</button>
             </div>
           </div>
           <div class="flex flex-wrap gap-1.5 text-[10px]">
@@ -3229,8 +3642,14 @@
     function toggleAssistantTool(tool) {
       const metro = document.getElementById('tool-metro');
       const mindful = document.getElementById('tool-mindful');
-      metro?.classList.toggle('hidden', tool !== 'metro' ? true : !metro.classList.contains('hidden'));
-      mindful?.classList.toggle('hidden', tool !== 'mindful' ? true : !mindful.classList.contains('hidden'));
+      if (metro) {
+        const shouldHide = tool !== 'metro' ? true : !metro.classList.contains('hidden');
+        metro.classList.toggle('hidden', shouldHide);
+        if (shouldHide) { stopMetronome(); stopFluteTone(); }
+      }
+      if (mindful) {
+        mindful.classList.toggle('hidden', tool !== 'mindful' ? true : !mindful.classList.contains('hidden'));
+      }
     }
 
     function setMetroBpm(val) {
