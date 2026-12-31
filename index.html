@@ -144,6 +144,147 @@
       }
     }
 
+    /* Core Cards, Inputs, Buttons & Navigation */
+    .paper-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .paper-card-interactive {
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .paper-card-interactive:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 6px 20px rgba(42, 37, 31, 0.08);
+    }
+
+    .paper-card-interactive:active {
+      transform: scale(0.985);
+    }
+
+    .paper-input {
+      width: 100%;
+      background-color: var(--surface-subtle);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 10px 13px;
+      font-size: 13px;
+      line-height: 1.5;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .paper-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .paper-input:focus {
+      border-color: var(--primary);
+      background-color: var(--surface);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--primary);
+      color: var(--primary-ink);
+      border: 1px solid var(--primary);
+      border-radius: 999px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: opacity 0.18s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.97);
+    }
+
+    .hairline-t {
+      border-top: 1px solid var(--border);
+    }
+
+    /* Bottom Floating Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      z-index: 40;
+    }
+
+    .nav-btn {
+      color: var(--text-muted);
+      transition: color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(16, 14, 12, 0.52);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 460px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
     .modal-sheet {
       width: 100%;
       max-width: 430px;
@@ -652,6 +793,16 @@
           </div>
         </div>
 
+        <!-- 30 天溫和備份提醒 -->
+        <div id="home-backup-reminder" class="hidden paper-card px-4 py-3 flex items-center justify-between gap-3"
+          style="background-color: var(--secondary-tint); border-color: var(--border-strong);">
+          <div class="min-w-0">
+            <div class="text-[12px] font-medium" style="color: var(--text);">定期備份小提醒</div>
+            <div id="home-backup-reminder-text" class="text-[11px] mt-0.5 tabular-nums" style="color: var(--text-secondary);">距離上次備份已超過 30 天</div>
+          </div>
+          <button type="button" onclick="exportBackupJson()" class="btn-primary px-3 py-1.5 text-[11px] shrink-0">一鍵備份</button>
+        </div>
+
         <!-- Subtle Editorial Quote Footer -->
         <div class="px-1 pt-1">
           <div class="quote-bar">
@@ -1142,9 +1293,13 @@
 
       <!-- 資料備份 -->
       <div class="space-y-2.5 pt-2 hairline-t">
-        <div class="text-[13px] font-medium" style="color: var(--text);">本機資料備份</div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-[13px] font-medium" style="color: var(--text);">本機資料備份</div>
+          <span id="storage-persist-status" class="text-[10.5px] px-2 py-0.5 rounded-full" style="background-color: var(--surface-subtle); color: var(--text-muted);">檢查中…</span>
+        </div>
+        <div id="backup-status-text" class="text-[11px] tabular-nums" style="color: var(--text-muted);">上次備份：尚未備份</div>
         <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="exportBackupJson()" class="btn-ghost py-2.5 text-[12px]">匯出 JSON</button>
+          <button type="button" onclick="exportBackupJson()" class="btn-primary py-2.5 text-[12px]">備份 / 存 iCloud</button>
           <label class="btn-ghost py-2.5 text-[12px] text-center cursor-pointer">
             匯入 JSON
             <input type="file" accept=".json" class="hidden" onchange="importBackupJson(event)" />
@@ -1305,6 +1460,8 @@
     const THEME_KEY = 'lifebook_theme_pref';
     const HYREAD_URL_KEY = 'lifebook_hyread_url';
     const BANNER_PREF_KEY = 'lifebook_show_banners';
+    const LAST_BACKUP_KEY = 'lifebook_last_backup';
+    const BACKUP_REMIND_DAYS = 30;
     function todayISO() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -2540,12 +2697,76 @@
     }
 
     // ---------- Settings, PIN & Backup ----------
+    function getLastBackupDate() {
+      try { return localStorage.getItem(LAST_BACKUP_KEY) || ''; } catch { return ''; }
+    }
+
+    function setLastBackupDate(iso) {
+      try { localStorage.setItem(LAST_BACKUP_KEY, iso); } catch {}
+    }
+
+    function getDaysSinceBackup() {
+      const last = getLastBackupDate();
+      if (!last) return null;
+      const diffMs = new Date(todayISO()).getTime() - new Date(last).getTime();
+      return Math.max(0, Math.floor(diffMs / 86400000));
+    }
+
+    function renderBackupStatus() {
+      const last = getLastBackupDate();
+      const days = getDaysSinceBackup();
+      const statusEl = document.getElementById('backup-status-text');
+      if (statusEl) {
+        if (!last) {
+          statusEl.textContent = '上次備份：尚未手動備份（建議每 30 天備份一次）';
+        } else {
+          statusEl.textContent = `上次備份：${last}（${days === 0 ? '今天' : `${days} 天前`}）`;
+        }
+      }
+
+      const reminder = document.getElementById('home-backup-reminder');
+      const reminderText = document.getElementById('home-backup-reminder-text');
+      if (reminder && reminderText) {
+        const shouldRemind = days !== null && days >= BACKUP_REMIND_DAYS;
+        reminder.classList.toggle('hidden', !shouldRemind);
+        if (shouldRemind) {
+          reminderText.textContent = `上次備份是 ${days} 天前，存一份到 iCloud Drive 更安心`;
+        }
+      }
+    }
+
+    async function requestPersistentStorage() {
+      const badge = document.getElementById('storage-persist-status');
+      if (!navigator.storage || !navigator.storage.persist) {
+        if (badge) {
+          badge.textContent = '瀏覽器未支援持久鎖定';
+          badge.style.color = 'var(--text-muted)';
+        }
+        return;
+      }
+      try {
+        let granted = await navigator.storage.persisted();
+        if (!granted) {
+          granted = await navigator.storage.persist();
+        }
+        if (badge) {
+          badge.textContent = granted ? '已開啟持久儲存' : '一般儲存模式';
+          badge.style.backgroundColor = granted ? 'var(--primary-tint)' : 'var(--surface-subtle)';
+          badge.style.color = granted ? 'var(--primary)' : 'var(--text-muted)';
+        }
+      } catch {
+        if (badge) badge.textContent = '一般儲存模式';
+      }
+    }
+
     function openSettings() {
       applyTheme();
       applyBannerPref();
       const hyreadInput = document.getElementById('hyread-url-input');
       if (hyreadInput) hyreadInput.value = getHyreadUrl();
       document.getElementById('btn-pin-toggle').textContent = appState.pin ? '關閉' : '啟用';
+      renderBackupStatus();
+      requestPersistentStorage();
       openModal('modal-settings');
     }
 
@@ -2557,40 +2778,70 @@
         document.getElementById('pin-setup-row').classList.add('hidden');
         showToast('已關閉隱私密碼鎖');
       } else {
+        document.getElementById('pin-setup-input').value = '';
         document.getElementById('pin-setup-row').classList.toggle('hidden');
       }
     }
 
     async function saveNewPin() {
-      const pin = document.getElementById('pin-setup-input').value.trim();
-      if (!/^\d{4}$/.test(pin)) { showToast('請輸入 4 位數字'); return; }
-      appState.pin = pin;
+      const input = document.getElementById('pin-setup-input');
+      const val = (input?.value || '').trim();
+      if (!/^\d{4}$/.test(val)) {
+        showToast('請輸入 4 位數字');
+        return;
+      }
+      appState.pin = val;
       await saveState();
-      document.getElementById('pin-setup-input').value = '';
+      input.value = '';
       document.getElementById('pin-setup-row').classList.add('hidden');
       document.getElementById('btn-pin-toggle').textContent = '關閉';
-      showToast('已啟用隱私密碼鎖');
+      showToast('已啟用 4 位數隱私密碼鎖');
     }
 
     function unlockWithPin() {
-      const val = document.getElementById('lock-pin-input').value;
+      const input = document.getElementById('lock-pin-input');
+      const errEl = document.getElementById('lock-error');
+      const val = (input?.value || '').trim();
       if (val === appState.pin) {
         document.getElementById('lock-overlay').classList.add('hidden');
-        document.getElementById('lock-error').classList.add('hidden');
+        if (errEl) errEl.classList.add('hidden');
+        input.value = '';
       } else {
-        document.getElementById('lock-error').classList.remove('hidden');
-        document.getElementById('lock-pin-input').value = '';
+        if (errEl) errEl.classList.remove('hidden');
+        input.value = '';
       }
     }
 
-    function exportBackupJson() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+    async function exportBackupJson() {
+      const fileName = `LIFEBOOK_backup_${todayISO()}.json`;
+      const jsonStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+
+      // 優先呼叫 iOS 原生分享選單，方便直接存進 iCloud Drive / 檔案 App
+      if (navigator.share && navigator.canShare) {
+        try {
+          const file = new File([blob], fileName, { type: 'application/json' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'LIFEBOOK 備份' });
+            setLastBackupDate(todayISO());
+            renderBackupStatus();
+            showToast('已完成備份');
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return; // 使用者取消分享，不提示錯誤
+        }
+      }
+
+      // 桌面或不支援檔案分享時，退回一般下載
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `LIFEBOOK_backup_${todayISO()}.json`;
+      a.download = fileName;
       a.click();
       URL.revokeObjectURL(url);
+      setLastBackupDate(todayISO());
+      renderBackupStatus();
       showToast('已匯出 JSON 備份');
     }
 
@@ -2639,9 +2890,12 @@
       });
       renderDateLine();
       await loadState();
+      if (!getLastBackupDate()) setLastBackupDate(todayISO());
       if (appState.pin) document.getElementById('lock-overlay').classList.remove('hidden');
       renderHomeStats();
+      renderBackupStatus();
       updateHyreadUI();
+      requestPersistentStorage();
     });
   </script>
 </body>
