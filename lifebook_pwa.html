@@ -1,0 +1,2648 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="LIFEBOOK" />
+  <meta name="theme-color" content="#FBF8F3" id="meta-theme-color" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232D4A3E'/%3E%3Crect x='24' y='24' width='132' height='132' rx='26' fill='none' stroke='%23E8DFD3' stroke-width='2' stroke-opacity='0.45'/%3E%3Ctext x='90' y='103' text-anchor='middle' font-family='Georgia,serif' font-size='54' font-weight='600' letter-spacing='4' fill='%23FAF6F0'%3ELB%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232D4A3E'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='600' fill='%23FAF6F0'%3ELB%3C/text%3E%3C/svg%3E" />
+  <title>LIFEBOOK</title>
+
+  <!-- Zero-flash Theme Initialization -->
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem('lifebook_theme_pref') || 'system';
+        var resolved = pref === 'system'
+          ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : pref;
+        document.documentElement.setAttribute('data-theme', resolved);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', resolved === 'dark' ? '#161513' : '#FBF8F3');
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --desk: #EFEAE1;
+      --surface: #FFFFFF;
+      --surface-subtle: #F6F2EB;
+      --border: rgba(42, 37, 31, 0.06);
+      --border-strong: rgba(42, 37, 31, 0.12);
+      --shadow: 0 2px 12px rgba(42, 37, 31, 0.04);
+      --shadow-float: 0 12px 32px rgba(42, 37, 31, 0.10);
+      --primary: #2D4A3E;
+      --primary-tint: #EDF2EF;
+      --primary-ink: #FFFFFF;
+      --secondary: #9B7A5B;
+      --secondary-tint: #F5EFE8;
+      --text: #24211E;
+      --text-secondary: #6E665E;
+      --text-muted: #9C948A;
+      --danger: #A64B43;
+      --nav-bg: rgba(251, 248, 243, 0.86);
+      --grain-opacity: 0.025;
+    }
+
+    [data-theme="dark"] {
+      --bg: #161513;
+      --desk: #0E0D0C;
+      --surface: #201E1B;
+      --surface-subtle: #282521;
+      --border: rgba(255, 248, 238, 0.07);
+      --border-strong: rgba(255, 248, 238, 0.14);
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+      --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --primary: #7FA393;
+      --primary-tint: rgba(127, 163, 147, 0.14);
+      --primary-ink: #161513;
+      --secondary: #C9A785;
+      --secondary-tint: rgba(201, 167, 133, 0.12);
+      --text: #F2EDE6;
+      --text-secondary: #A8A095;
+      --text-muted: #6F6960;
+      --danger: #D4786E;
+      --nav-bg: rgba(22, 21, 19, 0.86);
+      --grain-opacity: 0.03;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--desk);
+      color: var(--text);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100%;
+    }
+
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', Georgia, serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* App Shell */
+    .app-shell {
+      position: relative;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(42, 37, 31, var(--grain-opacity)) 0.7px, transparent 0.7px);
+      background-size: 16px 16px;
+      box-shadow: 0 0 0 1px var(--border), 0 20px 60px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 430px) {
+      .app-shell {
+        max-width: 100%;
+        box-shadow: none;
+      }
+      body {
+        background-color: var(--bg);
+      }
+    }
+
+    /* iPad / Tablet gentle expansion (Phone-first) */
+    @media (min-width: 768px) {
+      .app-shell,
+      .bottom-nav {
+        max-width: 680px;
+      }
+      .modal-sheet {
+        max-width: 520px;
+      }
+      .hero-banner {
+        height: 196px;
+      }
+      .app-shell main {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-float);
+      border-radius: 26px 26px 0 0;
+      padding: 22px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+      animation: sheetUp 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 460px) {
+      .modal-sheet {
+        border-radius: 26px;
+        padding-bottom: 24px;
+      }
+    }
+
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Checkbox */
+    .todo-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .todo-check.checked {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    /* Hide scrollbar cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Quote Bar */
+    .quote-bar {
+      border-left: 2px solid var(--secondary);
+      padding-left: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background-color: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Recording pulse */
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--danger);
+      animation: pulse 1.1s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* Editorial Hero Photo Banners */
+    .hero-banner {
+      position: relative;
+      height: 156px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background-image: linear-gradient(135deg, #E8DFD3 0%, #D5C8B8 52%, #C2B4A3 100%);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    [data-theme="dark"] .hero-banner {
+      background-image: linear-gradient(135deg, #2B2723 0%, #23201D 55%, #1A1816 100%);
+    }
+
+    .hero-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.55s ease, filter 0.3s ease;
+    }
+
+    .hero-banner img.is-loaded {
+      opacity: 1;
+    }
+
+    [data-theme="dark"] .hero-banner img {
+      filter: brightness(0.86) contrast(0.96);
+    }
+
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(23, 22, 20, 0.62), rgba(23, 22, 20, 0.12) 60%, transparent);
+      pointer-events: none;
+    }
+
+    .hero-banner-content {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      z-index: 2;
+      color: #FAF6F0;
+    }
+
+    .hero-banner-caption {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-banners-hidden .hero-banner {
+      display: none;
+    }
+
+    /* Toggle Switch */
+    .switch-track {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background-color: var(--border-strong);
+      position: relative;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-track.on {
+      background-color: var(--primary);
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .switch-track.on .switch-thumb {
+      transform: translateX(20px);
+    }
+
+    /* Visual Wooden Bookshelf (我的書櫃) */
+    .shelf-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .shelf-row {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shelf-books {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      gap: 7px;
+      padding: 14px 12px 0 12px;
+      min-height: 138px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .shelf-plank {
+      position: relative;
+      height: 13px;
+      border-radius: 3px 3px 5px 5px;
+      background: linear-gradient(180deg, #D5B895 0%, #B8936C 52%, #9A7550 100%);
+      box-shadow:
+        0 6px 14px rgba(42, 37, 31, 0.16),
+        inset 0 1px 0 rgba(255, 248, 236, 0.55);
+      z-index: 1;
+    }
+
+    .shelf-plank::after {
+      content: '';
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 100%;
+      height: 8px;
+      background: radial-gradient(ellipse at center, rgba(42, 37, 31, 0.16) 0%, transparent 72%);
+      pointer-events: none;
+    }
+
+    [data-theme="dark"] .shelf-plank {
+      background: linear-gradient(180deg, #523E2F 0%, #3E2E22 55%, #2B1F16 100%);
+      box-shadow:
+        0 7px 18px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 228, 196, 0.14);
+    }
+
+    [data-theme="dark"] .shelf-plank::after {
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45) 0%, transparent 72%);
+    }
+
+    .book-spine {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 3px 4px 2px 2px;
+      padding: 8px 2px 7px 2px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        inset -3px 0 6px rgba(0, 0, 0, 0.18),
+        inset 2px 0 3px rgba(255, 255, 255, 0.12),
+        2px 2px 6px rgba(24, 20, 16, 0.18);
+      background-image: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.02) 18%,
+        rgba(0, 0, 0, 0.04) 82%,
+        rgba(0, 0, 0, 0.22) 100%
+      );
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      transform-origin: bottom center;
+      flex-shrink: 0;
+    }
+
+    .book-spine:hover,
+    .book-spine:focus-visible {
+      transform: translateY(-9px);
+      box-shadow:
+        inset -3px 0 6px rgba(0, 0, 0, 0.18),
+        inset 2px 0 3px rgba(255, 255, 255, 0.14),
+        4px 10px 16px rgba(24, 20, 16, 0.24);
+      outline: none;
+    }
+
+    .book-spine:active {
+      transform: translateY(-5px) scale(0.98);
+    }
+
+    .spine-foil {
+      width: 68%;
+      height: 1px;
+      opacity: 0.45;
+      flex-shrink: 0;
+    }
+
+    .spine-title {
+      font-family: 'Noto Serif TC', Georgia, serif;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: 0.06em;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      max-height: 82px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .spine-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      position: absolute;
+      top: -3px;
+      right: 3px;
+      box-shadow: 0 0 0 1.5px var(--surface);
+    }
+
+    .shelf-empty {
+      width: 100%;
+      text-align: center;
+      padding: 28px 12px 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-30 flex items-center justify-between px-5 pt-5 pb-3"
+      style="background-color: var(--nav-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-top: calc(18px + env(safe-area-inset-top, 0px));">
+      <button type="button" onclick="switchView('home')" class="font-serif-tc text-[19px] font-semibold tracking-[0.18em]" style="color: var(--text);">
+        LIFEBOOK
+      </button>
+      <div class="flex items-center gap-1">
+        <!-- 生活小助手 -->
+        <button type="button" onclick="openAssistant()" aria-label="生活小助手"
+          class="w-9 h-9 rounded-full flex items-center justify-center transition hover:opacity-75 active:scale-95"
+          style="color: var(--text-secondary);">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+          </svg>
+        </button>
+        <!-- 主題切換 -->
+        <button type="button" onclick="toggleThemeQuick()" aria-label="切換淺色或深色主題"
+          class="w-9 h-9 rounded-full flex items-center justify-center transition hover:opacity-75 active:scale-95"
+          style="color: var(--text-secondary);">
+          <svg id="icon-theme-sun" class="w-[18px] h-[18px] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="icon-theme-moon" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <!-- 設定 -->
+        <button type="button" onclick="openSettings()" aria-label="設定"
+          class="w-9 h-9 rounded-full flex items-center justify-center transition hover:opacity-75 active:scale-95"
+          style="color: var(--text-secondary);">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 px-5 pt-2 pb-28 space-y-6">
+
+      <!-- ===== VIEW 1: 今日 (HOME) ===== -->
+      <section id="view-home" class="view-panel space-y-6">
+        <!-- Editorial Hero Banner -->
+        <div class="hero-banner mt-1">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+               alt="晨間陽光與咖啡"
+               loading="lazy"
+               onload="this.classList.add('is-loaded')"
+               onerror="this.style.display='none'" />
+          <div class="hero-banner-content space-y-0.5">
+            <p id="home-banner-date" class="text-[10.5px] tracking-[0.09em] opacity-85 tabular-nums"></p>
+            <p class="hero-banner-caption">好好生活，留下每一天。</p>
+          </div>
+        </div>
+
+        <!-- Editorial Date & Tagline -->
+        <div class="pt-1 pb-1 space-y-2">
+          <p id="home-date-line" class="text-[12px] tracking-[0.08em] tabular-nums" style="color: var(--text-muted);">
+            2026 年 12 月 31 日 · 星期四
+          </p>
+          <h1 class="font-serif-tc text-[25px] leading-[1.45] font-semibold tracking-[0.04em]" style="color: var(--text);">
+            好好生活，留下每一天。
+          </h1>
+        </div>
+
+        <!-- 2x2 Serene Entry Grid -->
+        <div class="grid grid-cols-2 gap-3.5">
+          <button type="button" onclick="quickGoJournal('文字')"
+            class="paper-card paper-card-interactive p-[18px] text-left flex flex-col justify-between min-h-[126px]">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background-color: var(--primary-tint); color: var(--primary);">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+            </div>
+            <div class="mt-4">
+              <div class="font-serif-tc text-[15px] font-semibold tracking-[0.04em]" style="color: var(--text);">今日札記</div>
+              <div class="text-[11px] mt-1 leading-snug" style="color: var(--text-muted);">快速記錄文字或心情</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="quickGoJournal('照片')"
+            class="paper-card paper-card-interactive p-[18px] text-left flex flex-col justify-between min-h-[126px]">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background-color: var(--secondary-tint); color: var(--secondary);">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <div class="mt-4">
+              <div class="font-serif-tc text-[15px] font-semibold tracking-[0.04em]" style="color: var(--text);">生活照片</div>
+              <div class="text-[11px] mt-1 leading-snug" style="color: var(--text-muted);">拍下或選取今日畫面</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="switchView('diet')"
+            class="paper-card paper-card-interactive p-[18px] text-left flex flex-col justify-between min-h-[126px]">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background-color: var(--secondary-tint); color: var(--secondary);">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                <line x1="6" y1="1" x2="6" y2="4"/>
+                <line x1="10" y1="1" x2="10" y2="4"/>
+                <line x1="14" y1="1" x2="14" y2="4"/>
+              </svg>
+            </div>
+            <div class="mt-4">
+              <div class="font-serif-tc text-[15px] font-semibold tracking-[0.04em]" style="color: var(--text);">飲食紀錄</div>
+              <div class="text-[11px] mt-1 leading-snug" style="color: var(--text-muted);">記錄餐別、熱量與蛋白質</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="switchView('library')"
+            class="paper-card paper-card-interactive p-[18px] text-left flex flex-col justify-between min-h-[126px]">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background-color: var(--primary-tint); color: var(--primary);">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <div class="mt-4">
+              <div class="font-serif-tc text-[15px] font-semibold tracking-[0.04em]" style="color: var(--text);">閱讀筆記</div>
+              <div class="text-[11px] mt-1 leading-snug" style="color: var(--text-muted);">佳句摘錄與閱讀心得</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Slim 生活小助手 Bar -->
+        <button type="button" onclick="openAssistant()"
+          class="paper-card paper-card-interactive w-full px-4 py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--surface-subtle); color: var(--primary);">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+              </svg>
+            </div>
+            <div class="text-left">
+              <div class="text-[13px] font-medium" style="color: var(--text);">生活小助手</div>
+              <div class="text-[11px]" style="color: var(--text-muted);">常用捷徑・計算機・節拍器・快速查詢</div>
+            </div>
+          </div>
+          <svg class="w-4 h-4" style="color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+
+        <!-- 今日生活摘要 -->
+        <div class="pt-1 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif-tc text-[14px] font-semibold tracking-[0.08em]" style="color: var(--text-secondary);">
+              今日生活摘要
+            </h2>
+            <span class="text-[11px] tabular-nums" style="color: var(--text-muted);">本機保存</span>
+          </div>
+          <div class="paper-card px-4 py-4">
+            <div class="grid grid-cols-4 divide-x text-center" style="--tw-divide-opacity: 1; border-color: var(--border);">
+              <div class="px-1">
+                <div id="stat-home-todos" class="font-serif-tc text-[19px] font-semibold tabular-nums" style="color: var(--primary);">0/0</div>
+                <div class="text-[10px] mt-1" style="color: var(--text-muted);">待辦完成</div>
+              </div>
+              <div class="px-1" style="border-left: 1px solid var(--border);">
+                <div id="stat-home-diet" class="font-serif-tc text-[19px] font-semibold tabular-nums" style="color: var(--secondary);">0</div>
+                <div class="text-[10px] mt-1" style="color: var(--text-muted);">飲食紀錄</div>
+              </div>
+              <div class="px-1" style="border-left: 1px solid var(--border);">
+                <div id="stat-home-notes" class="font-serif-tc text-[19px] font-semibold tabular-nums" style="color: var(--primary);">0</div>
+                <div class="text-[10px] mt-1" style="color: var(--text-muted);">閱讀筆記</div>
+              </div>
+              <div class="px-1" style="border-left: 1px solid var(--border);">
+                <div id="stat-home-journal" class="font-serif-tc text-[19px] font-semibold tabular-nums" style="color: var(--secondary);">0</div>
+                <div class="text-[10px] mt-1" style="color: var(--text-muted);">今日札記</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Editorial Quote Footer -->
+        <div class="px-1 pt-1">
+          <div class="quote-bar">
+            <p class="font-serif-tc text-[13px] leading-[1.8]" style="color: var(--text-secondary);">
+              生活不在別處，而在每一個願意停下來書寫的片刻。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 2: 日誌 (JOURNAL & TIMELINE) ===== -->
+      <section id="view-journal" class="view-panel hidden space-y-5">
+        <div class="pt-2">
+          <h1 class="font-serif-tc text-[22px] font-semibold tracking-[0.06em]" style="color: var(--text);">日誌</h1>
+          <p class="text-[12px] mt-1" style="color: var(--text-muted);">文字與畫面，安靜安放在時間軸裡</p>
+        </div>
+
+        <!-- Editorial Hero Banner -->
+        <div class="hero-banner">
+          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80"
+               alt="攤開的紙本筆記本與鋼筆"
+               loading="lazy"
+               onload="this.classList.add('is-loaded')"
+               onerror="this.style.display='none'" />
+          <div class="hero-banner-content">
+            <p class="hero-banner-caption">落筆成篇，安放日常片段。</p>
+          </div>
+        </div>
+
+        <!-- Journal Composer -->
+        <div class="paper-card p-4 space-y-3">
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
+            <button type="button" data-composer="文字" onclick="setComposerMode('文字')" class="composer-tab py-1.5 rounded-xl text-[12px] transition">文字</button>
+            <button type="button" data-composer="照片" onclick="setComposerMode('照片')" class="composer-tab py-1.5 rounded-xl text-[12px] transition">照片</button>
+          </div>
+
+          <textarea id="journal-text-input" rows="3" placeholder="寫下此刻的想法、風景或心情…" class="paper-input resize-none leading-relaxed"></textarea>
+
+          <!-- Photo Box -->
+          <div id="composer-photo-box" class="hidden space-y-2">
+            <div class="flex items-center justify-between text-[12px]">
+              <label class="btn-ghost px-3 py-1.5 cursor-pointer">
+                選擇或拍攝照片
+                <input id="journal-photo-input" type="file" accept="image/*" class="hidden" onchange="handleJournalPhotoSelect(event)" />
+              </label>
+              <span class="text-[11px]" style="color: var(--text-muted);">自動壓縮並存於本機</span>
+            </div>
+            <div id="journal-photo-preview-wrap" class="hidden relative">
+              <img id="journal-photo-preview" alt="預覽照片" class="w-full h-40 object-cover rounded-xl" />
+              <button type="button" onclick="clearJournalPhoto()" class="absolute top-2 right-2 w-7 h-7 rounded-full text-[12px] flex items-center justify-center" style="background-color: rgba(20,18,16,0.65); color: #fff;">✕</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <select id="journal-category-select" class="paper-input py-2 px-3 text-[12px] w-auto">
+              <option value="札記">札記</option>
+              <option value="生活">生活</option>
+              <option value="靈感">靈感</option>
+              <option value="感恩">感恩</option>
+            </select>
+            <button type="button" onclick="saveJournalEntry()" class="btn-primary px-5 py-2 text-[12px]">儲存紀錄</button>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div id="journal-filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <!-- Chronological Timeline -->
+        <div id="journal-timeline" class="space-y-4"></div>
+      </section>
+
+      <!-- ===== VIEW 3: 行程 (TODO & SCHEDULE) ===== -->
+      <section id="view-todo" class="view-panel hidden space-y-5">
+        <div class="pt-2">
+          <h1 class="font-serif-tc text-[22px] font-semibold tracking-[0.06em]" style="color: var(--text);">行程</h1>
+          <p class="text-[12px] mt-1" style="color: var(--text-muted);">輕盈安排今天的節奏，逐一劃掉已完成的事</p>
+        </div>
+
+        <!-- Editorial Hero Banner -->
+        <div class="hero-banner">
+          <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=900&q=80"
+               alt="極簡晨間規劃與茶杯"
+               loading="lazy"
+               onload="this.classList.add('is-loaded')"
+               onerror="this.style.display='none'" />
+          <div class="hero-banner-content">
+            <p class="hero-banner-caption">從容安排，與時間和平共處。</p>
+          </div>
+        </div>
+
+        <!-- Add Todo Composer -->
+        <div class="paper-card p-4 space-y-3">
+          <input id="todo-text-input" type="text" placeholder="新增待辦事項或行程…"
+            onkeydown="if(event.key==='Enter') addTodoItem()"
+            class="paper-input" />
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <input id="todo-time-input" type="time" class="paper-input py-1.5 px-2.5 text-[12px] w-auto tabular-nums" />
+              <div class="flex items-center gap-2 text-[11px]" style="color: var(--text-secondary);">
+                <label class="flex items-center gap-1 cursor-pointer">
+                  <input type="radio" name="todo-prio" value="normal" checked class="accent-[#2D4A3E]" /> 一般
+                </label>
+                <label class="flex items-center gap-1 cursor-pointer">
+                  <input type="radio" name="todo-prio" value="high" class="accent-[#9B7A5B]" /> 重要
+                </label>
+              </div>
+            </div>
+            <button type="button" onclick="addTodoItem()" class="btn-primary px-4 py-2 text-[12px] shrink-0">+ 新增行程</button>
+          </div>
+        </div>
+
+        <!-- Active Todos -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-0.5">
+            <h2 class="text-[12px] font-medium tracking-[0.06em]" style="color: var(--text-secondary);">今日待辦</h2>
+            <span id="todo-pending-count" class="text-[11px] tabular-nums" style="color: var(--text-muted);">0</span>
+          </div>
+          <div id="todo-pending-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Completed Todos -->
+        <div class="space-y-2.5 pt-1">
+          <div class="flex items-center justify-between px-0.5">
+            <h2 class="text-[12px] font-medium tracking-[0.06em]" style="color: var(--text-muted);">已完成</h2>
+            <span id="todo-done-count" class="text-[11px] tabular-nums" style="color: var(--text-muted);">0</span>
+          </div>
+          <div id="todo-done-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ===== VIEW 4: 飲食 (DIET) ===== -->
+      <section id="view-diet" class="view-panel hidden space-y-5">
+        <div class="flex items-end justify-between pt-2">
+          <div>
+            <h1 class="font-serif-tc text-[22px] font-semibold tracking-[0.06em]" style="color: var(--text);">飲食</h1>
+            <p class="text-[12px] mt-1" style="color: var(--text-muted);">好好吃飯，溫柔照顧每一天的身體</p>
+          </div>
+        </div>
+
+        <!-- Editorial Hero Banner -->
+        <div class="hero-banner">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80"
+               alt="新鮮蔬果沙拉碗"
+               loading="lazy"
+               onload="this.classList.add('is-loaded')"
+               onerror="this.style.display='none'" />
+          <div class="hero-banner-content">
+            <p class="hero-banner-caption">一餐一飯，滋養身心與能量。</p>
+          </div>
+        </div>
+
+        <!-- Add Diet Composer -->
+        <div class="paper-card p-4 space-y-3">
+          <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
+            <button type="button" data-meal="早餐" onclick="setMealType('早餐')" class="meal-tab py-1.5 rounded-xl text-[12px] transition">早餐</button>
+            <button type="button" data-meal="午餐" onclick="setMealType('午餐')" class="meal-tab py-1.5 rounded-xl text-[12px] transition">午餐</button>
+            <button type="button" data-meal="晚餐" onclick="setMealType('晚餐')" class="meal-tab py-1.5 rounded-xl text-[12px] transition">晚餐</button>
+            <button type="button" data-meal="點心" onclick="setMealType('點心')" class="meal-tab py-1.5 rounded-xl text-[12px] transition">點心</button>
+          </div>
+          <input id="diet-food-input" type="text" placeholder="今天吃了什麼？（例如：溫沙拉、燕麥拿鐵）" oninput="updateDietEstimatePreview()" class="paper-input" />
+
+          <input id="diet-note-input" type="text" placeholder="心得或備註（選填）" class="paper-input" />
+
+          <div id="diet-estimate-preview" class="hidden px-3 py-2 rounded-xl text-[11.5px] flex items-center justify-between gap-2"
+            style="background-color: var(--primary-tint); color: var(--primary);">
+            <span id="diet-estimate-text" class="tabular-nums">約 0 kcal · 蛋白質約 0 g</span>
+            <span class="text-[10px] opacity-75 shrink-0">自動估算</span>
+          </div>
+
+          <div id="diet-photo-preview-wrap" class="hidden relative">
+            <img id="diet-photo-preview" alt="餐點照片預覽" class="w-full h-36 object-cover rounded-xl" />
+            <button type="button" onclick="clearDietPhoto()" class="absolute top-2 right-2 w-7 h-7 rounded-full text-[12px] flex items-center justify-center" style="background-color: rgba(20,18,16,0.65); color: #fff;">✕</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <label class="btn-ghost px-3 py-2 text-[12px] cursor-pointer">
+              拍照／選圖
+              <input id="diet-photo-input" type="file" accept="image/*" class="hidden" onchange="handleDietPhotoSelect(event)" />
+            </label>
+            <button type="button" onclick="saveDietEntry()" class="btn-primary px-5 py-2 text-[12px]">儲存飲食</button>
+          </div>
+        </div>
+
+        <div id="diet-list-wrap" class="space-y-3"></div>
+      </section>
+
+      <!-- ===== VIEW 5: 藏書 (LIBRARY & HYREAD) ===== -->
+      <section id="view-library" class="view-panel hidden space-y-5">
+        <div class="flex items-end justify-between pt-2">
+          <div>
+            <h1 class="font-serif-tc text-[22px] font-semibold tracking-[0.06em]" style="color: var(--text);">藏書</h1>
+            <p class="text-[12px] mt-1" style="color: var(--text-muted);">閱讀筆記、書籤劃線與個人知識整理</p>
+          </div>
+          <button type="button" onclick="openReadingNoteModal()"
+            class="btn-primary px-3.5 py-2 text-[12px] shrink-0">+ 新增筆記</button>
+        </div>
+
+        <!-- Editorial Hero Banner -->
+        <div class="hero-banner">
+          <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80"
+               alt="午後光影下的書頁與木質書架"
+               loading="lazy"
+               onload="this.classList.add('is-loaded')"
+               onerror="this.style.display='none'" />
+          <div class="hero-banner-content">
+            <p class="hero-banner-caption">讀書如逢故人，字句留存心間。</p>
+          </div>
+        </div>
+
+        <!-- HyRead 電子書 Entry Card -->
+        <button type="button" onclick="openHyreadModal()"
+          class="paper-card paper-card-interactive w-full p-4 flex items-center justify-between gap-3 text-left">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background-color: var(--primary-tint); color: var(--primary);">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="font-serif-tc text-[15px] font-semibold" style="color: var(--text);">開啟 HyRead 電子書</div>
+              <div id="hyread-entry-subtitle" class="text-[11px] truncate mt-0.5" style="color: var(--text-muted);">尚未設定 App 連結</div>
+            </div>
+          </div>
+          <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+
+        <!-- 我的書櫃 (Visual Wooden Bookshelf) -->
+        <section class="paper-card p-5 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-baseline gap-2">
+                <h2 class="font-serif-tc text-[16px] font-semibold tracking-[0.06em]" style="color: var(--text);">我的書櫃</h2>
+                <span id="bookshelf-counter" class="font-serif-tc text-[12px] tabular-nums" style="color: var(--secondary);">已讀 0 本</span>
+              </div>
+              <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">點選書背回顧筆記與閱讀心得</p>
+            </div>
+            <button type="button" onclick="openAddBookToShelfModal()"
+              class="btn-ghost px-2.5 py-1.5 text-[11px] font-medium shrink-0">+ 上架書籍</button>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div class="inline-flex p-0.5 rounded-full" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
+              <button id="shelf-mode-finished" type="button" onclick="setShelfMode('finished')"
+                class="px-3 py-1 rounded-full text-[11px] transition">已讀書架</button>
+              <button id="shelf-mode-all" type="button" onclick="setShelfMode('all')"
+                class="px-3 py-1 rounded-full text-[11px] transition">全部藏書</button>
+            </div>
+            <div id="shelf-legend" class="hidden flex items-center gap-2.5 text-[10px]" style="color: var(--text-muted);">
+              <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--primary);"></span>閱讀中</span>
+              <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--secondary);"></span>想讀</span>
+            </div>
+          </div>
+
+          <!-- 月份書櫃分頁列 -->
+          <div id="bookshelf-month-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+          <div id="wooden-bookshelf" class="shelf-wrap"></div>
+        </section>
+
+        <!-- Search & Status Filter -->
+        <div class="space-y-3">
+          <div class="relative">
+            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="reading-search-input" type="search" oninput="renderReadingNotes()" placeholder="搜尋書名、作者、佳句或心得…"
+              class="paper-input" style="padding-left: 38px;" />
+          </div>
+          <div id="book-status-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+        </div>
+
+        <!-- Reading Notes List -->
+        <div id="reading-notes-list" class="space-y-3.5"></div>
+
+        <!-- HyRead 閱讀資料整理 -->
+        <div class="paper-card p-5 space-y-3.5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="font-serif-tc text-[15px] font-semibold" style="color: var(--text);">HyRead 閱讀資料整理</h2>
+              <p class="text-[11px] mt-0.5" style="color: var(--secondary);">本機手動整理模式（未啟用自動同步）</p>
+            </div>
+            <button type="button" onclick="openHyreadImportModal()"
+              class="px-3 py-1.5 rounded-full text-[11px] font-medium shrink-0"
+              style="background-color: var(--secondary-tint); color: var(--secondary);">手動匯入</button>
+          </div>
+
+          <details class="rounded-xl p-3" style="background-color: var(--surface-subtle);">
+            <summary class="cursor-pointer text-[12px] font-medium list-none flex items-center justify-between" style="color: var(--text-secondary);">
+              <span>查看整理 4 步驟說明</span>
+              <span>▾</span>
+            </summary>
+            <ol class="mt-3 space-y-2 text-[12px] leading-relaxed" style="color: var(--text-muted);">
+              <li><span class="font-medium" style="color: var(--text);">1. HyRead 閱讀</span> — 在 HyRead 閱讀借閱或購買的電子書。</li>
+              <li><span class="font-medium" style="color: var(--text);">2. 收藏重點</span> — 使用書籤、劃線及筆記標記重點。</li>
+              <li><span class="font-medium" style="color: var(--text);">3. 整理到 LIFEBOOK</span> — 透過手動匯入或逐則記錄頁碼與心得。</li>
+              <li><span class="font-medium" style="color: var(--text);">4. 累積個人知識</span> — 透過搜尋與狀態分類隨時回顧。</li>
+            </ol>
+          </details>
+
+          <button type="button" onclick="openHyreadImportModal()"
+            class="w-full py-2.5 rounded-xl border border-dashed text-[12px] font-medium transition"
+            style="border-color: var(--border-strong); color: var(--text-secondary);">
+            匯入文字、.txt / .md / .json 筆記
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav">
+      <div class="grid grid-cols-5 h-[62px]">
+        <button type="button" data-nav="home" onclick="switchView('home')" class="nav-btn active flex flex-col items-center justify-center gap-1">
+          <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/>
+          </svg>
+          <span class="text-[11px] tracking-[0.04em]">今日</span>
+        </button>
+        <button type="button" data-nav="journal" onclick="switchView('journal')" class="nav-btn flex flex-col items-center justify-center gap-1">
+          <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+          <span class="text-[11px] tracking-[0.04em]">日誌</span>
+        </button>
+        <button type="button" data-nav="todo" onclick="switchView('todo')" class="nav-btn flex flex-col items-center justify-center gap-1">
+          <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 11 12 14 22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span class="text-[11px] tracking-[0.04em]">行程</span>
+        </button>
+        <button type="button" data-nav="diet" onclick="switchView('diet')" class="nav-btn flex flex-col items-center justify-center gap-1">
+          <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+          </svg>
+          <span class="text-[11px] tracking-[0.04em]">飲食</span>
+        </button>
+        <button type="button" data-nav="library" onclick="switchView('library')" class="nav-btn flex flex-col items-center justify-center gap-1">
+          <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span class="text-[11px] tracking-[0.04em]">藏書</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL: 生活小助手 ==================== -->
+  <div id="modal-assistant" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-assistant')">
+    <div class="modal-sheet space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-tc text-[18px] font-semibold" style="color: var(--text);">生活小助手</h3>
+          <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">常用捷徑與隨手小工具</p>
+        </div>
+        <button type="button" onclick="closeModal('modal-assistant')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--text-muted);">✕</button>
+      </div>
+
+      <!-- Quick Query -->
+      <div class="grid grid-cols-3 gap-2">
+        <a href="https://www.google.com/search?q=台北內湖天氣" target="_blank" rel="noopener"
+          class="btn-ghost py-2 text-center text-[12px]">查天氣</a>
+        <a href="https://www.google.com/maps" target="_blank" rel="noopener"
+          class="btn-ghost py-2 text-center text-[12px]">查地點</a>
+        <a href="https://www.google.com/" target="_blank" rel="noopener"
+          class="btn-ghost py-2 text-center text-[12px]">查資料</a>
+      </div>
+
+      <!-- App Launchers -->
+      <div class="space-y-2">
+        <div class="text-[11px] font-medium tracking-[0.06em]" style="color: var(--text-muted);">常用工具與 App</div>
+        <div class="grid grid-cols-3 gap-2 text-[12px]">
+          <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn-ghost py-2.5 text-center">Google Maps</a>
+          <a href="https://chatgpt.com" target="_blank" rel="noopener" class="btn-ghost py-2.5 text-center">ChatGPT</a>
+          <a href="calshow://" class="btn-ghost py-2.5 text-center">行事曆</a>
+          <a href="x-apple-reminderkit://" class="btn-ghost py-2.5 text-center">提醒事項</a>
+          <a href="mobilenotes://" class="btn-ghost py-2.5 text-center">備忘錄</a>
+          <button type="button" onclick="toggleAssistantTool('calc')" class="btn-ghost py-2.5 text-center">計算機</button>
+          <a href="https://www.esunbank.com" target="_blank" rel="noopener" class="btn-ghost py-2.5 text-center">玉山銀行</a>
+          <a href="https://easywallet.easycard.com.tw" target="_blank" rel="noopener" class="btn-ghost py-2.5 text-center">Easy Wallet</a>
+          <a href="https://ebook.hyread.com.tw" target="_blank" rel="noopener" class="btn-ghost py-2.5 text-center">HyRead</a>
+          <a href="https://ebus.gov.taipei" target="_blank" rel="noopener" class="btn-ghost py-2.5 text-center">等公車</a>
+          <a href="https://tw.trip.com" target="_blank" rel="noopener" class="btn-ghost py-2.5 text-center">Trip</a>
+          <button type="button" onclick="toggleAssistantTool('metro')" class="btn-ghost py-2.5 text-center">節拍器</button>
+        </div>
+      </div>
+
+      <!-- Built-in Calculator -->
+      <div id="tool-calc" class="hidden p-4 rounded-2xl space-y-3" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
+        <div class="flex items-center justify-between text-[11px]" style="color: var(--text-muted);">
+          <span>簡易計算機</span>
+          <button type="button" onclick="calcClear()" class="underline">清除</button>
+        </div>
+        <div id="calc-display" class="text-right font-serif-tc text-[24px] tabular-nums py-1 px-2 overflow-x-auto" style="color: var(--text);">0</div>
+        <div class="grid grid-cols-4 gap-2 text-[14px] tabular-nums">
+          <button type="button" onclick="calcInput('7')" class="paper-card py-2.5">7</button>
+          <button type="button" onclick="calcInput('8')" class="paper-card py-2.5">8</button>
+          <button type="button" onclick="calcInput('9')" class="paper-card py-2.5">9</button>
+          <button type="button" onclick="calcInput('/')" class="paper-card py-2.5" style="color: var(--secondary);">÷</button>
+          <button type="button" onclick="calcInput('4')" class="paper-card py-2.5">4</button>
+          <button type="button" onclick="calcInput('5')" class="paper-card py-2.5">5</button>
+          <button type="button" onclick="calcInput('6')" class="paper-card py-2.5">6</button>
+          <button type="button" onclick="calcInput('*')" class="paper-card py-2.5" style="color: var(--secondary);">×</button>
+          <button type="button" onclick="calcInput('1')" class="paper-card py-2.5">1</button>
+          <button type="button" onclick="calcInput('2')" class="paper-card py-2.5">2</button>
+          <button type="button" onclick="calcInput('3')" class="paper-card py-2.5">3</button>
+          <button type="button" onclick="calcInput('-')" class="paper-card py-2.5" style="color: var(--secondary);">−</button>
+          <button type="button" onclick="calcInput('0')" class="paper-card py-2.5">0</button>
+          <button type="button" onclick="calcInput('.')" class="paper-card py-2.5">.</button>
+          <button type="button" onclick="calcEval()" class="btn-primary py-2.5">=</button>
+          <button type="button" onclick="calcInput('+')" class="paper-card py-2.5" style="color: var(--secondary);">+</button>
+        </div>
+      </div>
+
+      <!-- Built-in Running Cadence Metronome -->
+      <div id="tool-metro" class="hidden p-4 rounded-2xl space-y-3" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-medium" style="color: var(--text);">跑步步頻節拍器</span>
+          <span class="font-serif-tc text-[18px] tabular-nums" style="color: var(--primary);"><span id="metro-bpm-val">180</span> <span class="text-[11px] font-sans" style="color: var(--text-muted);">BPM</span></span>
+        </div>
+        <input id="metro-bpm-slider" type="range" min="140" max="200" value="180" oninput="setMetroBpm(this.value)" class="w-full accent-[#2D4A3E]" />
+        <button id="btn-metro-toggle" type="button" onclick="toggleMetronome()" class="btn-primary w-full py-2.5 text-[12px]">開始節拍</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: 設定 ==================== -->
+  <div id="modal-settings" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-settings')">
+    <div class="modal-sheet space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-tc text-[18px] font-semibold" style="color: var(--text);">設定</h3>
+        <button type="button" onclick="closeModal('modal-settings')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--text-muted);">✕</button>
+      </div>
+
+      <!-- 外觀主題 -->
+      <div class="space-y-2">
+        <div class="text-[12px] font-medium" style="color: var(--text-secondary);">外觀主題</div>
+        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
+          <button type="button" data-theme-opt="system" onclick="setThemePref('system')" class="theme-opt-btn py-2 rounded-xl text-[12px] transition">跟隨系統</button>
+          <button type="button" data-theme-opt="light" onclick="setThemePref('light')" class="theme-opt-btn py-2 rounded-xl text-[12px] transition">淺色</button>
+          <button type="button" data-theme-opt="dark" onclick="setThemePref('dark')" class="theme-opt-btn py-2 rounded-xl text-[12px] transition">深色</button>
+        </div>
+      </div>
+
+      <!-- 顯示分頁情境照片 -->
+      <div class="flex items-center justify-between pt-2 hairline-t">
+        <div>
+          <div class="text-[13px] font-medium" style="color: var(--text);">顯示分頁情境照片</div>
+          <div class="text-[11px]" style="color: var(--text-muted);">關閉後切換為純淨文字版面</div>
+        </div>
+        <button id="btn-banner-toggle" type="button" role="switch" aria-checked="true" onclick="toggleBannerPref()"
+          class="switch-track on" aria-label="切換顯示分頁情境照片">
+          <span class="switch-thumb"></span>
+        </button>
+      </div>
+
+      <!-- HyRead 外部連結設定 -->
+      <div class="space-y-2 pt-2 hairline-t">
+        <div>
+          <div class="text-[13px] font-medium" style="color: var(--text);">HyRead 電子書連結</div>
+          <div class="text-[11px]" style="color: var(--text-muted);">可填寫 HyRead 網頁版網址或 App Scheme，留空則開啟手動匯入</div>
+        </div>
+        <div class="flex gap-2">
+          <input id="hyread-url-input" type="url" placeholder="https://ebook.hyread.com.tw" class="paper-input flex-1 text-[12px]" />
+          <button type="button" onclick="saveHyreadUrl()" class="btn-primary px-3.5 py-2 text-[12px] shrink-0">儲存</button>
+        </div>
+      </div>
+
+      <!-- 隱私密碼鎖 -->
+      <div class="space-y-2.5 pt-2 hairline-t">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[13px] font-medium" style="color: var(--text);">4 位數隱私密碼鎖</div>
+            <div class="text-[11px]" style="color: var(--text-muted);">僅儲存於本機裝置</div>
+          </div>
+          <button id="btn-pin-toggle" type="button" onclick="togglePinSetting()" class="btn-ghost px-3.5 py-1.5 text-[12px]">啟用</button>
+        </div>
+        <div id="pin-setup-row" class="hidden flex gap-2 pt-1">
+          <input id="pin-setup-input" type="password" inputmode="numeric" maxlength="4" placeholder="輸入 4 位數字" class="paper-input flex-1 tracking-[0.3em] tabular-nums" />
+          <button type="button" onclick="saveNewPin()" class="btn-primary px-4 py-2 text-[12px] shrink-0">儲存</button>
+        </div>
+      </div>
+
+      <!-- 資料備份 -->
+      <div class="space-y-2.5 pt-2 hairline-t">
+        <div class="text-[13px] font-medium" style="color: var(--text);">本機資料備份</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="exportBackupJson()" class="btn-ghost py-2.5 text-[12px]">匯出 JSON</button>
+          <label class="btn-ghost py-2.5 text-[12px] text-center cursor-pointer">
+            匯入 JSON
+            <input type="file" accept=".json" class="hidden" onchange="importBackupJson(event)" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: 書籍詳情與閱讀回顧 ==================== -->
+  <div id="modal-book-detail" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-book-detail')">
+    <div class="modal-sheet space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] tracking-[0.08em]" style="color: var(--text-muted);">書籍詳情與閱讀回顧</span>
+        <button type="button" onclick="closeModal('modal-book-detail')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--text-muted);">✕</button>
+      </div>
+
+      <!-- Cover Preview Card -->
+      <div id="book-detail-cover" class="rounded-2xl p-5 flex flex-col justify-between min-h-[124px] relative overflow-hidden shadow-md">
+        <div class="flex items-center justify-between text-[10px] tracking-[0.14em] opacity-80">
+          <span id="book-detail-source">手動新增</span>
+          <span id="book-detail-date" class="tabular-nums"></span>
+        </div>
+        <div class="pt-4">
+          <h3 id="book-detail-title" class="font-serif-tc text-[20px] font-semibold leading-snug">書名</h3>
+          <p id="book-detail-author" class="text-[12px] opacity-85 mt-1">作者</p>
+        </div>
+      </div>
+
+      <!-- Status Selector & Note Count -->
+      <div class="flex items-center justify-between gap-3 p-3 rounded-2xl" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
+        <div class="flex items-center gap-2 min-w-0">
+          <label for="book-detail-status" class="text-[12px] shrink-0" style="color: var(--text-secondary);">閱讀狀態</label>
+          <select id="book-detail-status" onchange="updateBookStatusFromDetail(this.value)"
+            class="paper-input py-1.5 px-2.5 text-[12px] w-auto">
+            <option value="已讀完">已讀完</option>
+            <option value="正在閱讀">正在閱讀</option>
+            <option value="想讀書單">想讀書單</option>
+          </select>
+        </div>
+        <span id="book-detail-count" class="text-[11px] tabular-nums shrink-0" style="color: var(--text-muted);">0 則筆記</span>
+      </div>
+
+      <!-- Linked Notes List -->
+      <div class="space-y-2">
+        <div class="text-[11px] font-medium tracking-[0.06em]" style="color: var(--text-muted);">關聯閱讀筆記與佳句</div>
+        <div id="book-detail-notes" class="space-y-2.5 max-h-60 overflow-y-auto pr-0.5"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex gap-2 pt-2 hairline-t">
+        <button type="button" onclick="addNoteForCurrentBook()" class="btn-primary flex-1 py-2.5 text-[12px]">+ 新增此書筆記</button>
+        <button type="button" onclick="removeCurrentBookFromShelf()" class="btn-ghost px-3.5 py-2.5 text-[12px]" style="color: var(--danger);">從書櫃移除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: 新增／編輯 閱讀筆記 ==================== -->
+  <div id="modal-reading-note" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-reading-note')">
+    <div class="modal-sheet space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-note-title" class="font-serif-tc text-[18px] font-semibold" style="color: var(--text);">新增閱讀筆記</h3>
+        <button type="button" onclick="closeModal('modal-reading-note')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--text-muted);">✕</button>
+      </div>
+      <input id="note-edit-id" type="hidden" />
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="note-book-title" type="text" placeholder="書名 *" class="paper-input" />
+        <input id="note-book-author" type="text" placeholder="作者" class="paper-input" />
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <select id="note-status" class="paper-input px-2.5">
+          <option value="正在閱讀">正在閱讀</option>
+          <option value="想讀書單">想讀書單</option>
+          <option value="已讀完">已讀完</option>
+        </select>
+        <input id="note-date" type="date" class="paper-input px-2 tabular-nums" />
+        <input id="note-page" type="text" placeholder="頁碼 P.42" class="paper-input px-2.5" />
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <select id="note-type" class="paper-input">
+          <option value="佳句劃線">佳句劃線</option>
+          <option value="書籤">書籤</option>
+          <option value="筆記">筆記</option>
+          <option value="閱讀心得">閱讀心得</option>
+        </select>
+        <select id="note-source" class="paper-input">
+          <option value="手動新增">手動新增</option>
+          <option value="HyRead 借閱">HyRead 借閱</option>
+          <option value="HyRead 購買">HyRead 購買</option>
+          <option value="HyRead 手動匯入">HyRead 手動匯入</option>
+        </select>
+      </div>
+      <textarea id="note-quote" rows="2" placeholder="劃線佳句…" class="paper-input font-serif-tc resize-none"></textarea>
+      <textarea id="note-reflection" rows="3" placeholder="個人心得…" class="paper-input resize-none"></textarea>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="saveReadingNote()" class="btn-primary flex-1 py-2.5 text-[13px]">儲存至本機</button>
+        <button type="button" onclick="closeModal('modal-reading-note')" class="btn-ghost px-4 py-2.5 text-[13px]">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: 手動匯入 HyRead 資料 ==================== -->
+  <div id="modal-hyread-import" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-hyread-import')">
+    <div class="modal-sheet space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-tc text-[18px] font-semibold" style="color: var(--text);">手動匯入 HyRead 資料</h3>
+          <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">貼上文字或上傳 .txt / .md / .json，預覽後寫入本機</p>
+        </div>
+        <button type="button" onclick="closeModal('modal-hyread-import')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--text-muted);">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="import-book-title" type="text" placeholder="預設書名" class="paper-input" />
+        <input id="import-book-author" type="text" placeholder="預設作者" class="paper-input" />
+      </div>
+      <div class="flex items-center justify-between text-[11px]" style="color: var(--text-secondary);">
+        <span>匯入內容</span>
+        <label class="cursor-pointer underline" style="color: var(--primary);">
+          選擇本機檔案
+          <input type="file" accept=".txt,.md,.json" class="hidden" onchange="handleHyreadFileSelect(event)" />
+        </label>
+      </div>
+      <textarea id="import-raw-text" rows="5" placeholder="每行一則，頁碼可選填：&#10;P.42 所謂的自由，就是被別人討厭。&#10;P.88 一切煩惱都是人際關係的煩惱。" class="paper-input resize-none"></textarea>
+      <button type="button" onclick="previewHyreadImport()" class="btn-ghost w-full py-2 text-[12px]">解析並預覽</button>
+      <div id="import-preview-area" class="hidden space-y-2 pt-2 hairline-t">
+        <div class="text-[11px]" style="color: var(--text-secondary);">預覽共 <span id="import-preview-count" class="tabular-nums font-medium">0</span> 則</div>
+        <div id="import-preview-list" class="max-h-36 overflow-y-auto space-y-1.5"></div>
+        <button type="button" onclick="confirmHyreadImport()" class="btn-primary w-full py-2.5 text-[12px]">確認匯入至本機筆記</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX ==================== -->
+  <div id="modal-lightbox" class="modal-backdrop hidden items-center justify-center p-4" onclick="closeModal('modal-lightbox')">
+    <img id="lightbox-img" alt="照片預覽" class="max-w-full max-h-[85dvh] rounded-2xl shadow-2xl" />
+  </div>
+
+  <!-- ==================== PRIVACY LOCK OVERLAY ==================== -->
+  <div id="lock-overlay" class="hidden fixed inset-0 z-[80] flex flex-col items-center justify-center p-6" style="background-color: var(--bg);">
+    <div class="w-full max-w-[300px] text-center space-y-5">
+      <div class="font-serif-tc text-[22px] font-semibold tracking-[0.2em]" style="color: var(--text);">LIFEBOOK</div>
+      <p class="text-[12px]" style="color: var(--text-muted);">請輸入 4 位數隱私密碼</p>
+      <input id="lock-pin-input" type="password" inputmode="numeric" maxlength="4"
+        oninput="if(this.value.length===4) unlockWithPin()"
+        class="paper-input text-center text-[20px] tracking-[0.5em] tabular-nums" placeholder="••••" />
+      <p id="lock-error" class="hidden text-[12px]" style="color: var(--danger);">密碼不正確，請再試一次</p>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="toast">已儲存</div>
+
+  <script>
+    // ---------- Constants & Storage ----------
+    const DB_NAME = 'LIFEBOOK_DB_V2';
+    const DB_STORE = 'state';
+    const DB_KEY = 'main';
+    const THEME_KEY = 'lifebook_theme_pref';
+    const HYREAD_URL_KEY = 'lifebook_hyread_url';
+    const BANNER_PREF_KEY = 'lifebook_show_banners';
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function starterState() {
+      const today = todayISO();
+      return {
+        pin: '',
+        journal: [
+          {
+            id: 'j_seed_1',
+            date: today,
+            time: '09:15',
+            type: '文字',
+            category: '札記',
+            text: '早上的陽光從窗簾縫透進來，沖了一杯淺焙手沖，打算把今年最後一天留給整理與閱讀。',
+            photo: '',
+            audio: ''
+          }
+        ],
+        todos: [
+          { id: 't_seed_1', text: '整理年底書單與閱讀筆記', time: '14:00', prio: 'high', done: false, date: today },
+          { id: 't_seed_2', text: '散步 30 分鐘', time: '17:30', prio: 'normal', done: false, date: today },
+          { id: 't_seed_3', text: '泡一杯手沖咖啡', time: '09:00', prio: 'normal', done: true, date: today }
+        ],
+        diet: [
+          {
+            id: 'd_seed_1',
+            date: today,
+            time: '08:40',
+            meal: '早餐',
+            food: '酸種麵包佐水煮蛋、黑咖啡',
+            kcal: 380,
+            protein: 18,
+            note: '安靜吃完早晨的第一餐',
+            photo: ''
+          }
+        ],
+        readingNotes: [
+          {
+            id: 'rn_seed_1',
+            bookTitle: '眾神之島',
+            author: '光風',
+            status: '已讀完',
+            date: today,
+            page: 'P.96',
+            type: '閱讀心得',
+            source: '手動新增',
+            quote: '海風吹過島嶼的時候，時間像被摺疊起來一樣安靜。',
+            reflection: '文字溫潤而有畫面感，讀完彷彿去了一趟安靜的遠行。'
+          },
+          {
+            id: 'rn_seed_2',
+            bookTitle: '鴻：三代中國女人的故事',
+            author: '張戎',
+            status: '已讀完',
+            date: today,
+            page: 'P.214',
+            type: '佳句劃線',
+            source: 'HyRead 借閱',
+            quote: '人只要心裡還留著一盞燈，再長的夜也終會過去。',
+            reflection: '三代女性的堅韌與記憶，讓人對家族歷史有更溫柔的理解。'
+          },
+          {
+            id: 'rn_seed_3',
+            bookTitle: '渺小一生',
+            author: '柳原漢雅',
+            status: '已讀完',
+            date: today,
+            page: 'P.328',
+            type: '佳句劃線',
+            source: 'HyRead 購買',
+            quote: '友情有時比愛情更像一座安靜的屋頂。',
+            reflection: '厚重卻真誠的作品，需要留給自己一段不被打擾的時間細讀。'
+          },
+          {
+            id: 'rn_seed_4',
+            bookTitle: '林中秘族',
+            author: '柳原漢雅',
+            status: '正在閱讀',
+            date: today,
+            page: 'P.42',
+            type: '筆記',
+            source: 'HyRead 借閱',
+            quote: '文明與荒野之間的界線，往往比想像中更模糊。',
+            reflection: '節奏沉穩、充滿懸念，期待後段的轉折。'
+          }
+        ]
+      };
+    }
+
+    let appState = starterState();
+    let currentView = 'home';
+    let composerMode = '文字';
+    let journalFilter = '全部';
+    let journalPhotoData = '';
+    let currentMealType = '午餐';
+    let dietPhotoData = '';
+    let bookStatusFilter = '全部';
+    let shelfMode = 'finished';
+    let shelfMonthFilter = 'ALL';
+    let activeDetailBookTitle = '';
+    let pendingImportItems = [];
+
+    // ---------- IndexedDB Helpers ----------
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadState() {
+      try {
+        const db = await openDB();
+        const data = await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const req = tx.objectStore(DB_STORE).get(DB_KEY);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        if (data && typeof data === 'object') {
+          appState = {
+            pin: data.pin || '',
+            journal: Array.isArray(data.journal) ? data.journal : [],
+            todos: Array.isArray(data.todos) ? data.todos : [],
+            diet: Array.isArray(data.diet) ? data.diet : [],
+            readingNotes: Array.isArray(data.readingNotes) ? data.readingNotes : []
+          };
+        } else {
+          await saveState();
+        }
+      } catch (err) {
+        console.warn('IndexedDB unavailable, using memory state:', err);
+      }
+    }
+
+    async function saveState() {
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          const req = tx.objectStore(DB_STORE).put(appState, DB_KEY);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      } catch (err) {
+        console.warn('Save failed:', err);
+      }
+    }
+
+    // ---------- Utilities ----------
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+
+    function compressImage(file, maxWidth = 960, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ---------- Theme ----------
+    function getThemePref() {
+      try { return localStorage.getItem(THEME_KEY) || 'system'; } catch { return 'system'; }
+    }
+
+    function applyTheme() {
+      const pref = getThemePref();
+      const resolved = pref === 'system'
+        ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : pref;
+      document.documentElement.setAttribute('data-theme', resolved);
+      document.getElementById('meta-theme-color')?.setAttribute('content', resolved === 'dark' ? '#161513' : '#FBF8F3');
+      document.getElementById('icon-theme-sun')?.classList.toggle('hidden', resolved !== 'dark');
+      document.getElementById('icon-theme-moon')?.classList.toggle('hidden', resolved === 'dark');
+      document.querySelectorAll('.theme-opt-btn').forEach(btn => {
+        const active = btn.dataset.themeOpt === pref;
+        btn.style.backgroundColor = active ? 'var(--surface)' : 'transparent';
+        btn.style.color = active ? 'var(--text)' : 'var(--text-muted)';
+        btn.style.boxShadow = active ? 'var(--shadow)' : 'none';
+      });
+    }
+
+    function setThemePref(pref) {
+      try { localStorage.setItem(THEME_KEY, pref); } catch {}
+      applyTheme();
+    }
+
+    function toggleThemeQuick() {
+      const current = document.documentElement.getAttribute('data-theme');
+      setThemePref(current === 'dark' ? 'light' : 'dark');
+    }
+
+    // ---------- Navigation ----------
+    function switchView(name) {
+      currentView = name;
+      ['home', 'journal', 'todo', 'diet', 'library'].forEach(v => {
+        document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== name);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === name);
+      });
+      if (name === 'home') renderHomeStats();
+      if (name === 'journal') renderJournal();
+      if (name === 'todo') renderTodos();
+      if (name === 'diet') renderDiet();
+      if (name === 'library') { updateHyreadUI(); renderBookshelf(); renderReadingNotes(); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function quickGoJournal(mode) {
+      switchView('journal');
+      setComposerMode(mode);
+    }
+
+    // ---------- Home ----------
+    function renderDateLine() {
+      const d = new Date();
+      const days = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+      const text = `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日 · ${days[d.getDay()]}`;
+      const el = document.getElementById('home-date-line');
+      if (el) el.textContent = text;
+      const bannerDate = document.getElementById('home-banner-date');
+      if (bannerDate) bannerDate.textContent = text;
+    }
+
+    // ---------- Banner Preference ----------
+    function getShowBanners() {
+      try { return localStorage.getItem(BANNER_PREF_KEY) !== 'false'; } catch { return true; }
+    }
+
+    function applyBannerPref() {
+      const show = getShowBanners();
+      document.documentElement.classList.toggle('hero-banners-hidden', !show);
+      const btn = document.getElementById('btn-banner-toggle');
+      if (btn) {
+        btn.classList.toggle('on', show);
+        btn.setAttribute('aria-checked', String(show));
+      }
+    }
+
+    function toggleBannerPref() {
+      const next = !getShowBanners();
+      try { localStorage.setItem(BANNER_PREF_KEY, String(next)); } catch {}
+      applyBannerPref();
+      showToast(next ? '已顯示分頁情境照片' : '已切換為純文字版面');
+    }
+
+    function renderHomeStats() {
+      const today = todayISO();
+      const todayTodos = appState.todos.filter(t => t.date === today || !t.date);
+      const doneTodos = todayTodos.filter(t => t.done).length;
+      const todayDiet = appState.diet.filter(d => d.date === today).length;
+      const todayJournal = appState.journal.filter(j => j.date === today).length;
+      document.getElementById('stat-home-todos').textContent = `${doneTodos}/${todayTodos.length}`;
+      document.getElementById('stat-home-diet').textContent = todayDiet;
+      document.getElementById('stat-home-notes').textContent = appState.readingNotes.length;
+      document.getElementById('stat-home-journal').textContent = todayJournal;
+    }
+
+    // ---------- Journal ----------
+    function setComposerMode(mode) {
+      composerMode = mode === '照片' ? '照片' : '文字';
+      document.querySelectorAll('.composer-tab').forEach(btn => {
+        const active = btn.dataset.composer === composerMode;
+        btn.style.backgroundColor = active ? 'var(--surface)' : 'transparent';
+        btn.style.color = active ? 'var(--text)' : 'var(--text-muted)';
+        btn.style.boxShadow = active ? 'var(--shadow)' : 'none';
+      });
+      document.getElementById('composer-photo-box')?.classList.toggle('hidden', composerMode !== '照片');
+    }
+
+    async function handleJournalPhotoSelect(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      journalPhotoData = await compressImage(file);
+      document.getElementById('journal-photo-preview').src = journalPhotoData;
+      document.getElementById('journal-photo-preview-wrap').classList.remove('hidden');
+    }
+
+    function clearJournalPhoto() {
+      journalPhotoData = '';
+      document.getElementById('journal-photo-input').value = '';
+      document.getElementById('journal-photo-preview-wrap').classList.add('hidden');
+    }
+
+    async function saveJournalEntry() {
+      const text = document.getElementById('journal-text-input').value.trim();
+      if (!text && !journalPhotoData) {
+        showToast('請輸入文字或選擇照片');
+        return;
+      }
+      const now = new Date();
+      appState.journal.unshift({
+        id: 'j_' + Date.now(),
+        date: todayISO(),
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        type: journalPhotoData ? '照片' : '文字',
+        category: document.getElementById('journal-category-select').value,
+        text,
+        photo: journalPhotoData,
+        audio: ''
+      });
+      document.getElementById('journal-text-input').value = '';
+      clearJournalPhoto();
+      await saveState();
+      renderJournal();
+      renderHomeStats();
+      showToast('已儲存至日誌');
+    }
+
+    async function deleteJournalEntry(id) {
+      appState.journal = appState.journal.filter(j => j.id !== id);
+      await saveState();
+      renderJournal();
+      renderHomeStats();
+      showToast('已刪除紀錄');
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      openModal('modal-lightbox');
+    }
+
+    function renderJournal() {
+      setComposerMode(composerMode);
+      const filters = ['全部', '札記', '照片', '飲食', '閱讀'];
+      document.getElementById('journal-filter-pills').innerHTML = filters.map(f => {
+        const active = journalFilter === f;
+        return `<button type="button" onclick="journalFilter='${f}';renderJournal()"
+          class="shrink-0 px-3.5 py-1.5 rounded-full text-[12px] transition"
+          style="background-color:${active ? 'var(--primary)' : 'var(--surface)'}; color:${active ? 'var(--primary-ink)' : 'var(--text-secondary)'}; border:1px solid ${active ? 'var(--primary)' : 'var(--border)'};">${f}</button>`;
+      }).join('');
+
+      // Combine timeline items
+      const combined = [
+        ...appState.journal.map(j => ({ ...j, _kind: 'journal' })),
+        ...appState.diet.map(d => ({
+          id: d.id, date: d.date, time: d.time || '', type: '飲食', category: '飲食',
+          text: `${d.meal}：${d.food}${d.kcal ? `（${d.kcal} kcal）` : ''}`, photo: d.photo, _kind: 'diet'
+        })),
+        ...appState.readingNotes.map(n => ({
+          id: n.id, date: n.date, time: '', type: '閱讀', category: '閱讀',
+          text: `《${n.bookTitle}》${n.page ? ` ${n.page}` : ''}${n.quote ? `\n${n.quote}` : ''}`, _kind: 'reading'
+        }))
+      ].filter(item => {
+        if (journalFilter === '全部') return true;
+        if (journalFilter === '照片') return !!item.photo;
+        return item.category === journalFilter;
+      }).sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')));
+
+      const box = document.getElementById('journal-timeline');
+      if (!combined.length) {
+        box.innerHTML = `<div class="paper-card p-8 text-center text-[12px]" style="color:var(--text-muted);">這個分類目前還沒有紀錄。</div>`;
+        return;
+      }
+
+      box.innerHTML = combined.map(item => `
+        <div class="flex gap-3">
+          <div class="flex flex-col items-center pt-1.5 shrink-0">
+            <span class="w-2 h-2 rounded-full" style="background-color:${item._kind === 'diet' ? 'var(--secondary)' : 'var(--primary)'};"></span>
+            <span class="w-px flex-1 mt-1.5" style="background-color:var(--border-strong);"></span>
+          </div>
+          <article class="paper-card p-4 flex-1 space-y-2 mb-1">
+            <div class="flex items-center justify-between text-[11px]" style="color:var(--text-muted);">
+              <span class="tabular-nums">${esc(item.date)} ${esc(item.time)} · ${esc(item.category)}</span>
+              ${item._kind === 'journal' ? `<button type="button" onclick="deleteJournalEntry('${item.id}')" class="hover:opacity-70">刪除</button>` : ''}
+            </div>
+            ${item.text ? `<p class="text-[13px] leading-[1.75] whitespace-pre-line" style="color:var(--text);">${esc(item.text)}</p>` : ''}
+            ${item.photo ? `<img src="${item.photo}" alt="照片" onclick="openLightbox('${item.photo}')" class="w-full h-44 object-cover rounded-xl cursor-zoom-in" />` : ''}
+            ${item.audio ? `<audio controls src="${item.audio}" class="w-full h-9 mt-1"></audio>` : ''}
+          </article>
+        </div>
+      `).join('');
+    }
+
+    // ---------- Todos ----------
+    async function addTodoItem() {
+      const input = document.getElementById('todo-text-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const prio = document.querySelector('input[name="todo-prio"]:checked')?.value || 'normal';
+      const time = document.getElementById('todo-time-input').value || '';
+      appState.todos.unshift({ id: 't_' + Date.now(), text, time, prio, done: false, date: todayISO() });
+      input.value = '';
+      document.getElementById('todo-time-input').value = '';
+      await saveState();
+      renderTodos();
+      renderHomeStats();
+    }
+
+    async function toggleTodo(id) {
+      const item = appState.todos.find(t => t.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      await saveState();
+      renderTodos();
+      renderHomeStats();
+    }
+
+    async function deleteTodo(id) {
+      appState.todos = appState.todos.filter(t => t.id !== id);
+      await saveState();
+      renderTodos();
+      renderHomeStats();
+    }
+
+    function renderTodos() {
+      const pending = appState.todos.filter(t => !t.done);
+      const done = appState.todos.filter(t => t.done);
+      document.getElementById('todo-pending-count').textContent = pending.length;
+      document.getElementById('todo-done-count').textContent = done.length;
+
+      const tpl = (t) => `
+        <div class="paper-card px-4 py-3.5 flex items-center gap-3">
+          <button type="button" onclick="toggleTodo('${t.id}')" class="todo-check ${t.done ? 'checked' : ''}" aria-label="標記完成">
+            ${t.done ? `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+          </button>
+          <div class="flex-1 min-w-0">
+            <div class="text-[13px] leading-snug ${t.done ? 'line-through opacity-55' : ''}" style="color: var(--text);">${esc(t.text)}</div>
+            ${t.time ? `<div class="text-[11px] tabular-nums mt-0.5" style="color: var(--text-muted);">${esc(t.time)}</div>` : ''}
+          </div>
+          <button type="button" onclick="deleteTodo('${t.id}')" class="text-[11px] px-1.5 py-1 hover:opacity-70" style="color: var(--text-muted);">刪除</button>
+        </div>`;
+
+      document.getElementById('todo-pending-list').innerHTML = pending.length
+        ? pending.map(tpl).join('')
+        : `<div class="paper-card p-6 text-center text-[12px]" style="color:var(--text-muted);">目前沒有待辦事項。</div>`;
+      document.getElementById('todo-done-list').innerHTML = done.length
+        ? done.map(tpl).join('')
+        : `<div class="paper-card p-6 text-center text-[12px]" style="color:var(--text-muted);">尚未完成任何事項。</div>`;
+    }
+
+    // ---------- Diet ----------
+    const NUTRITION_DICT = [
+      // 蔬食與沙拉
+      { keys: ['溫沙拉', '生菜沙拉', '沙拉'], kcal: 210, protein: 7 },
+      { keys: ['青菜', '燙青菜', '炒青菜', '蔬菜', '花椰菜', '高麗菜', '空心菜'], kcal: 85, protein: 3 },
+      { keys: ['菇', '香菇', '杏鮑菇', '金針菇', '木耳'], kcal: 60, protein: 3 },
+      { keys: ['酪梨'], kcal: 160, protein: 2 },
+      // 植物性蛋白與蛋奶
+      { keys: ['板豆腐', '嫩豆腐', '豆腐', '豆干', '豆包', '豆皮'], kcal: 130, protein: 12 },
+      { keys: ['毛豆'], kcal: 125, protein: 11 },
+      { keys: ['無糖豆漿', '豆漿'], kcal: 110, protein: 9 },
+      { keys: ['水煮蛋', '茶葉蛋', '荷包蛋', '炒蛋', '蒸蛋', '蛋'], kcal: 80, protein: 7 },
+      { keys: ['希臘優格', '優格'], kcal: 130, protein: 9 },
+      { keys: ['起司', '乳酪'], kcal: 100, protein: 6 },
+      { keys: ['堅果', '核桃', '杏仁', '腰果'], kcal: 165, protein: 5 },
+      // 主食與餐點
+      { keys: ['素食便當', '健康餐', '便當'], kcal: 540, protein: 19 },
+      { keys: ['義大利麵', '燉飯'], kcal: 480, protein: 14 },
+      { keys: ['咖哩飯', '咖哩'], kcal: 520, protein: 13 },
+      { keys: ['炒飯', '蓋飯', '丼飯'], kcal: 550, protein: 15 },
+      { keys: ['湯麵', '乾麵', '拉麵', '烏龍麵', '陽春麵', '麵'], kcal: 410, protein: 13 },
+      { keys: ['水餃', '煎餃', '鍋貼'], kcal: 360, protein: 12 },
+      { keys: ['壽司', '御飯糰', '飯糰'], kcal: 240, protein: 6 },
+      { keys: ['白飯', '紫米飯', '糙米飯', '藜麥', '飯'], kcal: 230, protein: 5 },
+      { keys: ['地瓜', '烤地瓜', '南瓜', '馬鈴薯'], kcal: 140, protein: 2 },
+      { keys: ['酸種麵包', '吐司', '貝果', '可頌', '麵包', '三明治', '堡'], kcal: 240, protein: 7 },
+      { keys: ['燕麥片', '燕麥'], kcal: 150, protein: 5 },
+      { keys: ['火鍋', '臭豆腐', '滷味', '湯'], kcal: 320, protein: 12 },
+      // 飲品與咖啡
+      { keys: ['燕麥拿鐵', '植物奶拿鐵'], kcal: 150, protein: 4 },
+      { keys: ['拿鐵', '卡布奇諾', '鮮奶茶', '奶茶', '珍奶', '珍珠'], kcal: 190, protein: 6 },
+      { keys: ['黑咖啡', '美式', '咖啡', '手沖', '茶', '綠茶', '紅茶', '烏龍'], kcal: 10, protein: 0 },
+      { keys: ['牛奶', '鮮奶'], kcal: 150, protein: 8 },
+      // 水果與點心
+      { keys: ['香蕉'], kcal: 105, protein: 1 },
+      { keys: ['蘋果', '芭樂', '橘子', '奇異果', '水果', '莓果'], kcal: 75, protein: 1 },
+      { keys: ['豆花'], kcal: 180, protein: 6 },
+      { keys: ['蛋糕', '餅乾', '甜點', '巧克力', '布丁', '冰淇淋'], kcal: 260, protein: 4 }
+    ];
+
+    const MEAL_DEFAULTS = {
+      '早餐': { kcal: 360, protein: 12 },
+      '午餐': { kcal: 520, protein: 18 },
+      '晚餐': { kcal: 490, protein: 17 },
+      '點心': { kcal: 190, protein: 5 }
+    };
+
+    function estimateNutrition(foodText, hasPhoto, mealType) {
+      let text = String(foodText || '').trim();
+      let kcal = 0;
+      let protein = 0;
+      let matched = 0;
+
+      // 從關鍵字字典比對並累加（長詞優先，避免重複計算）
+      const sortedDict = [...NUTRITION_DICT].sort((a, b) => Math.max(...b.keys.map(k => k.length)) - Math.max(...a.keys.map(k => k.length)));
+      for (const entry of sortedDict) {
+        for (const key of entry.keys) {
+          if (text.includes(key)) {
+            kcal += entry.kcal;
+            protein += entry.protein;
+            matched++;
+            text = text.replace(new RegExp(key, 'g'), '');
+            break;
+          }
+        }
+      }
+
+      // 若無關鍵字命中（例如僅上傳照片），則依餐別給出合理預設估算值
+      if (matched === 0) {
+        const base = MEAL_DEFAULTS[mealType] || MEAL_DEFAULTS['午餐'];
+        return {
+          kcal: base.kcal,
+          protein: base.protein,
+          basis: hasPhoto ? '依照片與餐別估算' : '依餐別估算'
+        };
+      }
+
+      // 簡易份量關鍵字調整
+      if (/半份|半碗|半顆|小份|少量/.test(foodText)) {
+        kcal *= 0.65;
+        protein *= 0.65;
+      } else if (/兩份|兩顆|兩片|大份|大碗|加大/.test(foodText)) {
+        kcal *= 1.45;
+        protein *= 1.45;
+      }
+
+      return {
+        kcal: Math.round(kcal / 5) * 5,
+        protein: Math.max(0, Math.round(protein)),
+        basis: hasPhoto ? '依內容與照片估算' : '依內容估算'
+      };
+    }
+
+    function updateDietEstimatePreview() {
+      const box = document.getElementById('diet-estimate-preview');
+      const textEl = document.getElementById('diet-estimate-text');
+      if (!box || !textEl) return;
+      const food = document.getElementById('diet-food-input')?.value.trim() || '';
+      if (!food && !dietPhotoData) {
+        box.classList.add('hidden');
+        return;
+      }
+      const est = estimateNutrition(food, !!dietPhotoData, currentMealType);
+      textEl.textContent = `約 ${est.kcal} kcal · 蛋白質約 ${est.protein} g`;
+      box.classList.remove('hidden');
+    }
+
+    function setMealType(meal) {
+      currentMealType = meal;
+      document.querySelectorAll('.meal-tab').forEach(btn => {
+        const active = btn.dataset.meal === currentMealType;
+        btn.style.backgroundColor = active ? 'var(--surface)' : 'transparent';
+        btn.style.color = active ? 'var(--text)' : 'var(--text-muted)';
+        btn.style.boxShadow = active ? 'var(--shadow)' : 'none';
+      });
+      updateDietEstimatePreview();
+    }
+
+    async function handleDietPhotoSelect(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      dietPhotoData = await compressImage(file);
+      document.getElementById('diet-photo-preview').src = dietPhotoData;
+      document.getElementById('diet-photo-preview-wrap').classList.remove('hidden');
+      updateDietEstimatePreview();
+    }
+
+    function clearDietPhoto() {
+      dietPhotoData = '';
+      const input = document.getElementById('diet-photo-input');
+      if (input) input.value = '';
+      document.getElementById('diet-photo-preview-wrap')?.classList.add('hidden');
+      updateDietEstimatePreview();
+    }
+
+    async function saveDietEntry() {
+      const foodInput = document.getElementById('diet-food-input').value.trim();
+      if (!foodInput && !dietPhotoData) {
+        showToast('請輸入食物內容或上傳餐點照片');
+        return;
+      }
+      const food = foodInput || `${currentMealType}（照片紀錄）`;
+      const now = new Date();
+      const est = estimateNutrition(foodInput, !!dietPhotoData, currentMealType);
+      const note = document.getElementById('diet-note-input').value.trim();
+
+      appState.diet.unshift({
+        id: 'd_' + Date.now(),
+        date: todayISO(),
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        meal: currentMealType,
+        food,
+        kcal: est.kcal,
+        protein: est.protein,
+        autoEst: true,
+        note,
+        photo: dietPhotoData
+      });
+
+      document.getElementById('diet-food-input').value = '';
+      document.getElementById('diet-note-input').value = '';
+      clearDietPhoto();
+      updateDietEstimatePreview();
+
+      await saveState();
+      renderDiet();
+      renderHomeStats();
+      showToast(`已儲存（約 ${est.kcal} kcal / 蛋白質 ${est.protein} g）`);
+    }
+
+    async function deleteDietEntry(id) {
+      appState.diet = appState.diet.filter(d => d.id !== id);
+      await saveState();
+      renderDiet();
+      renderHomeStats();
+      showToast('已刪除飲食紀錄');
+    }
+
+    function renderDiet() {
+      setMealType(currentMealType);
+      const listWrap = document.getElementById('diet-list-wrap');
+      if (!listWrap) return;
+      const items = appState.diet || [];
+      if (!items.length) {
+        listWrap.innerHTML = `<div class="paper-card p-8 text-center text-[12px]" style="color:var(--text-muted);">目前還沒有飲食紀錄。</div>`;
+        return;
+      }
+      listWrap.innerHTML = items.map(d => `
+        <article class="paper-card p-4 space-y-2">
+          <div class="flex items-center justify-between text-[11px]" style="color:var(--text-muted);">
+            <span class="tabular-nums">${esc(d.date)} ${esc(d.time || '')} · ${esc(d.meal || '餐點')}</span>
+            <div class="flex items-center gap-2.5">
+              ${d.kcal ? `<span class="tabular-nums" style="color:var(--secondary);">${d.autoEst ? '約 ' : ''}${esc(d.kcal)} kcal</span>` : ''}
+              <button type="button" onclick="deleteDietEntry('${d.id}')" class="hover:opacity-70">刪除</button>
+            </div>
+          </div>
+          <div class="text-[13px] font-medium" style="color:var(--text);">${esc(d.food)}</div>
+          ${d.protein ? `<div class="text-[11px] tabular-nums" style="color:var(--text-muted);">蛋白質${d.autoEst ? '約 ' : ' '}${esc(d.protein)} g${d.autoEst ? ' · 自動估算' : ''}</div>` : ''}
+          ${d.note ? `<p class="text-[12px]" style="color:var(--text-secondary);">${esc(d.note)}</p>` : ''}
+          ${d.photo ? `<img src="${d.photo}" alt="餐點照片" onclick="openLightbox('${d.photo}')" class="w-full h-40 object-cover rounded-xl cursor-zoom-in" />` : ''}
+        </article>
+      `).join('');
+    }
+
+    // ---------- HyRead Helpers ----------
+    function getHyreadUrl() {
+      try { return localStorage.getItem(HYREAD_URL_KEY) || ''; } catch { return ''; }
+    }
+
+    function updateHyreadUI() {
+      const sub = document.getElementById('hyread-entry-subtitle');
+      if (!sub) return;
+      const url = getHyreadUrl();
+      sub.textContent = url ? '已設定外部連結・點擊開啟' : '尚未設定 App 連結';
+    }
+
+    function openHyreadModal() {
+      const url = getHyreadUrl();
+      if (url) {
+        window.open(url, '_blank', 'noopener');
+      } else {
+        openHyreadImportModal();
+        showToast('尚未設定 HyRead 連結，可至「設定」填寫或先手動匯入');
+      }
+    }
+
+    function saveHyreadUrl() {
+      const input = document.getElementById('hyread-url-input');
+      if (!input) return;
+      const val = input.value.trim();
+      try {
+        if (val) localStorage.setItem(HYREAD_URL_KEY, val);
+        else localStorage.removeItem(HYREAD_URL_KEY);
+      } catch {}
+      updateHyreadUI();
+      showToast(val ? '已儲存 HyRead 連結' : '已清除 HyRead 連結');
+    }
+
+    // ---------- Reading Note Modal ----------
+    function openReadingNoteModal(id) {
+      const titleEl = document.getElementById('modal-note-title');
+      const editIdEl = document.getElementById('note-edit-id');
+      const note = id ? appState.readingNotes.find(n => n.id === id) : null;
+
+      if (note) {
+        titleEl.textContent = '編輯閱讀筆記';
+        editIdEl.value = note.id;
+        document.getElementById('note-book-title').value = note.bookTitle || '';
+        document.getElementById('note-book-author').value = note.author || '';
+        document.getElementById('note-status').value = note.status || '正在閱讀';
+        document.getElementById('note-date').value = note.date || todayISO();
+        document.getElementById('note-page').value = note.page || '';
+        document.getElementById('note-type').value = note.type || '佳句劃線';
+        document.getElementById('note-source').value = note.source || '手動新增';
+        document.getElementById('note-quote').value = note.quote || '';
+        document.getElementById('note-reflection').value = note.reflection || '';
+      } else {
+        titleEl.textContent = '新增閱讀筆記';
+        editIdEl.value = '';
+        document.getElementById('note-book-title').value = '';
+        document.getElementById('note-book-author').value = '';
+        document.getElementById('note-status').value = '正在閱讀';
+        document.getElementById('note-date').value = todayISO();
+        document.getElementById('note-page').value = '';
+        document.getElementById('note-type').value = '佳句劃線';
+        document.getElementById('note-source').value = '手動新增';
+        document.getElementById('note-quote').value = '';
+        document.getElementById('note-reflection').value = '';
+      }
+      openModal('modal-reading-note');
+    }
+
+    // ---------- Visual Wooden Bookshelf (我的書櫃) ----------
+    const SPINE_PALETTE = [
+      { bg: '#2D4A3E', fg: '#F4EFE6', foil: '#D7C19C' }, // deep forest green
+      { bg: '#9B4F3B', fg: '#FAF4EC', foil: '#E8CFAF' }, // terracotta
+      { bg: '#465A6E', fg: '#F2F0EC', foil: '#C9D2D9' }, // muted slate blue
+      { bg: '#B08446', fg: '#FAF5EB', foil: '#F1DFC2' }, // warm ochre
+      { bg: '#6D4C5C', fg: '#F7F1F3', foil: '#DEC7CE' }, // dusty plum
+      { bg: '#2F2E2C', fg: '#EFEBE2', foil: '#C7B89E' }, // charcoal ink
+      { bg: '#64796B', fg: '#F5F3EE', foil: '#D7DFD7' }, // sage
+      { bg: '#E3D8C5', fg: '#3A332B', foil: '#8C7558' }, // parchment beige (dark ink)
+      { bg: '#7D5C3F', fg: '#F7F1E7', foil: '#DFC7A9' }  // antique bronze
+    ];
+
+    function hashTitle(str) {
+      let h = 2166136261;
+      const s = String(str || '');
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h);
+    }
+
+    function getBookVisual(title) {
+      const h = hashTitle(title);
+      const color = SPINE_PALETTE[h % SPINE_PALETTE.length];
+      const height = 112 + (h % 27); // 112px - 138px
+      const width = 28 + ((h >> 4) % 13); // 28px - 40px
+      return { color, height, width };
+    }
+
+    function groupNotesIntoBooks() {
+      const map = new Map();
+      const statusRank = { '已讀完': 3, '正在閱讀': 2, '想讀書單': 1 };
+
+      appState.readingNotes.forEach(note => {
+        const key = (note.bookTitle || '').trim();
+        if (!key) return;
+        if (!map.has(key)) {
+          map.set(key, {
+            title: key,
+            author: note.author || '',
+            status: note.status || '正在閱讀',
+            latestDate: note.date || '',
+            sources: new Set(),
+            notes: []
+          });
+        }
+        const entry = map.get(key);
+        entry.notes.push(note);
+        if (!entry.author && note.author) entry.author = note.author;
+        if (note.source) entry.sources.add(note.source);
+        if (note.date && note.date > entry.latestDate) entry.latestDate = note.date;
+        if ((statusRank[note.status] || 0) > (statusRank[entry.status] || 0)) {
+          entry.status = note.status;
+        }
+      });
+
+      return Array.from(map.values());
+    }
+
+    function setShelfMode(mode) {
+      shelfMode = mode;
+      renderBookshelf();
+    }
+
+    function setShelfMonth(month) {
+      shelfMonthFilter = month;
+      renderBookshelf();
+    }
+
+    function formatMonthLabel(ym) {
+      if (!ym || ym === 'ALL') return '全部月份';
+      const [y, m] = ym.split('-');
+      return `${y} 年 ${Number(m)} 月`;
+    }
+
+    function renderBookshelf() {
+      const shelfEl = document.getElementById('wooden-bookshelf');
+      const counterEl = document.getElementById('bookshelf-counter');
+      const finishedBtn = document.getElementById('shelf-mode-finished');
+      const allBtn = document.getElementById('shelf-mode-all');
+      const legendEl = document.getElementById('shelf-legend');
+      const monthTabsEl = document.getElementById('bookshelf-month-tabs');
+      if (!shelfEl) return;
+
+      const allBooks = groupNotesIntoBooks();
+      const isFin = shelfMode === 'finished';
+
+      // Collect unique YYYY-MM values sorted newest first (always include current month)
+      const monthSet = new Set([todayISO().slice(0, 7)]);
+      allBooks.forEach(b => {
+        if (b.latestDate && /^\d{4}-\d{2}/.test(b.latestDate)) {
+          monthSet.add(b.latestDate.slice(0, 7));
+        }
+      });
+      const months = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
+      if (shelfMonthFilter !== 'ALL' && !monthSet.has(shelfMonthFilter)) {
+        shelfMonthFilter = 'ALL';
+      }
+
+      if (monthTabsEl) {
+        const tabs = ['ALL', ...months];
+        monthTabsEl.innerHTML = tabs.map(m => {
+          const active = shelfMonthFilter === m;
+          const count = m === 'ALL'
+            ? (isFin ? allBooks.filter(b => b.status === '已讀完').length : allBooks.length)
+            : allBooks.filter(b => (!isFin || b.status === '已讀完') && (b.latestDate || '').slice(0, 7) === m).length;
+          return `<button type="button" onclick="setShelfMonth('${m}')"
+            class="shrink-0 px-3 py-1 rounded-full text-[11px] tabular-nums transition"
+            style="background-color:${active ? 'var(--secondary-tint)' : 'transparent'}; color:${active ? 'var(--secondary)' : 'var(--text-muted)'}; border:1px solid ${active ? 'var(--secondary)' : 'var(--border)'};">
+            ${formatMonthLabel(m)} <span class="opacity-70">${count}</span>
+          </button>`;
+        }).join('');
+      }
+
+      const monthFiltered = shelfMonthFilter === 'ALL'
+        ? allBooks
+        : allBooks.filter(b => (b.latestDate || '').slice(0, 7) === shelfMonthFilter);
+
+      const finishedCount = monthFiltered.filter(b => b.status === '已讀完').length;
+      if (counterEl) {
+        const prefix = shelfMonthFilter === 'ALL' ? '' : `${formatMonthLabel(shelfMonthFilter)} · `;
+        counterEl.textContent = isFin
+          ? `${prefix}已讀 ${finishedCount} 本`
+          : `${prefix}共 ${monthFiltered.length} 本`;
+      }
+
+      if (finishedBtn && allBtn) {
+        finishedBtn.style.backgroundColor = isFin ? 'var(--surface)' : 'transparent';
+        finishedBtn.style.color = isFin ? 'var(--text)' : 'var(--text-muted)';
+        finishedBtn.style.boxShadow = isFin ? 'var(--shadow)' : 'none';
+        allBtn.style.backgroundColor = !isFin ? 'var(--surface)' : 'transparent';
+        allBtn.style.color = !isFin ? 'var(--text)' : 'var(--text-muted)';
+        allBtn.style.boxShadow = !isFin ? 'var(--shadow)' : 'none';
+      }
+      if (legendEl) legendEl.classList.toggle('hidden', isFin);
+
+      const booksToShow = isFin ? monthFiltered.filter(b => b.status === '已讀完') : monthFiltered;
+
+      if (!booksToShow.length) {
+        shelfEl.innerHTML = `
+          <div class="shelf-row">
+            <div class="shelf-books">
+              <div class="shelf-empty">
+                ${shelfMonthFilter !== 'ALL'
+                  ? `${formatMonthLabel(shelfMonthFilter)} 還沒有${isFin ? '已讀完的' : ''}書籍。`
+                  : (isFin ? '書架還是空的，將書本標記為「已讀完」就會自動上架。' : '目前還沒有任何藏書，點右上角「+ 上架書籍」開始收藏。')}
+              </div>
+            </div>
+            <div class="shelf-plank"></div>
+          </div>`;
+        return;
+      }
+
+      // Wrap ~7 books per row on phone, ~12 on iPad / tablet
+      const perRow = window.innerWidth >= 768 ? 12 : 7;
+      const rows = [];
+      for (let i = 0; i < booksToShow.length; i += perRow) {
+        rows.push(booksToShow.slice(i, i + perRow));
+      }
+
+      shelfEl.innerHTML = rows.map(row => `
+        <div class="shelf-row">
+          <div class="shelf-books">
+            ${row.map(book => {
+              const v = getBookVisual(book.title);
+              const badgeColor = book.status === '正在閱讀'
+                ? 'var(--primary)'
+                : (book.status === '想讀書單' ? 'var(--secondary)' : '');
+              const encoded = encodeURIComponent(book.title);
+              return `
+                <button type="button"
+                  class="book-spine"
+                  title="${esc(book.title)}${book.author ? ' — ' + esc(book.author) : ''}"
+                  aria-label="開啟 ${esc(book.title)}"
+                  onclick="openBookDetail(decodeURIComponent('${encoded}'))"
+                  style="width:${v.width}px; height:${v.height}px; background-color:${v.color.bg}; color:${v.color.fg};">
+                  ${(!isFin && badgeColor) ? `<span class="spine-dot" style="background-color:${badgeColor};"></span>` : ''}
+                  <span class="spine-foil" style="background-color:${v.color.foil};"></span>
+                  <span class="spine-title">${esc(book.title)}</span>
+                  <span class="spine-foil" style="background-color:${v.color.foil};"></span>
+                </button>`;
+            }).join('')}
+          </div>
+          <div class="shelf-plank"></div>
+        </div>
+      `).join('');
+    }
+
+    function openAddBookToShelfModal() {
+      openReadingNoteModal();
+      document.getElementById('note-status').value = shelfMode === 'finished' ? '已讀完' : '正在閱讀';
+    }
+
+    function openBookDetail(title) {
+      const book = groupNotesIntoBooks().find(b => b.title === title);
+      if (!book) return;
+      activeDetailBookTitle = book.title;
+      const v = getBookVisual(book.title);
+
+      const cover = document.getElementById('book-detail-cover');
+      cover.style.backgroundColor = v.color.bg;
+      cover.style.color = v.color.fg;
+
+      document.getElementById('book-detail-title').textContent = book.title;
+      document.getElementById('book-detail-author').textContent = book.author || '未填寫作者';
+      document.getElementById('book-detail-source').textContent = Array.from(book.sources).join('・') || '手動新增';
+      document.getElementById('book-detail-date').textContent = book.latestDate || '';
+      document.getElementById('book-detail-status').value = book.status;
+      document.getElementById('book-detail-count').textContent = `${book.notes.length} 則筆記`;
+
+      const notesBox = document.getElementById('book-detail-notes');
+      notesBox.innerHTML = book.notes.map(n => `
+        <div class="p-3.5 rounded-2xl space-y-1.5" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
+          <div class="flex items-center justify-between text-[10.5px]" style="color: var(--text-muted);">
+            <span class="tabular-nums">${esc(n.date)}${n.page ? ` · ${esc(n.page)}` : ''} · ${esc(n.type || '佳句劃線')}</span>
+            <button type="button" onclick="closeModal('modal-book-detail'); openReadingNoteModal('${n.id}')" class="underline" style="color: var(--primary);">編輯</button>
+          </div>
+          ${n.quote ? `<blockquote class="quote-bar font-serif-tc text-[13px] leading-[1.7]" style="color: var(--text);">${esc(n.quote)}</blockquote>` : ''}
+          ${n.reflection ? `<p class="text-[12px] leading-[1.65]" style="color: var(--text-secondary);">${esc(n.reflection)}</p>` : ''}
+        </div>
+      `).join('');
+
+      openModal('modal-book-detail');
+    }
+
+    async function updateBookStatusFromDetail(newStatus) {
+      if (!activeDetailBookTitle) return;
+      appState.readingNotes.forEach(n => {
+        if ((n.bookTitle || '').trim() === activeDetailBookTitle) n.status = newStatus;
+      });
+      await saveState();
+      renderBookshelf();
+      renderReadingNotes();
+      showToast(`已更新為「${newStatus}」`);
+    }
+
+    function addNoteForCurrentBook() {
+      const book = groupNotesIntoBooks().find(b => b.title === activeDetailBookTitle);
+      closeModal('modal-book-detail');
+      openReadingNoteModal();
+      if (book) {
+        document.getElementById('note-book-title').value = book.title;
+        document.getElementById('note-book-author').value = book.author;
+        document.getElementById('note-status').value = book.status;
+      }
+    }
+
+    async function removeCurrentBookFromShelf() {
+      if (!activeDetailBookTitle) return;
+      appState.readingNotes = appState.readingNotes.filter(n => (n.bookTitle || '').trim() !== activeDetailBookTitle);
+      await saveState();
+      closeModal('modal-book-detail');
+      renderBookshelf();
+      renderReadingNotes();
+      renderHomeStats();
+      showToast(`已從書櫃移除《${activeDetailBookTitle}》`);
+      activeDetailBookTitle = '';
+    }
+
+    async function saveReadingNote() {
+      const bookTitle = document.getElementById('note-book-title').value.trim();
+      if (!bookTitle) { showToast('請輸入書名'); return; }
+      const id = document.getElementById('note-edit-id').value;
+      const entry = {
+        id: id || ('rn_' + Date.now()),
+        bookTitle,
+        author: document.getElementById('note-book-author').value.trim(),
+        status: document.getElementById('note-status').value,
+        date: document.getElementById('note-date').value || todayISO(),
+        page: document.getElementById('note-page').value.trim(),
+        type: document.getElementById('note-type').value,
+        source: document.getElementById('note-source').value,
+        quote: document.getElementById('note-quote').value.trim(),
+        reflection: document.getElementById('note-reflection').value.trim()
+      };
+      if (id) {
+        const idx = appState.readingNotes.findIndex(n => n.id === id);
+        if (idx >= 0) appState.readingNotes[idx] = entry;
+      } else {
+        appState.readingNotes.unshift(entry);
+      }
+      await saveState();
+      closeModal('modal-reading-note');
+      renderBookshelf();
+      renderReadingNotes();
+      renderHomeStats();
+      showToast(id ? '已更新筆記' : '已新增閱讀筆記');
+    }
+
+    async function deleteReadingNote(id) {
+      appState.readingNotes = appState.readingNotes.filter(n => n.id !== id);
+      await saveState();
+      renderBookshelf();
+      renderReadingNotes();
+      renderHomeStats();
+      showToast('已刪除筆記');
+    }
+
+    function renderReadingNotes() {
+      const statuses = ['全部', '正在閱讀', '想讀書單', '已讀完'];
+      document.getElementById('book-status-tabs').innerHTML = statuses.map(s => {
+        const active = bookStatusFilter === s;
+        return `<button type="button" onclick="bookStatusFilter='${s}';renderReadingNotes()"
+          class="shrink-0 px-3.5 py-1.5 rounded-full text-[12px] transition"
+          style="background-color:${active ? 'var(--primary)' : 'var(--surface)'}; color:${active ? 'var(--primary-ink)' : 'var(--text-secondary)'}; border:1px solid ${active ? 'var(--primary)' : 'var(--border)'};">${s}</button>`;
+      }).join('');
+
+      const q = (document.getElementById('reading-search-input')?.value || '').trim().toLowerCase();
+      const filtered = appState.readingNotes.filter(n => {
+        if (bookStatusFilter !== '全部' && (n.status || '正在閱讀') !== bookStatusFilter) return false;
+        if (!q) return true;
+        return [n.bookTitle, n.author, n.quote, n.reflection, n.page, n.source].some(v => (v || '').toLowerCase().includes(q));
+      });
+
+      const list = document.getElementById('reading-notes-list');
+      if (!filtered.length) {
+        list.innerHTML = `<div class="paper-card p-8 text-center text-[12px]" style="color:var(--text-muted);">目前沒有符合條件的閱讀筆記。</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(n => `
+        <article class="paper-card p-5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap text-[11px]" style="color:var(--text-muted);">
+                <span class="tabular-nums">${esc(n.date)}</span>
+                ${n.page ? `<span class="px-2 py-0.5 rounded-full" style="background-color:var(--secondary-tint); color:var(--secondary);">${esc(n.page)}</span>` : ''}
+                <span>${esc(n.type || '佳句劃線')}</span>
+              </div>
+              <h3 class="font-serif-tc text-[16px] font-semibold mt-1.5" style="color:var(--text);">
+                ${esc(n.bookTitle)}
+                ${n.author ? `<span class="font-sans text-[12px] font-normal ml-1.5" style="color:var(--text-muted);">${esc(n.author)}</span>` : ''}
+              </h3>
+            </div>
+            <div class="flex items-center gap-1 shrink-0 text-[11px]" style="color:var(--text-muted);">
+              <button type="button" onclick="openReadingNoteModal('${n.id}')" class="px-1.5 py-1">編輯</button>
+              <button type="button" onclick="deleteReadingNote('${n.id}')" class="px-1.5 py-1">刪除</button>
+            </div>
+          </div>
+          ${n.quote ? `<blockquote class="quote-bar font-serif-tc text-[14px] leading-[1.8]" style="color:var(--text);">${esc(n.quote)}</blockquote>` : ''}
+          ${n.reflection ? `<p class="text-[12.5px] leading-[1.75]" style="color:var(--text-secondary);">${esc(n.reflection)}</p>` : ''}
+          <div class="flex items-center justify-between pt-2 hairline-t text-[11px]" style="color:var(--text-muted);">
+            <span>${esc(n.status || '正在閱讀')}</span>
+            <span>${esc(n.source || '手動新增')}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------- HyRead Manual Import ----------
+    function openHyreadImportModal() {
+      pendingImportItems = [];
+      document.getElementById('import-raw-text').value = '';
+      document.getElementById('import-preview-area').classList.add('hidden');
+      openModal('modal-hyread-import');
+    }
+
+    function handleHyreadFileSelect(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('import-raw-text').value = String(reader.result || '');
+        previewHyreadImport();
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function previewHyreadImport() {
+      const raw = document.getElementById('import-raw-text').value.trim();
+      const defaultBook = document.getElementById('import-book-title').value.trim() || 'HyRead 匯入書目';
+      const defaultAuthor = document.getElementById('import-book-author').value.trim();
+      if (!raw) { showToast('請先輸入內容或選擇檔案'); return; }
+
+      let items = [];
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          items = parsed.map(x => ({
+            bookTitle: x.bookTitle || x.title || defaultBook,
+            author: x.author || defaultAuthor,
+            status: x.status || '正在閱讀',
+            date: x.date || todayISO(),
+            page: x.page || '',
+            type: x.type || '佳句劃線',
+            source: 'HyRead 手動匯入',
+            quote: x.quote || x.text || x.content || '',
+            reflection: x.reflection || x.note || ''
+          })).filter(x => x.quote || x.reflection);
+        }
+      } catch {
+        items = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
+          const m = line.match(/^(?:P\.?\s*\d+|第\s*\d+\s*頁)\s*[:：\-]?\s*(.*)$/i);
+          if (m) {
+            return {
+              bookTitle: defaultBook, author: defaultAuthor, status: '正在閱讀', date: todayISO(),
+              page: line.replace(m[1], '').replace(/[:：\-\s]+$/, '').trim(),
+              type: '佳句劃線', source: 'HyRead 手動匯入', quote: m[1].trim(), reflection: ''
+            };
+          }
+          return {
+            bookTitle: defaultBook, author: defaultAuthor, status: '正在閱讀', date: todayISO(),
+            page: '', type: '佳句劃線', source: 'HyRead 手動匯入', quote: line, reflection: ''
+          };
+        });
+      }
+
+      pendingImportItems = items;
+      document.getElementById('import-preview-count').textContent = items.length;
+      document.getElementById('import-preview-list').innerHTML = items.map(it => `
+        <div class="p-2.5 rounded-xl text-[11px]" style="background-color:var(--surface-subtle); color:var(--text);">
+          <span style="color:var(--secondary);">${esc(it.page)}</span> ${esc(it.quote || it.reflection)}
+        </div>`).join('');
+      document.getElementById('import-preview-area').classList.toggle('hidden', !items.length);
+    }
+
+    async function confirmHyreadImport() {
+      if (!pendingImportItems.length) return;
+      const stamped = pendingImportItems.map((it, i) => ({ ...it, id: `rn_imp_${Date.now()}_${i}` }));
+      appState.readingNotes.unshift(...stamped);
+      await saveState();
+      closeModal('modal-hyread-import');
+      renderBookshelf();
+      renderReadingNotes();
+      renderHomeStats();
+      showToast(`已匯入 ${stamped.length} 則筆記`);
+    }
+
+    // ---------- Assistant Tools ----------
+    function openAssistant() { openModal('modal-assistant'); }
+
+    function toggleAssistantTool(which) {
+      document.getElementById('tool-calc').classList.toggle('hidden', which !== 'calc' ? true : !document.getElementById('tool-calc').classList.contains('hidden'));
+      document.getElementById('tool-metro').classList.toggle('hidden', which !== 'metro' ? true : !document.getElementById('tool-metro').classList.contains('hidden'));
+    }
+
+    let calcExpr = '';
+    function calcInput(ch) {
+      calcExpr += ch;
+      document.getElementById('calc-display').textContent = calcExpr || '0';
+    }
+    function calcClear() {
+      calcExpr = '';
+      document.getElementById('calc-display').textContent = '0';
+    }
+    function calcEval() {
+      try {
+        if (!/^[0-9+\-*/.() ]+$/.test(calcExpr)) return;
+        const result = Function(`"use strict"; return (${calcExpr})`)();
+        calcExpr = Number.isFinite(result) ? String(Math.round(result * 10000) / 10000) : '';
+        document.getElementById('calc-display').textContent = calcExpr || '0';
+      } catch {
+        document.getElementById('calc-display').textContent = '錯誤';
+        calcExpr = '';
+      }
+    }
+
+    let metroTimer = null;
+    let metroBpm = 180;
+    let audioCtx = null;
+
+    function playClick() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.frequency.value = 920;
+      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.04);
+    }
+
+    function setMetroBpm(val) {
+      metroBpm = Number(val);
+      document.getElementById('metro-bpm-val').textContent = metroBpm;
+      if (metroTimer) { toggleMetronome(); toggleMetronome(); }
+    }
+
+    function toggleMetronome() {
+      const btn = document.getElementById('btn-metro-toggle');
+      if (metroTimer) {
+        clearInterval(metroTimer);
+        metroTimer = null;
+        btn.textContent = '開始節拍';
+      } else {
+        playClick();
+        metroTimer = setInterval(playClick, Math.round(60000 / metroBpm));
+        btn.textContent = '停止節拍';
+      }
+    }
+
+    // ---------- Settings, PIN & Backup ----------
+    function openSettings() {
+      applyTheme();
+      applyBannerPref();
+      const hyreadInput = document.getElementById('hyread-url-input');
+      if (hyreadInput) hyreadInput.value = getHyreadUrl();
+      document.getElementById('btn-pin-toggle').textContent = appState.pin ? '關閉' : '啟用';
+      openModal('modal-settings');
+    }
+
+    function togglePinSetting() {
+      if (appState.pin) {
+        appState.pin = '';
+        saveState();
+        document.getElementById('btn-pin-toggle').textContent = '啟用';
+        document.getElementById('pin-setup-row').classList.add('hidden');
+        showToast('已關閉隱私密碼鎖');
+      } else {
+        document.getElementById('pin-setup-row').classList.toggle('hidden');
+      }
+    }
+
+    async function saveNewPin() {
+      const pin = document.getElementById('pin-setup-input').value.trim();
+      if (!/^\d{4}$/.test(pin)) { showToast('請輸入 4 位數字'); return; }
+      appState.pin = pin;
+      await saveState();
+      document.getElementById('pin-setup-input').value = '';
+      document.getElementById('pin-setup-row').classList.add('hidden');
+      document.getElementById('btn-pin-toggle').textContent = '關閉';
+      showToast('已啟用隱私密碼鎖');
+    }
+
+    function unlockWithPin() {
+      const val = document.getElementById('lock-pin-input').value;
+      if (val === appState.pin) {
+        document.getElementById('lock-overlay').classList.add('hidden');
+        document.getElementById('lock-error').classList.add('hidden');
+      } else {
+        document.getElementById('lock-error').classList.remove('hidden');
+        document.getElementById('lock-pin-input').value = '';
+      }
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `LIFEBOOK_backup_${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已匯出 JSON 備份');
+    }
+
+    function importBackupJson(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          if (parsed && typeof parsed === 'object') {
+            appState = {
+              pin: parsed.pin || '',
+              journal: Array.isArray(parsed.journal) ? parsed.journal : [],
+              todos: Array.isArray(parsed.todos) ? parsed.todos : [],
+              diet: Array.isArray(parsed.diet) ? parsed.diet : [],
+              readingNotes: Array.isArray(parsed.readingNotes) ? parsed.readingNotes : []
+            };
+            await saveState();
+            renderHomeStats();
+            renderJournal();
+            renderTodos();
+            renderDiet();
+            renderBookshelf();
+            renderReadingNotes();
+            showToast('備份還原成功');
+          }
+        } catch {
+          showToast('備份檔案格式不正確');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    // ---------- Boot ----------
+    window.addEventListener('DOMContentLoaded', async () => {
+      applyTheme();
+      applyBannerPref();
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+          if (getThemePref() === 'system') applyTheme();
+        });
+      }
+      window.addEventListener('resize', () => {
+        if (currentView === 'library') renderBookshelf();
+      });
+      renderDateLine();
+      await loadState();
+      if (appState.pin) document.getElementById('lock-overlay').classList.remove('hidden');
+      renderHomeStats();
+      updateHyreadUI();
+    });
+  </script>
+</body>
+</html>
