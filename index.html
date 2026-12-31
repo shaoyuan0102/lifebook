@@ -751,19 +751,29 @@
           </button>
         </div>
 
-        <!-- 每日功課 (Checkable List) -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between px-0.5">
-            <h2 class="font-serif-tc text-[14px] font-semibold tracking-[0.08em]" style="color: var(--text-secondary);">
-              每日功課
-            </h2>
-            <div class="flex items-center gap-2.5">
-              <span id="practice-checkin-count" class="text-[11px] tabular-nums" style="color: var(--text-muted);">已完成 0/4</span>
-              <button type="button" onclick="openPracticeEditModal()" class="text-[11px] underline hover:opacity-75" style="color: var(--primary);">編輯</button>
+        <!-- 每日功課 (Single-Row Slim Bar) -->
+        <button type="button" onclick="openPracticeModal()"
+          class="paper-card paper-card-interactive w-full px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background-color: var(--primary-tint); color: var(--primary);">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 11 12 14 22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+            <div class="text-left min-w-0">
+              <div class="text-[13px] font-medium" style="color: var(--text);">每日功課</div>
+              <div id="practice-checkin-summary" class="text-[11px] truncate" style="color: var(--text-muted);">點此打卡或自訂項目</div>
             </div>
           </div>
-          <div id="practice-checkin-list" class="paper-card divide-y overflow-hidden" style="border-color: var(--border);"></div>
-        </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="practice-checkin-count" class="text-[11px] px-2 py-0.5 rounded-full tabular-nums"
+              style="background-color: var(--surface-subtle); color: var(--text-secondary);">0/4</span>
+            <svg class="w-4 h-4" style="color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+        </button>
 
         <!-- 今日生活摘要 -->
         <div class="space-y-2.5">
@@ -1600,6 +1610,24 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: 每日功課打卡 ==================== -->
+  <div id="modal-practice" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-practice')">
+    <div class="modal-sheet space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-serif-tc text-[18px] font-semibold" style="color: var(--text);">每日功課</h3>
+          <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">輕點項目打卡，完成後自動寫入今日日誌</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="openPracticeEditModal()" class="btn-ghost px-3 py-1.5 text-[11px]">編輯清單</button>
+          <button type="button" onclick="closeModal('modal-practice')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--text-muted);">✕</button>
+        </div>
+      </div>
+
+      <div id="practice-checkin-list" class="paper-card divide-y overflow-hidden" style="border-color: var(--border);"></div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: 編輯每日功課 ==================== -->
   <div id="modal-practice-edit" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-practice-edit')">
     <div class="modal-sheet space-y-4">
@@ -1816,7 +1844,7 @@
 
     function openLightbox(src) {
       const img = document.getElementById('lightbox-img');
-      if (!img || !src) return;
+      if (!img || !src || !isSafeImageSrc(src)) return;
       img.src = src;
       openModal('modal-lightbox');
     }
@@ -2344,6 +2372,7 @@
     function renderPracticeCheckins() {
       const wrap = document.getElementById('practice-checkin-list');
       const countEl = document.getElementById('practice-checkin-count');
+      const summaryEl = document.getElementById('practice-checkin-summary');
       if (!wrap || !appState) return;
       if (!appState.mindfulCheckins || typeof appState.mindfulCheckins !== 'object') {
         appState.mindfulCheckins = {};
@@ -2351,10 +2380,26 @@
       const items = getPracticeItems();
       const today = todayISO();
       const doneList = Array.isArray(appState.mindfulCheckins[today]) ? appState.mindfulCheckins[today] : [];
-      const doneCount = items.filter(it => doneList.includes(it)).length;
-      if (countEl) countEl.textContent = `已完成 ${doneCount}/${items.length}`;
+      const doneItems = items.filter(it => doneList.includes(it));
+      const doneCount = doneItems.length;
+      if (countEl) {
+        countEl.textContent = `${doneCount}/${items.length}`;
+        countEl.style.backgroundColor = (items.length > 0 && doneCount === items.length) ? 'var(--primary-tint)' : 'var(--surface-subtle)';
+        countEl.style.color = (items.length > 0 && doneCount === items.length) ? 'var(--primary)' : 'var(--text-secondary)';
+      }
+      if (summaryEl) {
+        if (!items.length) {
+          summaryEl.textContent = '尚未設定項目・點此新增';
+        } else if (doneCount === items.length) {
+          summaryEl.textContent = '今日功課已全部完成';
+        } else if (doneCount > 0) {
+          summaryEl.textContent = `已完成：${doneItems.join('、')}`;
+        } else {
+          summaryEl.textContent = items.join('・');
+        }
+      }
       if (!items.length) {
-        wrap.innerHTML = `<div class="px-4 py-5 text-center text-[12px]" style="color: var(--text-muted);">尚未設定每日功課，點擊右上角「編輯」新增項目。</div>`;
+        wrap.innerHTML = `<div class="px-4 py-5 text-center text-[12px]" style="color: var(--text-muted);">尚未設定每日功課，點擊右上角「編輯清單」新增項目。</div>`;
         return;
       }
       wrap.innerHTML = items.map((item, idx) => {
@@ -2371,6 +2416,11 @@
           <span class="text-[11px]" style="color: ${active ? 'var(--primary)' : 'var(--text-muted)'};">${active ? '已完成' : '未完成'}</span>
         </button>`;
       }).join('');
+    }
+
+    function openPracticeModal() {
+      renderPracticeCheckins();
+      openModal('modal-practice');
     }
 
     function openPracticeEditModal() {
@@ -3061,6 +3111,7 @@
             </div>
           </button>
           <button type="button" data-id="${esc(t.id)}" onclick="addTodoToGoogleCalendar(this.dataset.id)" class="text-[11px] shrink-0 px-2 py-1 rounded-full transition hover:opacity-80" style="background-color: var(--secondary-tint); color: var(--secondary);">+ 日曆</button>
+          <button type="button" data-id="${esc(t.id)}" onclick="openTodoEditModal(this.dataset.id)" class="text-[11px] shrink-0 px-1.5 py-1 underline hover:opacity-70" style="color: var(--primary);">編輯</button>
           <button type="button" data-id="${esc(t.id)}" onclick="deleteTodo(this.dataset.id)" class="text-[11px] shrink-0 px-1.5 py-1 hover:opacity-70" style="color: var(--text-muted);">刪除</button>
         </div>
       `;
@@ -3419,7 +3470,16 @@
       if (!Array.isArray(appState.books)) appState.books = [];
       if (id) {
         const idx = appState.books.findIndex(b => b.id === id);
-        if (idx >= 0) appState.books[idx] = entry;
+        if (idx >= 0) {
+          const oldTitle = (appState.books[idx].title || '').trim();
+          appState.books[idx] = entry;
+          if (oldTitle && oldTitle !== title) {
+            appState.readingNotes.forEach(n => {
+              if ((n.bookTitle || '').trim() === oldTitle) n.bookTitle = title;
+            });
+            if (activeDetailBookTitle === oldTitle) activeDetailBookTitle = title;
+          }
+        }
       } else {
         const dup = appState.books.find(b => (b.title || '').trim() === title);
         if (dup) { showToast(`《${title}》已經在書櫃裡了`); return; }
@@ -3428,6 +3488,8 @@
       await saveState();
       closeModal('modal-shelf-book');
       renderBookshelf();
+      renderReadingNotes();
+      renderJournal();
       showToast(id ? '已更新書籍資訊' : `已上架《${title}》`);
     }
 
@@ -3904,7 +3966,7 @@
       }
       const today = todayISO();
       const doneList = Array.isArray(appState.mindfulCheckins[today]) ? appState.mindfulCheckins[today] : [];
-      if (!doneList.includes('誦經')) doneList.push('誦經');
+      if (getPracticeItems().includes('誦經') && !doneList.includes('誦經')) doneList.push('誦經');
       appState.mindfulCheckins[today] = doneList;
 
       await saveState();
