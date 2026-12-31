@@ -996,8 +996,9 @@
             onkeydown="if(event.key==='Enter') addTodoItem()"
             class="paper-input" />
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-2">
-              <input id="todo-time-input" type="time" class="paper-input py-1.5 px-2.5 text-[12px] w-auto tabular-nums" />
+            <div class="flex items-center gap-2 flex-wrap">
+              <input id="todo-date-input" type="date" class="paper-input py-1.5 px-2.5 text-[12px] w-auto tabular-nums" aria-label="行程日期" />
+              <input id="todo-time-input" type="time" class="paper-input py-1.5 px-2.5 text-[12px] w-auto tabular-nums" aria-label="行程時間" />
               <div class="flex items-center gap-2 text-[11px]" style="color: var(--text-secondary);">
                 <label class="flex items-center gap-1 cursor-pointer">
                   <input type="radio" name="todo-prio" value="normal" checked class="accent-[#2D4A3E]" /> 一般
@@ -1616,12 +1617,19 @@
       <div class="flex items-center justify-between gap-2">
         <div>
           <h3 class="font-serif-tc text-[18px] font-semibold" style="color: var(--text);">每日功課</h3>
-          <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">輕點項目打卡，完成後自動寫入今日日誌</p>
+          <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">輕點項目打卡，完成後自動寫入對應日期的日誌</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" onclick="openPracticeEditModal()" class="btn-ghost px-3 py-1.5 text-[11px]">編輯清單</button>
           <button type="button" onclick="closeModal('modal-practice')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--text-muted);">✕</button>
         </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
+        <span class="text-[11.5px]" style="color: var(--text-secondary);">打卡日期</span>
+        <input id="practice-date-picker" type="date" onchange="setPracticeDate(this.value)"
+          class="bg-transparent text-[12.5px] font-medium tabular-nums text-right outline-none cursor-pointer"
+          style="color: var(--text);" aria-label="選擇每日功課打卡日期" />
       </div>
 
       <div id="practice-checkin-list" class="paper-card divide-y overflow-hidden" style="border-color: var(--border);"></div>
@@ -2363,41 +2371,55 @@
       '運動': '生活'
     };
     let practiceEditDraft = [];
+    let practiceSelectedDate = '';
 
     function getPracticeItems() {
       if (appState && Array.isArray(appState.practiceItems)) return appState.practiceItems;
       return [...DEFAULT_PRACTICE_ITEMS];
     }
 
+    function setPracticeDate(dateStr) {
+      practiceSelectedDate = dateStr || todayISO();
+      renderPracticeCheckins();
+    }
+
     function renderPracticeCheckins() {
       const wrap = document.getElementById('practice-checkin-list');
       const countEl = document.getElementById('practice-checkin-count');
       const summaryEl = document.getElementById('practice-checkin-summary');
+      const datePicker = document.getElementById('practice-date-picker');
       if (!wrap || !appState) return;
       if (!appState.mindfulCheckins || typeof appState.mindfulCheckins !== 'object') {
         appState.mindfulCheckins = {};
       }
       const items = getPracticeItems();
       const today = todayISO();
-      const doneList = Array.isArray(appState.mindfulCheckins[today]) ? appState.mindfulCheckins[today] : [];
-      const doneItems = items.filter(it => doneList.includes(it));
-      const doneCount = doneItems.length;
+      const targetDate = practiceSelectedDate || today;
+      if (datePicker) datePicker.value = targetDate;
+
+      // 首頁摘要列維持顯示今日進度
+      const todayDoneList = Array.isArray(appState.mindfulCheckins[today]) ? appState.mindfulCheckins[today] : [];
+      const todayDoneItems = items.filter(it => todayDoneList.includes(it));
+      const todayDoneCount = todayDoneItems.length;
       if (countEl) {
-        countEl.textContent = `${doneCount}/${items.length}`;
-        countEl.style.backgroundColor = (items.length > 0 && doneCount === items.length) ? 'var(--primary-tint)' : 'var(--surface-subtle)';
-        countEl.style.color = (items.length > 0 && doneCount === items.length) ? 'var(--primary)' : 'var(--text-secondary)';
+        countEl.textContent = `${todayDoneCount}/${items.length}`;
+        countEl.style.backgroundColor = (items.length > 0 && todayDoneCount === items.length) ? 'var(--primary-tint)' : 'var(--surface-subtle)';
+        countEl.style.color = (items.length > 0 && todayDoneCount === items.length) ? 'var(--primary)' : 'var(--text-secondary)';
       }
       if (summaryEl) {
         if (!items.length) {
           summaryEl.textContent = '尚未設定項目・點此新增';
-        } else if (doneCount === items.length) {
+        } else if (todayDoneCount === items.length) {
           summaryEl.textContent = '今日功課已全部完成';
-        } else if (doneCount > 0) {
-          summaryEl.textContent = `已完成：${doneItems.join('、')}`;
+        } else if (todayDoneCount > 0) {
+          summaryEl.textContent = `已完成：${todayDoneItems.join('、')}`;
         } else {
           summaryEl.textContent = items.join('・');
         }
       }
+
+      // 彈窗清單顯示所選日期的打卡狀態（可補登過去紀錄）
+      const doneList = Array.isArray(appState.mindfulCheckins[targetDate]) ? appState.mindfulCheckins[targetDate] : [];
       if (!items.length) {
         wrap.innerHTML = `<div class="px-4 py-5 text-center text-[12px]" style="color: var(--text-muted);">尚未設定每日功課，點擊右上角「編輯清單」新增項目。</div>`;
         return;
@@ -2419,6 +2441,7 @@
     }
 
     function openPracticeModal() {
+      practiceSelectedDate = todayISO();
       renderPracticeCheckins();
       openModal('modal-practice');
     }
@@ -2493,17 +2516,17 @@
       if (!appState.mindfulCheckins || typeof appState.mindfulCheckins !== 'object') {
         appState.mindfulCheckins = {};
       }
-      const today = todayISO();
-      const list = Array.isArray(appState.mindfulCheckins[today]) ? [...appState.mindfulCheckins[today]] : [];
+      const targetDate = practiceSelectedDate || todayISO();
+      const list = Array.isArray(appState.mindfulCheckins[targetDate]) ? [...appState.mindfulCheckins[targetDate]] : [];
       const idx = list.indexOf(item);
       if (idx >= 0) {
         list.splice(idx, 1);
-        appState.journal = appState.journal.filter(j => !(j.date === today && j.practiceItem === item));
+        appState.journal = appState.journal.filter(j => !(j.date === targetDate && j.practiceItem === item));
       } else {
         list.push(item);
         appState.journal.unshift({
           id: 'j_prac_' + Date.now(),
-          date: today,
+          date: targetDate,
           time: nowTime(),
           type: '文字',
           category: PRACTICE_CATEGORY_MAP[item] || '功課',
@@ -2512,9 +2535,9 @@
           audio: '',
           practiceItem: item
         });
-        showToast(`已完成每日功課：${item}（已自動寫入日誌）`);
+        showToast(`已補登 ${targetDate} 功課：${item}`);
       }
-      appState.mindfulCheckins[today] = list;
+      appState.mindfulCheckins[targetDate] = list;
       await saveState();
       renderPracticeCheckins();
       renderJournal();
@@ -3027,6 +3050,7 @@
       const input = document.getElementById('todo-text-input');
       const text = (input?.value || '').trim();
       if (!text) { showToast('請輸入待辦內容'); return; }
+      const date = document.getElementById('todo-date-input')?.value || todayISO();
       const time = document.getElementById('todo-time-input')?.value || '';
       const prio = document.querySelector('input[name="todo-prio"]:checked')?.value || 'normal';
       appState.todos.unshift({
@@ -3035,7 +3059,7 @@
         time,
         prio,
         done: false,
-        date: todayISO()
+        date
       });
       await saveState();
       if (input) input.value = '';
@@ -3980,6 +4004,8 @@
 
     // ---------- Render All & Init ----------
     function renderAll() {
+      const todoDateInput = document.getElementById('todo-date-input');
+      if (todoDateInput && !todoDateInput.value) todoDateInput.value = todayISO();
       renderHomeDate();
       renderHomeStats();
       renderPracticeCheckins();
