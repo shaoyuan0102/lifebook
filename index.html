@@ -681,66 +681,60 @@
           </h1>
         </div>
 
-        <!-- 2x2 Serene Entry Grid -->
-        <div class="grid grid-cols-2 gap-3.5">
+        <!-- Serene Entry Grid (1 + 2 Bento Layout) -->
+        <div class="space-y-3.5">
+          <!-- Consolidated 生活日誌 Card -->
           <button type="button" onclick="quickGoJournal('文字')"
-            class="paper-card paper-card-interactive p-[18px] text-left flex flex-col justify-between min-h-[126px]">
-            <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background-color: var(--primary-tint); color: var(--primary);">
-              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 20h9"/>
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-              </svg>
+            class="paper-card paper-card-interactive w-full p-[18px] text-left flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background-color: var(--primary-tint); color: var(--primary);">
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"/>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-serif-tc text-[15px] font-semibold tracking-[0.04em]" style="color: var(--text);">生活日誌</div>
+                <div class="text-[11px] mt-0.5 leading-snug" style="color: var(--text-muted);">寫下文字札記或拍下今日照片</div>
+              </div>
             </div>
-            <div class="mt-4">
-              <div class="font-serif-tc text-[15px] font-semibold tracking-[0.04em]" style="color: var(--text);">今日札記</div>
-              <div class="text-[11px] mt-1 leading-snug" style="color: var(--text-muted);">快速記錄文字或心情</div>
-            </div>
+            <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
           </button>
 
-          <button type="button" onclick="quickGoJournal('照片')"
-            class="paper-card paper-card-interactive p-[18px] text-left flex flex-col justify-between min-h-[126px]">
-            <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background-color: var(--secondary-tint); color: var(--secondary);">
-              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                <circle cx="12" cy="13" r="4"/>
-              </svg>
-            </div>
-            <div class="mt-4">
-              <div class="font-serif-tc text-[15px] font-semibold tracking-[0.04em]" style="color: var(--text);">生活照片</div>
-              <div class="text-[11px] mt-1 leading-snug" style="color: var(--text-muted);">拍下或選取今日畫面</div>
-            </div>
-          </button>
+          <div class="grid grid-cols-2 gap-3.5">
+            <button type="button" onclick="switchView('diet')"
+              class="paper-card paper-card-interactive p-[18px] text-left flex flex-col justify-between min-h-[122px]">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background-color: var(--secondary-tint); color: var(--secondary);">
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                  <line x1="6" y1="1" x2="6" y2="4"/>
+                  <line x1="10" y1="1" x2="10" y2="4"/>
+                  <line x1="14" y1="1" x2="14" y2="4"/>
+                </svg>
+              </div>
+              <div class="mt-4">
+                <div class="font-serif-tc text-[15px] font-semibold tracking-[0.04em]" style="color: var(--text);">飲食紀錄</div>
+                <div class="text-[11px] mt-1 leading-snug" style="color: var(--text-muted);">記錄餐別、熱量與蛋白質</div>
+              </div>
+            </button>
 
-          <button type="button" onclick="switchView('diet')"
-            class="paper-card paper-card-interactive p-[18px] text-left flex flex-col justify-between min-h-[126px]">
-            <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background-color: var(--secondary-tint); color: var(--secondary);">
-              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
-                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
-                <line x1="6" y1="1" x2="6" y2="4"/>
-                <line x1="10" y1="1" x2="10" y2="4"/>
-                <line x1="14" y1="1" x2="14" y2="4"/>
-              </svg>
-            </div>
-            <div class="mt-4">
-              <div class="font-serif-tc text-[15px] font-semibold tracking-[0.04em]" style="color: var(--text);">飲食紀錄</div>
-              <div class="text-[11px] mt-1 leading-snug" style="color: var(--text-muted);">記錄餐別、熱量與蛋白質</div>
-            </div>
-          </button>
-
-          <button type="button" onclick="switchView('library')"
-            class="paper-card paper-card-interactive p-[18px] text-left flex flex-col justify-between min-h-[126px]">
-            <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background-color: var(--primary-tint); color: var(--primary);">
-              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-              </svg>
-            </div>
-            <div class="mt-4">
-              <div class="font-serif-tc text-[15px] font-semibold tracking-[0.04em]" style="color: var(--text);">閱讀筆記</div>
-              <div class="text-[11px] mt-1 leading-snug" style="color: var(--text-muted);">佳句摘錄與閱讀心得</div>
-            </div>
-          </button>
+            <button type="button" onclick="switchView('library')"
+              class="paper-card paper-card-interactive p-[18px] text-left flex flex-col justify-between min-h-[122px]">
+              <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background-color: var(--primary-tint); color: var(--primary);">
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </div>
+              <div class="mt-4">
+                <div class="font-serif-tc text-[15px] font-semibold tracking-[0.04em]" style="color: var(--text);">閱讀筆記</div>
+                <div class="text-[11px] mt-1 leading-snug" style="color: var(--text-muted);">佳句摘錄與閱讀心得</div>
+              </div>
+            </button>
+          </div>
         </div>
 
         <!-- Slim 生活小助手 Bar -->
@@ -1352,7 +1346,44 @@
       <!-- Actions -->
       <div class="flex gap-2 pt-2 hairline-t">
         <button type="button" onclick="addNoteForCurrentBook()" class="btn-primary flex-1 py-2.5 text-[12px]">+ 新增此書筆記</button>
+        <button type="button" onclick="editCurrentShelfBook()" class="btn-ghost px-3.5 py-2.5 text-[12px]">編輯書籍</button>
         <button type="button" onclick="removeCurrentBookFromShelf()" class="btn-ghost px-3.5 py-2.5 text-[12px]" style="color: var(--danger);">從書櫃移除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: 上架／編輯 書籍 ==================== -->
+  <div id="modal-shelf-book" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('modal-shelf-book')">
+    <div class="modal-sheet space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="modal-shelf-book-title" class="font-serif-tc text-[18px] font-semibold" style="color: var(--text);">上架書籍</h3>
+          <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">純粹記錄藏書，不一定要寫閱讀筆記</p>
+        </div>
+        <button type="button" onclick="closeModal('modal-shelf-book')" class="w-8 h-8 rounded-full flex items-center justify-center" style="color: var(--text-muted);">✕</button>
+      </div>
+      <input id="shelf-book-edit-id" type="hidden" />
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="shelf-book-title" type="text" placeholder="書名 *" class="paper-input" />
+        <input id="shelf-book-author" type="text" placeholder="作者" class="paper-input" />
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <select id="shelf-book-status" class="paper-input px-2.5">
+          <option value="已讀完">已讀完</option>
+          <option value="正在閱讀">正在閱讀</option>
+          <option value="想讀書單">想讀書單</option>
+        </select>
+        <select id="shelf-book-source" class="paper-input px-2.5">
+          <option value="手動新增">手動新增</option>
+          <option value="HyRead 借閱">HyRead 借閱</option>
+          <option value="HyRead 購買">HyRead 購買</option>
+          <option value="實體書">實體書</option>
+        </select>
+        <input id="shelf-book-date" type="date" class="paper-input px-2 tabular-nums" />
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="saveShelfBook()" class="btn-primary flex-1 py-2.5 text-[13px]">儲存至書櫃</button>
+        <button type="button" onclick="closeModal('modal-shelf-book')" class="btn-ghost px-4 py-2.5 text-[13px]">取消</button>
       </div>
     </div>
   </div>
@@ -1394,6 +1425,10 @@
       </div>
       <textarea id="note-quote" rows="2" placeholder="劃線佳句…" class="paper-input font-serif-tc resize-none"></textarea>
       <textarea id="note-reflection" rows="3" placeholder="個人心得…" class="paper-input resize-none"></textarea>
+      <label id="note-sync-shelf-wrap" class="flex items-center gap-2 text-[12px] cursor-pointer select-none" style="color: var(--text-secondary);">
+        <input id="note-sync-shelf" type="checkbox" class="accent-[#2D4A3E]" />
+        <span>若書櫃尚無此書，同時上架至「我的書櫃」</span>
+      </label>
       <div class="flex gap-2 pt-1">
         <button type="button" onclick="saveReadingNote()" class="btn-primary flex-1 py-2.5 text-[13px]">儲存至本機</button>
         <button type="button" onclick="closeModal('modal-reading-note')" class="btn-ghost px-4 py-2.5 text-[13px]">取消</button>
@@ -1462,11 +1497,108 @@
     const BANNER_PREF_KEY = 'lifebook_show_banners';
     const LAST_BACKUP_KEY = 'lifebook_last_backup';
     const BACKUP_REMIND_DAYS = 30;
+
+    let appState = null;
+    let currentView = 'home';
+    let composerMode = '文字';
+    let journalFilter = '全部';
+    let journalPhotoData = '';
+    let currentMealType = '早餐';
+    let dietPhotoData = '';
+    let shelfMode = 'finished';
+    let shelfMonthFilter = 'all';
+    let bookStatusFilter = '全部';
+    let activeDetailBookTitle = '';
+    let hyreadImportBuffer = [];
+    let calcExpr = '0';
+    let metroTimer = null;
+    let metroBpm = 180;
+    let audioCtx = null;
+
+    const BOOK_PALETTES = [
+      { bg: '#2D4A3E', fg: '#F4EFE6' },
+      { bg: '#8C6244', fg: '#FAF5EC' },
+      { bg: '#4E5D6C', fg: '#F2F4F6' },
+      { bg: '#6E4C4E', fg: '#F7F1F1' },
+      { bg: '#5B6756', fg: '#F3F5F1' },
+      { bg: '#A68A64', fg: '#241E18' },
+      { bg: '#3E424B', fg: '#F0ECE6' },
+      { bg: '#D8CFC2', fg: '#2A251F' },
+      { bg: '#7A6855', fg: '#FAF6F0' }
+    ];
+
+    // ---------- Helpers ----------
     function todayISO() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
+    function nowTime() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function openLightbox(src) {
+      const img = document.getElementById('lightbox-img');
+      if (!img || !src) return;
+      img.src = src;
+      openModal('modal-lightbox');
+    }
+
+    function compressImageFile(file, maxWidth = 960, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const w = Math.round(img.width * scale);
+            const h = Math.round(img.height * scale);
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ---------- Starter State & IndexedDB ----------
     function starterState() {
       const today = todayISO();
       return {
@@ -1501,6 +1633,12 @@
             photo: ''
           }
         ],
+        books: [
+          { id: 'b_seed_1', title: '眾神之島', author: '光風', status: '已讀完', source: '手動新增', date: today },
+          { id: 'b_seed_2', title: '鴻：三代中國女人的故事', author: '張戎', status: '已讀完', source: 'HyRead 借閱', date: today },
+          { id: 'b_seed_3', title: '渺小一生', author: '柳原漢雅', status: '已讀完', source: 'HyRead 購買', date: today },
+          { id: 'b_seed_4', title: '林中秘族', author: '柳原漢雅', status: '正在閱讀', source: 'HyRead 借閱', date: today }
+        ],
         readingNotes: [
           {
             id: 'rn_seed_1',
@@ -1508,101 +1646,40 @@
             author: '光風',
             status: '已讀完',
             date: today,
-            page: 'P.96',
-            type: '閱讀心得',
+            page: 'P.42',
+            type: '佳句劃線',
             source: '手動新增',
-            quote: '海風吹過島嶼的時候，時間像被摺疊起來一樣安靜。',
-            reflection: '文字溫潤而有畫面感，讀完彷彿去了一趟安靜的遠行。'
+            quote: '唯有慢下腳步，才能看見日常裡細微的光。',
+            reflection: '適合在週末午後靜靜讀完的小書。'
           },
           {
             id: 'rn_seed_2',
-            bookTitle: '鴻：三代中國女人的故事',
-            author: '張戎',
-            status: '已讀完',
-            date: today,
-            page: 'P.214',
-            type: '佳句劃線',
-            source: 'HyRead 借閱',
-            quote: '人只要心裡還留著一盞燈，再長的夜也終會過去。',
-            reflection: '三代女性的堅韌與記憶，讓人對家族歷史有更溫柔的理解。'
-          },
-          {
-            id: 'rn_seed_3',
-            bookTitle: '渺小一生',
-            author: '柳原漢雅',
-            status: '已讀完',
-            date: today,
-            page: 'P.328',
-            type: '佳句劃線',
-            source: 'HyRead 購買',
-            quote: '友情有時比愛情更像一座安靜的屋頂。',
-            reflection: '厚重卻真誠的作品，需要留給自己一段不被打擾的時間細讀。'
-          },
-          {
-            id: 'rn_seed_4',
             bookTitle: '林中秘族',
             author: '柳原漢雅',
             status: '正在閱讀',
             date: today,
-            page: 'P.42',
-            type: '筆記',
+            page: 'P.118',
+            type: '閱讀心得',
             source: 'HyRead 借閱',
-            quote: '文明與荒野之間的界線，往往比想像中更模糊。',
-            reflection: '節奏沉穩、充滿懸念，期待後段的轉折。'
+            quote: '',
+            reflection: '氛圍濃郁而克制，讓人反覆思考文明與孤獨。'
           }
         ]
       };
     }
 
-    let appState = starterState();
-    let currentView = 'home';
-    let composerMode = '文字';
-    let journalFilter = '全部';
-    let journalPhotoData = '';
-    let currentMealType = '午餐';
-    let dietPhotoData = '';
-    let bookStatusFilter = '全部';
-    let shelfMode = 'finished';
-    let shelfMonthFilter = 'ALL';
-    let activeDetailBookTitle = '';
-    let pendingImportItems = [];
-
-    // ---------- IndexedDB Helpers ----------
     function openDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = () => {
           const db = req.result;
-          if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE);
+          }
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
-    }
-
-    async function loadState() {
-      try {
-        const db = await openDB();
-        const data = await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, 'readonly');
-          const req = tx.objectStore(DB_STORE).get(DB_KEY);
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        });
-        if (data && typeof data === 'object') {
-          appState = {
-            pin: data.pin || '',
-            journal: Array.isArray(data.journal) ? data.journal : [],
-            todos: Array.isArray(data.todos) ? data.todos : [],
-            diet: Array.isArray(data.diet) ? data.diet : [],
-            readingNotes: Array.isArray(data.readingNotes) ? data.readingNotes : []
-          };
-        } else {
-          await saveState();
-        }
-      } catch (err) {
-        console.warn('IndexedDB unavailable, using memory state:', err);
-      }
     }
 
     async function saveState() {
@@ -1615,121 +1692,232 @@
           req.onerror = () => reject(req.error);
         });
       } catch (err) {
-        console.warn('Save failed:', err);
+        console.warn('IndexedDB save failed:', err);
       }
     }
 
-    // ---------- Utilities ----------
-    function esc(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
-
-    function compressImage(file, maxWidth = 960, quality = 0.78) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+    function migrateBooksFromNotes(notes) {
+      const map = new Map();
+      const statusRank = { '已讀完': 3, '正在閱讀': 2, '想讀書單': 1 };
+      (notes || []).forEach((n, idx) => {
+        const title = (n.bookTitle || '').trim();
+        if (!title) return;
+        if (!map.has(title)) {
+          map.set(title, {
+            id: `b_mig_${Date.now()}_${idx}`,
+            title,
+            author: n.author || '',
+            status: n.status || '正在閱讀',
+            source: n.source || '手動新增',
+            date: n.date || todayISO()
+          });
+        } else {
+          const b = map.get(title);
+          if (!b.author && n.author) b.author = n.author;
+          if (n.date && n.date > b.date) b.date = n.date;
+          if ((statusRank[n.status] || 0) > (statusRank[b.status] || 0)) b.status = n.status;
+        }
       });
+      return Array.from(map.values());
     }
 
-    // ---------- Theme ----------
-    function getThemePref() {
-      try { return localStorage.getItem(THEME_KEY) || 'system'; } catch { return 'system'; }
+    async function loadState() {
+      appState = starterState();
+      try {
+        const db = await openDB();
+        const data = await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const req = tx.objectStore(DB_STORE).get(DB_KEY);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        if (data && typeof data === 'object') {
+          const notes = Array.isArray(data.readingNotes) ? data.readingNotes : [];
+          let books = Array.isArray(data.books) ? data.books : null;
+          let migrated = false;
+          if (!books) {
+            books = migrateBooksFromNotes(notes);
+            migrated = true;
+          }
+          appState = {
+            pin: data.pin || '',
+            journal: Array.isArray(data.journal) ? data.journal : [],
+            todos: Array.isArray(data.todos) ? data.todos : [],
+            diet: Array.isArray(data.diet) ? data.diet : [],
+            books,
+            readingNotes: notes
+          };
+          if (migrated) await saveState();
+        } else {
+          await saveState();
+        }
+      } catch (err) {
+        console.warn('IndexedDB unavailable, using memory state:', err);
+      }
     }
 
-    function applyTheme() {
-      const pref = getThemePref();
+    // ---------- Persistent Storage & Backup Reminder ----------
+    async function requestPersistentStorage() {
+      const badge = document.getElementById('storage-persist-status');
+      try {
+        if (navigator.storage && navigator.storage.persist) {
+          const persisted = await navigator.storage.persisted();
+          const granted = persisted ? true : await navigator.storage.persist();
+          if (badge) {
+            badge.textContent = granted ? '已開啟持久儲存' : '一般儲存模式';
+            badge.style.color = granted ? 'var(--primary)' : 'var(--text-muted)';
+            badge.style.backgroundColor = granted ? 'var(--primary-tint)' : 'var(--surface-subtle)';
+          }
+        } else if (badge) {
+          badge.textContent = '瀏覽器不支援持久API';
+        }
+      } catch (e) {
+        if (badge) badge.textContent = '一般儲存模式';
+      }
+    }
+
+    function getLastBackupDate() {
+      try { return localStorage.getItem(LAST_BACKUP_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function ensureBackupStartDate() {
+      try {
+        if (!localStorage.getItem(LAST_BACKUP_KEY)) {
+          localStorage.setItem(LAST_BACKUP_KEY, todayISO());
+        }
+      } catch (e) {}
+    }
+
+    function daysSince(dateStr) {
+      if (!dateStr) return 0;
+      const t1 = new Date(dateStr + 'T00:00:00').getTime();
+      const t2 = new Date(todayISO() + 'T00:00:00').getTime();
+      return Math.max(0, Math.floor((t2 - t1) / 86400000));
+    }
+
+    function renderBackupStatus() {
+      const last = getLastBackupDate();
+      const days = daysSince(last);
+      const statusEl = document.getElementById('backup-status-text');
+      if (statusEl) {
+        statusEl.textContent = last ? `上次備份：${last}（${days === 0 ? '今天' : `${days} 天前`}）` : '上次備份：尚未備份';
+      }
+      const remindEl = document.getElementById('home-backup-reminder');
+      const remindText = document.getElementById('home-backup-reminder-text');
+      if (remindEl) {
+        if (days >= BACKUP_REMIND_DAYS) {
+          remindEl.classList.remove('hidden');
+          if (remindText) remindText.textContent = `距離上次備份已過 ${days} 天，建議順手存至 iCloud`;
+        } else {
+          remindEl.classList.add('hidden');
+        }
+      }
+    }
+
+    async function exportBackupJson() {
+      try {
+        const json = JSON.stringify(appState, null, 2);
+        const fileName = `lifebook-backup-${todayISO()}.json`;
+        const file = new File([json], fileName, { type: 'application/json' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ title: 'LIFEBOOK 備份', files: [file] });
+            localStorage.setItem(LAST_BACKUP_KEY, todayISO());
+            renderBackupStatus();
+            showToast('已完成備份並更新提醒日期');
+            return;
+          } catch (shareErr) {
+            if (shareErr && shareErr.name === 'AbortError') return;
+          }
+        }
+
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        localStorage.setItem(LAST_BACKUP_KEY, todayISO());
+        renderBackupStatus();
+        showToast('已匯出 JSON 備份檔');
+      } catch (err) {
+        showToast('備份匯出失敗');
+      }
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && typeof parsed === 'object') {
+            const notes = Array.isArray(parsed.readingNotes) ? parsed.readingNotes : [];
+            const books = Array.isArray(parsed.books) ? parsed.books : migrateBooksFromNotes(notes);
+            appState = {
+              pin: parsed.pin || '',
+              journal: Array.isArray(parsed.journal) ? parsed.journal : [],
+              todos: Array.isArray(parsed.todos) ? parsed.todos : [],
+              diet: Array.isArray(parsed.diet) ? parsed.diet : [],
+              books,
+              readingNotes: notes
+            };
+            await saveState();
+            renderAll();
+            showToast('已成功還原備份資料');
+          } else {
+            showToast('備份檔案格式不正確');
+          }
+        } catch (err) {
+          showToast('讀取 JSON 檔案失敗');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ---------- Theme & Banner Preferences ----------
+    function applyTheme(pref) {
       const resolved = pref === 'system'
         ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
         : pref;
       document.documentElement.setAttribute('data-theme', resolved);
-      document.getElementById('meta-theme-color')?.setAttribute('content', resolved === 'dark' ? '#161513' : '#FBF8F3');
-      document.getElementById('icon-theme-sun')?.classList.toggle('hidden', resolved !== 'dark');
-      document.getElementById('icon-theme-moon')?.classList.toggle('hidden', resolved === 'dark');
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', resolved === 'dark' ? '#161513' : '#FBF8F3');
+      const sun = document.getElementById('icon-theme-sun');
+      const moon = document.getElementById('icon-theme-moon');
+      if (sun && moon) {
+        sun.classList.toggle('hidden', resolved !== 'dark');
+        moon.classList.toggle('hidden', resolved === 'dark');
+      }
       document.querySelectorAll('.theme-opt-btn').forEach(btn => {
         const active = btn.dataset.themeOpt === pref;
         btn.style.backgroundColor = active ? 'var(--surface)' : 'transparent';
         btn.style.color = active ? 'var(--text)' : 'var(--text-muted)';
         btn.style.boxShadow = active ? 'var(--shadow)' : 'none';
+        btn.style.fontWeight = active ? '500' : '400';
       });
     }
 
     function setThemePref(pref) {
-      try { localStorage.setItem(THEME_KEY, pref); } catch {}
-      applyTheme();
+      try { localStorage.setItem(THEME_KEY, pref); } catch (e) {}
+      applyTheme(pref);
     }
 
     function toggleThemeQuick() {
-      const current = document.documentElement.getAttribute('data-theme');
-      setThemePref(current === 'dark' ? 'light' : 'dark');
-    }
-
-    // ---------- Navigation ----------
-    function switchView(name) {
-      currentView = name;
-      ['home', 'journal', 'todo', 'diet', 'library'].forEach(v => {
-        document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== name);
-      });
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.nav === name);
-      });
-      if (name === 'home') renderHomeStats();
-      if (name === 'journal') renderJournal();
-      if (name === 'todo') renderTodos();
-      if (name === 'diet') renderDiet();
-      if (name === 'library') { updateHyreadUI(); renderBookshelf(); renderReadingNotes(); }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function quickGoJournal(mode) {
-      switchView('journal');
-      setComposerMode(mode);
-    }
-
-    // ---------- Home ----------
-    function renderDateLine() {
-      const d = new Date();
-      const days = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-      const text = `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日 · ${days[d.getDay()]}`;
-      const el = document.getElementById('home-date-line');
-      if (el) el.textContent = text;
-      const bannerDate = document.getElementById('home-banner-date');
-      if (bannerDate) bannerDate.textContent = text;
-    }
-
-    // ---------- Banner Preference ----------
-    function getShowBanners() {
-      try { return localStorage.getItem(BANNER_PREF_KEY) !== 'false'; } catch { return true; }
+      const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      setThemePref(cur);
     }
 
     function applyBannerPref() {
-      const show = getShowBanners();
-      document.documentElement.classList.toggle('hero-banners-hidden', !show);
+      const show = (localStorage.getItem(BANNER_PREF_KEY) ?? '1') !== '0';
+      document.body.classList.toggle('hero-banners-hidden', !show);
       const btn = document.getElementById('btn-banner-toggle');
       if (btn) {
         btn.classList.toggle('on', show);
@@ -1738,73 +1926,175 @@
     }
 
     function toggleBannerPref() {
-      const next = !getShowBanners();
-      try { localStorage.setItem(BANNER_PREF_KEY, String(next)); } catch {}
+      const show = (localStorage.getItem(BANNER_PREF_KEY) ?? '1') !== '0';
+      localStorage.setItem(BANNER_PREF_KEY, show ? '0' : '1');
       applyBannerPref();
-      showToast(next ? '已顯示分頁情境照片' : '已切換為純文字版面');
+    }
+
+    // ---------- Settings & Privacy Lock ----------
+    function openSettings() {
+      const pref = localStorage.getItem(THEME_KEY) || 'system';
+      applyTheme(pref);
+      applyBannerPref();
+      const hyreadInput = document.getElementById('hyread-url-input');
+      if (hyreadInput) hyreadInput.value = getHyreadUrl();
+      updatePinButtonUI();
+      renderBackupStatus();
+      openModal('modal-settings');
+    }
+
+    function updatePinButtonUI() {
+      const btn = document.getElementById('btn-pin-toggle');
+      if (!btn) return;
+      btn.textContent = appState?.pin ? '關閉' : '啟用';
+    }
+
+    async function togglePinSetting() {
+      const row = document.getElementById('pin-setup-row');
+      if (appState.pin) {
+        appState.pin = '';
+        await saveState();
+        updatePinButtonUI();
+        if (row) row.classList.add('hidden');
+        showToast('已關閉隱私密碼鎖');
+      } else if (row) {
+        row.classList.toggle('hidden');
+        document.getElementById('pin-setup-input')?.focus();
+      }
+    }
+
+    async function saveNewPin() {
+      const input = document.getElementById('pin-setup-input');
+      const val = (input?.value || '').trim();
+      if (!/^\d{4}$/.test(val)) {
+        showToast('請輸入 4 位數字密碼');
+        return;
+      }
+      appState.pin = val;
+      await saveState();
+      if (input) input.value = '';
+      document.getElementById('pin-setup-row')?.classList.add('hidden');
+      updatePinButtonUI();
+      showToast('已啟用 4 位數隱私密碼鎖');
+    }
+
+    function unlockWithPin() {
+      const input = document.getElementById('lock-pin-input');
+      const err = document.getElementById('lock-error');
+      const val = (input?.value || '').trim();
+      if (val === appState.pin) {
+        document.getElementById('lock-overlay')?.classList.add('hidden');
+        if (input) input.value = '';
+        if (err) err.classList.add('hidden');
+      } else {
+        if (err) err.classList.remove('hidden');
+        if (input) input.value = '';
+      }
+    }
+
+    // ---------- Navigation ----------
+    function switchView(view) {
+      currentView = view;
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`view-${view}`)?.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === view);
+      });
+      if (view === 'library') renderBookshelf();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function quickGoJournal(mode) {
+      switchView('journal');
+      setComposerMode(mode || '文字');
+    }
+
+    function renderHomeDate() {
+      const d = new Date();
+      const weeks = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+      const full = `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日 · ${weeks[d.getDay()]}`;
+      const line = document.getElementById('home-date-line');
+      const banner = document.getElementById('home-banner-date');
+      if (line) line.textContent = full;
+      if (banner) banner.textContent = full;
     }
 
     function renderHomeStats() {
       const today = todayISO();
-      const todayTodos = appState.todos.filter(t => t.date === today || !t.date);
-      const doneTodos = todayTodos.filter(t => t.done).length;
-      const todayDiet = appState.diet.filter(d => d.date === today).length;
-      const todayJournal = appState.journal.filter(j => j.date === today).length;
-      document.getElementById('stat-home-todos').textContent = `${doneTodos}/${todayTodos.length}`;
-      document.getElementById('stat-home-diet').textContent = todayDiet;
-      document.getElementById('stat-home-notes').textContent = appState.readingNotes.length;
-      document.getElementById('stat-home-journal').textContent = todayJournal;
+      const todos = appState.todos.filter(t => !t.date || t.date === today);
+      const done = todos.filter(t => t.done).length;
+      const dietCount = appState.diet.filter(d => d.date === today).length;
+      const journalCount = appState.journal.filter(j => j.date === today).length;
+      const notesCount = appState.readingNotes.length;
+
+      const set = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+      set('stat-home-todos', `${done}/${todos.length}`);
+      set('stat-home-diet', String(dietCount));
+      set('stat-home-notes', String(notesCount));
+      set('stat-home-journal', String(journalCount));
     }
 
     // ---------- Journal ----------
     function setComposerMode(mode) {
-      composerMode = mode === '照片' ? '照片' : '文字';
+      composerMode = mode;
       document.querySelectorAll('.composer-tab').forEach(btn => {
-        const active = btn.dataset.composer === composerMode;
+        const active = btn.dataset.composer === mode;
         btn.style.backgroundColor = active ? 'var(--surface)' : 'transparent';
         btn.style.color = active ? 'var(--text)' : 'var(--text-muted)';
         btn.style.boxShadow = active ? 'var(--shadow)' : 'none';
+        btn.style.fontWeight = active ? '500' : '400';
       });
-      document.getElementById('composer-photo-box')?.classList.toggle('hidden', composerMode !== '照片');
+      document.getElementById('composer-photo-box')?.classList.toggle('hidden', mode !== '照片');
     }
 
-    async function handleJournalPhotoSelect(e) {
-      const file = e.target.files?.[0];
+    async function handleJournalPhotoSelect(event) {
+      const file = event.target.files?.[0];
       if (!file) return;
-      journalPhotoData = await compressImage(file);
-      document.getElementById('journal-photo-preview').src = journalPhotoData;
-      document.getElementById('journal-photo-preview-wrap').classList.remove('hidden');
+      try {
+        journalPhotoData = await compressImageFile(file);
+        const img = document.getElementById('journal-photo-preview');
+        const wrap = document.getElementById('journal-photo-preview-wrap');
+        if (img) img.src = journalPhotoData;
+        if (wrap) wrap.classList.remove('hidden');
+      } catch (err) {
+        showToast('照片讀取失敗');
+      }
     }
 
     function clearJournalPhoto() {
       journalPhotoData = '';
-      document.getElementById('journal-photo-input').value = '';
-      document.getElementById('journal-photo-preview-wrap').classList.add('hidden');
+      const input = document.getElementById('journal-photo-input');
+      if (input) input.value = '';
+      document.getElementById('journal-photo-preview-wrap')?.classList.add('hidden');
     }
 
     async function saveJournalEntry() {
-      const text = document.getElementById('journal-text-input').value.trim();
+      const textEl = document.getElementById('journal-text-input');
+      const text = (textEl?.value || '').trim();
       if (!text && !journalPhotoData) {
-        showToast('請輸入文字或選擇照片');
+        showToast('請先寫下文字或選擇照片');
         return;
       }
-      const now = new Date();
-      appState.journal.unshift({
+      const entry = {
         id: 'j_' + Date.now(),
         date: todayISO(),
-        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
-        type: journalPhotoData ? '照片' : '文字',
-        category: document.getElementById('journal-category-select').value,
+        time: nowTime(),
+        type: journalPhotoData ? '照片' : composerMode,
+        category: document.getElementById('journal-category-select')?.value || '札記',
         text,
-        photo: journalPhotoData,
+        photo: journalPhotoData || '',
         audio: ''
-      });
-      document.getElementById('journal-text-input').value = '';
-      clearJournalPhoto();
+      };
+      appState.journal.unshift(entry);
       await saveState();
+      if (textEl) textEl.value = '';
+      clearJournalPhoto();
       renderJournal();
       renderHomeStats();
-      showToast('已儲存至日誌');
+      showToast('已儲存日誌紀錄');
     }
 
     async function deleteJournalEntry(id) {
@@ -1815,89 +2105,86 @@
       showToast('已刪除紀錄');
     }
 
-    function openLightbox(src) {
-      document.getElementById('lightbox-img').src = src;
-      openModal('modal-lightbox');
+    function setJournalFilter(cat) {
+      journalFilter = cat;
+      renderJournal();
     }
 
     function renderJournal() {
-      setComposerMode(composerMode);
-      const filters = ['全部', '札記', '照片', '飲食', '閱讀'];
-      document.getElementById('journal-filter-pills').innerHTML = filters.map(f => {
-        const active = journalFilter === f;
-        return `<button type="button" onclick="journalFilter='${f}';renderJournal()"
-          class="shrink-0 px-3.5 py-1.5 rounded-full text-[12px] transition"
-          style="background-color:${active ? 'var(--primary)' : 'var(--surface)'}; color:${active ? 'var(--primary-ink)' : 'var(--text-secondary)'}; border:1px solid ${active ? 'var(--primary)' : 'var(--border)'};">${f}</button>`;
-      }).join('');
+      const cats = ['全部', '札記', '照片', '生活', '靈感', '感恩'];
+      const pillBox = document.getElementById('journal-filter-pills');
+      if (pillBox) {
+        pillBox.innerHTML = cats.map(c => {
+          const active = journalFilter === c;
+          return `<button type="button" onclick="setJournalFilter('${c}')"
+            class="px-3.5 py-1.5 rounded-full text-[12px] shrink-0 transition"
+            style="background-color: ${active ? 'var(--primary)' : 'var(--surface)'}; color: ${active ? 'var(--primary-ink)' : 'var(--text-secondary)'}; border: 1px solid ${active ? 'var(--primary)' : 'var(--border-strong)'};">${c}</button>`;
+        }).join('');
+      }
 
-      // Combine timeline items
-      const combined = [
-        ...appState.journal.map(j => ({ ...j, _kind: 'journal' })),
-        ...appState.diet.map(d => ({
-          id: d.id, date: d.date, time: d.time || '', type: '飲食', category: '飲食',
-          text: `${d.meal}：${d.food}${d.kcal ? `（${d.kcal} kcal）` : ''}`, photo: d.photo, _kind: 'diet'
-        })),
-        ...appState.readingNotes.map(n => ({
-          id: n.id, date: n.date, time: '', type: '閱讀', category: '閱讀',
-          text: `《${n.bookTitle}》${n.page ? ` ${n.page}` : ''}${n.quote ? `\n${n.quote}` : ''}`, _kind: 'reading'
-        }))
-      ].filter(item => {
+      const list = appState.journal.filter(j => {
         if (journalFilter === '全部') return true;
-        if (journalFilter === '照片') return !!item.photo;
-        return item.category === journalFilter;
-      }).sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')));
+        if (journalFilter === '照片') return Boolean(j.photo) || j.type === '照片';
+        return j.category === journalFilter || j.type === journalFilter;
+      });
 
-      const box = document.getElementById('journal-timeline');
-      if (!combined.length) {
-        box.innerHTML = `<div class="paper-card p-8 text-center text-[12px]" style="color:var(--text-muted);">這個分類目前還沒有紀錄。</div>`;
+      const wrap = document.getElementById('journal-timeline');
+      if (!wrap) return;
+      if (!list.length) {
+        wrap.innerHTML = `<div class="paper-card p-6 text-center text-[12px]" style="color: var(--text-muted);">目前還沒有符合條件的日誌紀錄。</div>`;
         return;
       }
 
-      box.innerHTML = combined.map(item => `
-        <div class="flex gap-3">
-          <div class="flex flex-col items-center pt-1.5 shrink-0">
-            <span class="w-2 h-2 rounded-full" style="background-color:${item._kind === 'diet' ? 'var(--secondary)' : 'var(--primary)'};"></span>
-            <span class="w-px flex-1 mt-1.5" style="background-color:var(--border-strong);"></span>
-          </div>
-          <article class="paper-card p-4 flex-1 space-y-2 mb-1">
-            <div class="flex items-center justify-between text-[11px]" style="color:var(--text-muted);">
-              <span class="tabular-nums">${esc(item.date)} ${esc(item.time)} · ${esc(item.category)}</span>
-              ${item._kind === 'journal' ? `<button type="button" onclick="deleteJournalEntry('${item.id}')" class="hover:opacity-70">刪除</button>` : ''}
+      wrap.innerHTML = list.map(j => `
+        <article class="paper-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between text-[11px]" style="color: var(--text-muted);">
+            <div class="flex items-center gap-2 tabular-nums">
+              <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--primary);"></span>
+              <span>${esc(j.date)} ${esc(j.time)}</span>
+              <span>·</span>
+              <span>${esc(j.category || '札記')}</span>
             </div>
-            ${item.text ? `<p class="text-[13px] leading-[1.75] whitespace-pre-line" style="color:var(--text);">${esc(item.text)}</p>` : ''}
-            ${item.photo ? `<img src="${item.photo}" alt="照片" onclick="openLightbox('${item.photo}')" class="w-full h-44 object-cover rounded-xl cursor-zoom-in" />` : ''}
-            ${item.audio ? `<audio controls src="${item.audio}" class="w-full h-9 mt-1"></audio>` : ''}
-          </article>
-        </div>
+            <button type="button" onclick="deleteJournalEntry('${j.id}')" class="hover:opacity-70" style="color: var(--text-muted);">刪除</button>
+          </div>
+          ${j.text ? `<p class="text-[13.5px] leading-[1.75] whitespace-pre-wrap" style="color: var(--text);">${esc(j.text)}</p>` : ''}
+          ${j.photo ? `<img src="${j.photo}" alt="日誌照片" onclick="openLightbox(this.src)" class="w-full max-h-64 object-cover rounded-xl cursor-zoom-in" />` : ''}
+        </article>
       `).join('');
     }
 
     // ---------- Todos ----------
     async function addTodoItem() {
       const input = document.getElementById('todo-text-input');
-      const text = input.value.trim();
-      if (!text) return;
+      const text = (input?.value || '').trim();
+      if (!text) { showToast('請輸入待辦內容'); return; }
+      const time = document.getElementById('todo-time-input')?.value || '';
       const prio = document.querySelector('input[name="todo-prio"]:checked')?.value || 'normal';
-      const time = document.getElementById('todo-time-input').value || '';
-      appState.todos.unshift({ id: 't_' + Date.now(), text, time, prio, done: false, date: todayISO() });
-      input.value = '';
-      document.getElementById('todo-time-input').value = '';
+      appState.todos.unshift({
+        id: 't_' + Date.now(),
+        text,
+        time,
+        prio,
+        done: false,
+        date: todayISO()
+      });
       await saveState();
+      if (input) input.value = '';
       renderTodos();
       renderHomeStats();
+      showToast('已新增行程');
     }
 
     async function toggleTodo(id) {
-      const item = appState.todos.find(t => t.id === id);
-      if (!item) return;
-      item.done = !item.done;
+      const t = appState.todos.find(item => item.id === id);
+      if (!t) return;
+      t.done = !t.done;
       await saveState();
       renderTodos();
       renderHomeStats();
     }
 
     async function deleteTodo(id) {
-      appState.todos = appState.todos.filter(t => t.id !== id);
+      appState.todos = appState.todos.filter(item => item.id !== id);
       await saveState();
       renderTodos();
       renderHomeStats();
@@ -1906,154 +2193,120 @@
     function renderTodos() {
       const pending = appState.todos.filter(t => !t.done);
       const done = appState.todos.filter(t => t.done);
-      document.getElementById('todo-pending-count').textContent = pending.length;
-      document.getElementById('todo-done-count').textContent = done.length;
 
-      const tpl = (t) => `
-        <div class="paper-card px-4 py-3.5 flex items-center gap-3">
-          <button type="button" onclick="toggleTodo('${t.id}')" class="todo-check ${t.done ? 'checked' : ''}" aria-label="標記完成">
-            ${t.done ? `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+      const pCount = document.getElementById('todo-pending-count');
+      const dCount = document.getElementById('todo-done-count');
+      if (pCount) pCount.textContent = `${pending.length} 項`;
+      if (dCount) dCount.textContent = `${done.length} 項`;
+
+      const rowHtml = t => `
+        <div class="paper-card px-4 py-3 flex items-center justify-between gap-3">
+          <button type="button" onclick="toggleTodo('${t.id}')" class="flex items-center gap-3 min-w-0 flex-1 text-left">
+            <span class="todo-check ${t.done ? 'checked' : ''}">
+              ${t.done ? `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="text-[13.5px] leading-snug ${t.done ? 'line-through opacity-55' : ''}" style="color: var(--text);">
+                ${t.prio === 'high' && !t.done ? `<span class="inline-block w-1.5 h-1.5 rounded-full mr-1.5 align-middle" style="background-color: var(--secondary);"></span>` : ''}${esc(t.text)}
+              </div>
+              ${t.time ? `<div class="text-[11px] tabular-nums mt-0.5" style="color: var(--text-muted);">${esc(t.time)}</div>` : ''}
+            </div>
           </button>
-          <div class="flex-1 min-w-0">
-            <div class="text-[13px] leading-snug ${t.done ? 'line-through opacity-55' : ''}" style="color: var(--text);">${esc(t.text)}</div>
-            ${t.time ? `<div class="text-[11px] tabular-nums mt-0.5" style="color: var(--text-muted);">${esc(t.time)}</div>` : ''}
-          </div>
-          <button type="button" onclick="deleteTodo('${t.id}')" class="text-[11px] px-1.5 py-1 hover:opacity-70" style="color: var(--text-muted);">刪除</button>
-        </div>`;
+          <button type="button" onclick="deleteTodo('${t.id}')" class="text-[11px] shrink-0 px-1.5 py-1 hover:opacity-70" style="color: var(--text-muted);">刪除</button>
+        </div>
+      `;
 
-      document.getElementById('todo-pending-list').innerHTML = pending.length
-        ? pending.map(tpl).join('')
-        : `<div class="paper-card p-6 text-center text-[12px]" style="color:var(--text-muted);">目前沒有待辦事項。</div>`;
-      document.getElementById('todo-done-list').innerHTML = done.length
-        ? done.map(tpl).join('')
-        : `<div class="paper-card p-6 text-center text-[12px]" style="color:var(--text-muted);">尚未完成任何事項。</div>`;
+      const pList = document.getElementById('todo-pending-list');
+      const dList = document.getElementById('todo-done-list');
+      if (pList) pList.innerHTML = pending.length ? pending.map(rowHtml).join('') : `<div class="paper-card p-5 text-center text-[12px]" style="color: var(--text-muted);">太棒了，目前沒有未完成的待辦。</div>`;
+      if (dList) dList.innerHTML = done.length ? done.map(rowHtml).join('') : `<div class="text-[11.5px] px-1" style="color: var(--text-muted);">尚無已完成項目</div>`;
     }
 
-    // ---------- Diet ----------
+    // ---------- Diet & Auto Estimation ----------
     const NUTRITION_DICT = [
-      // 蔬食與沙拉
-      { keys: ['溫沙拉', '生菜沙拉', '沙拉'], kcal: 210, protein: 7 },
-      { keys: ['青菜', '燙青菜', '炒青菜', '蔬菜', '花椰菜', '高麗菜', '空心菜'], kcal: 85, protein: 3 },
-      { keys: ['菇', '香菇', '杏鮑菇', '金針菇', '木耳'], kcal: 60, protein: 3 },
-      { keys: ['酪梨'], kcal: 160, protein: 2 },
-      // 植物性蛋白與蛋奶
-      { keys: ['板豆腐', '嫩豆腐', '豆腐', '豆干', '豆包', '豆皮'], kcal: 130, protein: 12 },
-      { keys: ['毛豆'], kcal: 125, protein: 11 },
-      { keys: ['無糖豆漿', '豆漿'], kcal: 110, protein: 9 },
-      { keys: ['水煮蛋', '茶葉蛋', '荷包蛋', '炒蛋', '蒸蛋', '蛋'], kcal: 80, protein: 7 },
-      { keys: ['希臘優格', '優格'], kcal: 130, protein: 9 },
-      { keys: ['起司', '乳酪'], kcal: 100, protein: 6 },
-      { keys: ['堅果', '核桃', '杏仁', '腰果'], kcal: 165, protein: 5 },
-      // 主食與餐點
-      { keys: ['素食便當', '健康餐', '便當'], kcal: 540, protein: 19 },
-      { keys: ['義大利麵', '燉飯'], kcal: 480, protein: 14 },
-      { keys: ['咖哩飯', '咖哩'], kcal: 520, protein: 13 },
-      { keys: ['炒飯', '蓋飯', '丼飯'], kcal: 550, protein: 15 },
-      { keys: ['湯麵', '乾麵', '拉麵', '烏龍麵', '陽春麵', '麵'], kcal: 410, protein: 13 },
-      { keys: ['水餃', '煎餃', '鍋貼'], kcal: 360, protein: 12 },
-      { keys: ['壽司', '御飯糰', '飯糰'], kcal: 240, protein: 6 },
-      { keys: ['白飯', '紫米飯', '糙米飯', '藜麥', '飯'], kcal: 230, protein: 5 },
-      { keys: ['地瓜', '烤地瓜', '南瓜', '馬鈴薯'], kcal: 140, protein: 2 },
-      { keys: ['酸種麵包', '吐司', '貝果', '可頌', '麵包', '三明治', '堡'], kcal: 240, protein: 7 },
-      { keys: ['燕麥片', '燕麥'], kcal: 150, protein: 5 },
-      { keys: ['火鍋', '臭豆腐', '滷味', '湯'], kcal: 320, protein: 12 },
-      // 飲品與咖啡
-      { keys: ['燕麥拿鐵', '植物奶拿鐵'], kcal: 150, protein: 4 },
-      { keys: ['拿鐵', '卡布奇諾', '鮮奶茶', '奶茶', '珍奶', '珍珠'], kcal: 190, protein: 6 },
-      { keys: ['黑咖啡', '美式', '咖啡', '手沖', '茶', '綠茶', '紅茶', '烏龍'], kcal: 10, protein: 0 },
-      { keys: ['牛奶', '鮮奶'], kcal: 150, protein: 8 },
-      // 水果與點心
-      { keys: ['香蕉'], kcal: 105, protein: 1 },
-      { keys: ['蘋果', '芭樂', '橘子', '奇異果', '水果', '莓果'], kcal: 75, protein: 1 },
-      { keys: ['豆花'], kcal: 180, protein: 6 },
-      { keys: ['蛋糕', '餅乾', '甜點', '巧克力', '布丁', '冰淇淋'], kcal: 260, protein: 4 }
+      { keys: ['溫沙拉', '沙拉'], kcal: 240, protein: 9 },
+      { keys: ['豆腐', '豆干', '豆包', '豆皮'], kcal: 160, protein: 14 },
+      { keys: ['豆漿', '黑豆漿'], kcal: 130, protein: 11 },
+      { keys: ['毛豆', '鷹嘴豆', '扁豆'], kcal: 140, protein: 12 },
+      { keys: ['燕麥拿鐵', '拿鐵'], kcal: 150, protein: 4 },
+      { keys: ['黑咖啡', '美式', '手沖', '茶'], kcal: 10, protein: 0 },
+      { keys: ['酸種麵包', '吐司', '麵包', '貝果'], kcal: 220, protein: 7 },
+      { keys: ['水煮蛋', '茶葉蛋', '荷包蛋', '蛋'], kcal: 78, protein: 6 },
+      { keys: ['地瓜', '紫薯', '南瓜'], kcal: 130, protein: 2 },
+      { keys: ['堅果', '核桃', '杏仁', '腰果'], kcal: 170, protein: 5 },
+      { keys: ['優格', '希臘優格'], kcal: 120, protein: 10 },
+      { keys: ['便當', '套餐', '飯糰', '麵', '炒飯', '義大利麵', '燉飯'], kcal: 560, protein: 16 },
+      { keys: ['飯', '糙米', '紫米', '藜麥'], kcal: 210, protein: 5 },
+      { keys: ['青菜', '花椰菜', '高麗菜', '蔬菜', '菇'], kcal: 55, protein: 3 },
+      { keys: ['水果', '蘋果', '香蕉', '芭樂', '奇異果', '莓'], kcal: 85, protein: 1 },
+      { keys: ['酪梨'], kcal: 160, protein: 2 }
     ];
 
-    const MEAL_DEFAULTS = {
-      '早餐': { kcal: 360, protein: 12 },
-      '午餐': { kcal: 520, protein: 18 },
-      '晚餐': { kcal: 490, protein: 17 },
-      '點心': { kcal: 190, protein: 5 }
-    };
-
-    function estimateNutrition(foodText, hasPhoto, mealType) {
-      let text = String(foodText || '').trim();
+    function estimateNutrition(text, meal, hasPhoto) {
       let kcal = 0;
       let protein = 0;
       let matched = 0;
-
-      // 從關鍵字字典比對並累加（長詞優先，避免重複計算）
-      const sortedDict = [...NUTRITION_DICT].sort((a, b) => Math.max(...b.keys.map(k => k.length)) - Math.max(...a.keys.map(k => k.length)));
-      for (const entry of sortedDict) {
-        for (const key of entry.keys) {
-          if (text.includes(key)) {
-            kcal += entry.kcal;
-            protein += entry.protein;
+      const src = (text || '').trim();
+      if (src) {
+        NUTRITION_DICT.forEach(item => {
+          if (item.keys.some(k => src.includes(k))) {
+            kcal += item.kcal;
+            protein += item.protein;
             matched++;
-            text = text.replace(new RegExp(key, 'g'), '');
-            break;
           }
-        }
+        });
       }
-
-      // 若無關鍵字命中（例如僅上傳照片），則依餐別給出合理預設估算值
-      if (matched === 0) {
-        const base = MEAL_DEFAULTS[mealType] || MEAL_DEFAULTS['午餐'];
-        return {
-          kcal: base.kcal,
-          protein: base.protein,
-          basis: hasPhoto ? '依照片與餐別估算' : '依餐別估算'
+      if (matched === 0 && (src || hasPhoto)) {
+        const defaults = {
+          '早餐': { kcal: 340, protein: 12 },
+          '午餐': { kcal: 520, protein: 18 },
+          '晚餐': { kcal: 480, protein: 16 },
+          '點心': { kcal: 180, protein: 5 }
         };
+        const d = defaults[meal] || { kcal: 380, protein: 12 };
+        return d;
       }
-
-      // 簡易份量關鍵字調整
-      if (/半份|半碗|半顆|小份|少量/.test(foodText)) {
-        kcal *= 0.65;
-        protein *= 0.65;
-      } else if (/兩份|兩顆|兩片|大份|大碗|加大/.test(foodText)) {
-        kcal *= 1.45;
-        protein *= 1.45;
-      }
-
-      return {
-        kcal: Math.round(kcal / 5) * 5,
-        protein: Math.max(0, Math.round(protein)),
-        basis: hasPhoto ? '依內容與照片估算' : '依內容估算'
-      };
-    }
-
-    function updateDietEstimatePreview() {
-      const box = document.getElementById('diet-estimate-preview');
-      const textEl = document.getElementById('diet-estimate-text');
-      if (!box || !textEl) return;
-      const food = document.getElementById('diet-food-input')?.value.trim() || '';
-      if (!food && !dietPhotoData) {
-        box.classList.add('hidden');
-        return;
-      }
-      const est = estimateNutrition(food, !!dietPhotoData, currentMealType);
-      textEl.textContent = `約 ${est.kcal} kcal · 蛋白質約 ${est.protein} g`;
-      box.classList.remove('hidden');
+      return { kcal: Math.round(kcal), protein: Math.round(protein) };
     }
 
     function setMealType(meal) {
       currentMealType = meal;
       document.querySelectorAll('.meal-tab').forEach(btn => {
-        const active = btn.dataset.meal === currentMealType;
+        const active = btn.dataset.meal === meal;
         btn.style.backgroundColor = active ? 'var(--surface)' : 'transparent';
         btn.style.color = active ? 'var(--text)' : 'var(--text-muted)';
         btn.style.boxShadow = active ? 'var(--shadow)' : 'none';
+        btn.style.fontWeight = active ? '500' : '400';
       });
       updateDietEstimatePreview();
     }
 
-    async function handleDietPhotoSelect(e) {
-      const file = e.target.files?.[0];
+    function updateDietEstimatePreview() {
+      const food = document.getElementById('diet-food-input')?.value.trim() || '';
+      const wrap = document.getElementById('diet-estimate-preview');
+      const txt = document.getElementById('diet-estimate-text');
+      if (!wrap || !txt) return;
+      if (!food && !dietPhotoData) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      const est = estimateNutrition(food, currentMealType, Boolean(dietPhotoData));
+      txt.textContent = `約 ${est.kcal} kcal · 蛋白質約 ${est.protein} g`;
+      wrap.classList.remove('hidden');
+    }
+
+    async function handleDietPhotoSelect(event) {
+      const file = event.target.files?.[0];
       if (!file) return;
-      dietPhotoData = await compressImage(file);
-      document.getElementById('diet-photo-preview').src = dietPhotoData;
-      document.getElementById('diet-photo-preview-wrap').classList.remove('hidden');
-      updateDietEstimatePreview();
+      try {
+        dietPhotoData = await compressImageFile(file);
+        const img = document.getElementById('diet-photo-preview');
+        if (img) img.src = dietPhotoData;
+        document.getElementById('diet-photo-preview-wrap')?.classList.remove('hidden');
+        updateDietEstimatePreview();
+      } catch (err) {
+        showToast('餐點照片讀取失敗');
+      }
     }
 
     function clearDietPhoto() {
@@ -2065,38 +2318,32 @@
     }
 
     async function saveDietEntry() {
-      const foodInput = document.getElementById('diet-food-input').value.trim();
-      if (!foodInput && !dietPhotoData) {
-        showToast('請輸入食物內容或上傳餐點照片');
+      const foodEl = document.getElementById('diet-food-input');
+      const noteEl = document.getElementById('diet-note-input');
+      const food = (foodEl?.value || '').trim();
+      if (!food && !dietPhotoData) {
+        showToast('請輸入食物內容或選擇餐點照片');
         return;
       }
-      const food = foodInput || `${currentMealType}（照片紀錄）`;
-      const now = new Date();
-      const est = estimateNutrition(foodInput, !!dietPhotoData, currentMealType);
-      const note = document.getElementById('diet-note-input').value.trim();
-
+      const est = estimateNutrition(food, currentMealType, Boolean(dietPhotoData));
       appState.diet.unshift({
         id: 'd_' + Date.now(),
         date: todayISO(),
-        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        time: nowTime(),
         meal: currentMealType,
-        food,
+        food: food || `${currentMealType}照片紀錄`,
         kcal: est.kcal,
         protein: est.protein,
-        autoEst: true,
-        note,
-        photo: dietPhotoData
+        note: (noteEl?.value || '').trim(),
+        photo: dietPhotoData || ''
       });
-
-      document.getElementById('diet-food-input').value = '';
-      document.getElementById('diet-note-input').value = '';
-      clearDietPhoto();
-      updateDietEstimatePreview();
-
       await saveState();
+      if (foodEl) foodEl.value = '';
+      if (noteEl) noteEl.value = '';
+      clearDietPhoto();
       renderDiet();
       renderHomeStats();
-      showToast(`已儲存（約 ${est.kcal} kcal / 蛋白質 ${est.protein} g）`);
+      showToast('已儲存飲食紀錄');
     }
 
     async function deleteDietEntry(id) {
@@ -2108,41 +2355,46 @@
     }
 
     function renderDiet() {
-      setMealType(currentMealType);
-      const listWrap = document.getElementById('diet-list-wrap');
-      if (!listWrap) return;
-      const items = appState.diet || [];
-      if (!items.length) {
-        listWrap.innerHTML = `<div class="paper-card p-8 text-center text-[12px]" style="color:var(--text-muted);">目前還沒有飲食紀錄。</div>`;
+      const wrap = document.getElementById('diet-list-wrap');
+      if (!wrap) return;
+      if (!appState.diet.length) {
+        wrap.innerHTML = `<div class="paper-card p-6 text-center text-[12px]" style="color: var(--text-muted);">目前還沒有飲食紀錄，記錄第一餐吧。</div>`;
         return;
       }
-      listWrap.innerHTML = items.map(d => `
+      wrap.innerHTML = appState.diet.map(d => `
         <article class="paper-card p-4 space-y-2">
-          <div class="flex items-center justify-between text-[11px]" style="color:var(--text-muted);">
-            <span class="tabular-nums">${esc(d.date)} ${esc(d.time || '')} · ${esc(d.meal || '餐點')}</span>
-            <div class="flex items-center gap-2.5">
-              ${d.kcal ? `<span class="tabular-nums" style="color:var(--secondary);">${d.autoEst ? '約 ' : ''}${esc(d.kcal)} kcal</span>` : ''}
-              <button type="button" onclick="deleteDietEntry('${d.id}')" class="hover:opacity-70">刪除</button>
+          <div class="flex items-center justify-between text-[11px]" style="color: var(--text-muted);">
+            <div class="flex items-center gap-2 tabular-nums">
+              <span class="px-2 py-0.5 rounded-full text-[10.5px]" style="background-color: var(--secondary-tint); color: var(--secondary);">${esc(d.meal)}</span>
+              <span>${esc(d.date)} ${esc(d.time)}</span>
             </div>
+            <button type="button" onclick="deleteDietEntry('${d.id}')" class="hover:opacity-70">刪除</button>
           </div>
-          <div class="text-[13px] font-medium" style="color:var(--text);">${esc(d.food)}</div>
-          ${d.protein ? `<div class="text-[11px] tabular-nums" style="color:var(--text-muted);">蛋白質${d.autoEst ? '約 ' : ' '}${esc(d.protein)} g${d.autoEst ? ' · 自動估算' : ''}</div>` : ''}
-          ${d.note ? `<p class="text-[12px]" style="color:var(--text-secondary);">${esc(d.note)}</p>` : ''}
-          ${d.photo ? `<img src="${d.photo}" alt="餐點照片" onclick="openLightbox('${d.photo}')" class="w-full h-40 object-cover rounded-xl cursor-zoom-in" />` : ''}
+          <div class="font-medium text-[14px]" style="color: var(--text);">${esc(d.food)}</div>
+          <div class="text-[11px] tabular-nums" style="color: var(--primary);">約 ${Number(d.kcal || 0)} kcal · 蛋白質約 ${Number(d.protein || 0)} g · 自動估算</div>
+          ${d.note ? `<p class="text-[12px]" style="color: var(--text-secondary);">${esc(d.note)}</p>` : ''}
+          ${d.photo ? `<img src="${d.photo}" alt="餐點照片" onclick="openLightbox(this.src)" class="w-full max-h-56 object-cover rounded-xl cursor-zoom-in pt-1" />` : ''}
         </article>
       `).join('');
     }
 
-    // ---------- HyRead Helpers ----------
+    // ---------- HyRead Integration ----------
     function getHyreadUrl() {
-      try { return localStorage.getItem(HYREAD_URL_KEY) || ''; } catch { return ''; }
+      try { return (localStorage.getItem(HYREAD_URL_KEY) || '').trim(); } catch (e) { return ''; }
     }
 
     function updateHyreadUI() {
       const sub = document.getElementById('hyread-entry-subtitle');
       if (!sub) return;
       const url = getHyreadUrl();
-      sub.textContent = url ? '已設定外部連結・點擊開啟' : '尚未設定 App 連結';
+      sub.textContent = url ? '已設定外部連結・點擊開啟' : '尚未設定 App 連結・點擊開啟手動匯入';
+    }
+
+    function saveHyreadUrl() {
+      const val = (document.getElementById('hyread-url-input')?.value || '').trim();
+      try { localStorage.setItem(HYREAD_URL_KEY, val); } catch (e) {}
+      updateHyreadUI();
+      showToast(val ? '已儲存 HyRead 連結' : '已清除連結，改回手動匯入模式');
     }
 
     function openHyreadModal() {
@@ -2151,112 +2403,43 @@
         window.open(url, '_blank', 'noopener');
       } else {
         openHyreadImportModal();
-        showToast('尚未設定 HyRead 連結，可至「設定」填寫或先手動匯入');
       }
     }
 
-    function saveHyreadUrl() {
-      const input = document.getElementById('hyread-url-input');
-      if (!input) return;
-      const val = input.value.trim();
-      try {
-        if (val) localStorage.setItem(HYREAD_URL_KEY, val);
-        else localStorage.removeItem(HYREAD_URL_KEY);
-      } catch {}
-      updateHyreadUI();
-      showToast(val ? '已儲存 HyRead 連結' : '已清除 HyRead 連結');
-    }
-
-    // ---------- Reading Note Modal ----------
-    function openReadingNoteModal(id) {
-      const titleEl = document.getElementById('modal-note-title');
-      const editIdEl = document.getElementById('note-edit-id');
-      const note = id ? appState.readingNotes.find(n => n.id === id) : null;
-
-      if (note) {
-        titleEl.textContent = '編輯閱讀筆記';
-        editIdEl.value = note.id;
-        document.getElementById('note-book-title').value = note.bookTitle || '';
-        document.getElementById('note-book-author').value = note.author || '';
-        document.getElementById('note-status').value = note.status || '正在閱讀';
-        document.getElementById('note-date').value = note.date || todayISO();
-        document.getElementById('note-page').value = note.page || '';
-        document.getElementById('note-type').value = note.type || '佳句劃線';
-        document.getElementById('note-source').value = note.source || '手動新增';
-        document.getElementById('note-quote').value = note.quote || '';
-        document.getElementById('note-reflection').value = note.reflection || '';
-      } else {
-        titleEl.textContent = '新增閱讀筆記';
-        editIdEl.value = '';
-        document.getElementById('note-book-title').value = '';
-        document.getElementById('note-book-author').value = '';
-        document.getElementById('note-status').value = '正在閱讀';
-        document.getElementById('note-date').value = todayISO();
-        document.getElementById('note-page').value = '';
-        document.getElementById('note-type').value = '佳句劃線';
-        document.getElementById('note-source').value = '手動新增';
-        document.getElementById('note-quote').value = '';
-        document.getElementById('note-reflection').value = '';
-      }
-      openModal('modal-reading-note');
-    }
-
-    // ---------- Visual Wooden Bookshelf (我的書櫃) ----------
-    const SPINE_PALETTE = [
-      { bg: '#2D4A3E', fg: '#F4EFE6', foil: '#D7C19C' }, // deep forest green
-      { bg: '#9B4F3B', fg: '#FAF4EC', foil: '#E8CFAF' }, // terracotta
-      { bg: '#465A6E', fg: '#F2F0EC', foil: '#C9D2D9' }, // muted slate blue
-      { bg: '#B08446', fg: '#FAF5EB', foil: '#F1DFC2' }, // warm ochre
-      { bg: '#6D4C5C', fg: '#F7F1F3', foil: '#DEC7CE' }, // dusty plum
-      { bg: '#2F2E2C', fg: '#EFEBE2', foil: '#C7B89E' }, // charcoal ink
-      { bg: '#64796B', fg: '#F5F3EE', foil: '#D7DFD7' }, // sage
-      { bg: '#E3D8C5', fg: '#3A332B', foil: '#8C7558' }, // parchment beige (dark ink)
-      { bg: '#7D5C3F', fg: '#F7F1E7', foil: '#DFC7A9' }  // antique bronze
-    ];
-
-    function hashTitle(str) {
-      let h = 2166136261;
-      const s = String(str || '');
-      for (let i = 0; i < s.length; i++) {
-        h ^= s.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return Math.abs(h);
-    }
-
+    // ---------- Bookshelf (Independent Books) ----------
     function getBookVisual(title) {
-      const h = hashTitle(title);
-      const color = SPINE_PALETTE[h % SPINE_PALETTE.length];
-      const height = 112 + (h % 27); // 112px - 138px
-      const width = 28 + ((h >> 4) % 13); // 28px - 40px
+      let hash = 0;
+      for (let i = 0; i < title.length; i++) hash = (hash * 31 + title.charCodeAt(i)) >>> 0;
+      const color = BOOK_PALETTES[hash % BOOK_PALETTES.length];
+      const height = 98 + (hash % 26);
+      const width = 26 + ((hash >> 3) % 10);
       return { color, height, width };
     }
 
     function groupNotesIntoBooks() {
       const map = new Map();
-      const statusRank = { '已讀完': 3, '正在閱讀': 2, '想讀書單': 1 };
-
-      appState.readingNotes.forEach(note => {
-        const key = (note.bookTitle || '').trim();
+      (appState.books || []).forEach(book => {
+        const key = (book.title || '').trim();
         if (!key) return;
-        if (!map.has(key)) {
-          map.set(key, {
-            title: key,
-            author: note.author || '',
-            status: note.status || '正在閱讀',
-            latestDate: note.date || '',
-            sources: new Set(),
-            notes: []
-          });
-        }
+        map.set(key, {
+          id: book.id,
+          title: key,
+          author: book.author || '',
+          status: book.status || '已讀完',
+          latestDate: book.date || '',
+          sources: new Set(book.source ? [book.source] : []),
+          notes: []
+        });
+      });
+
+      (appState.readingNotes || []).forEach(note => {
+        const key = (note.bookTitle || '').trim();
+        if (!key || !map.has(key)) return;
         const entry = map.get(key);
         entry.notes.push(note);
         if (!entry.author && note.author) entry.author = note.author;
         if (note.source) entry.sources.add(note.source);
         if (note.date && note.date > entry.latestDate) entry.latestDate = note.date;
-        if ((statusRank[note.status] || 0) > (statusRank[entry.status] || 0)) {
-          entry.status = note.status;
-        }
       });
 
       return Array.from(map.values());
@@ -2267,123 +2450,90 @@
       renderBookshelf();
     }
 
-    function setShelfMonth(month) {
-      shelfMonthFilter = month;
+    function setShelfMonth(monthKey) {
+      shelfMonthFilter = monthKey;
       renderBookshelf();
     }
 
-    function formatMonthLabel(ym) {
-      if (!ym || ym === 'ALL') return '全部月份';
-      const [y, m] = ym.split('-');
-      return `${y} 年 ${Number(m)} 月`;
-    }
-
     function renderBookshelf() {
-      const shelfEl = document.getElementById('wooden-bookshelf');
-      const counterEl = document.getElementById('bookshelf-counter');
-      const finishedBtn = document.getElementById('shelf-mode-finished');
+      if (!appState) return;
+      const finBtn = document.getElementById('shelf-mode-finished');
       const allBtn = document.getElementById('shelf-mode-all');
-      const legendEl = document.getElementById('shelf-legend');
-      const monthTabsEl = document.getElementById('bookshelf-month-tabs');
-      if (!shelfEl) return;
+      const legend = document.getElementById('shelf-legend');
+      if (finBtn && allBtn) {
+        const fActive = shelfMode === 'finished';
+        finBtn.style.backgroundColor = fActive ? 'var(--surface)' : 'transparent';
+        finBtn.style.color = fActive ? 'var(--text)' : 'var(--text-muted)';
+        finBtn.style.boxShadow = fActive ? 'var(--shadow)' : 'none';
+        allBtn.style.backgroundColor = !fActive ? 'var(--surface)' : 'transparent';
+        allBtn.style.color = !fActive ? 'var(--text)' : 'var(--text-muted)';
+        allBtn.style.boxShadow = !fActive ? 'var(--shadow)' : 'none';
+      }
+      if (legend) legend.classList.toggle('hidden', shelfMode === 'finished');
 
       const allBooks = groupNotesIntoBooks();
-      const isFin = shelfMode === 'finished';
+      const modeFiltered = shelfMode === 'finished' ? allBooks.filter(b => b.status === '已讀完') : allBooks;
 
-      // Collect unique YYYY-MM values sorted newest first (always include current month)
-      const monthSet = new Set([todayISO().slice(0, 7)]);
-      allBooks.forEach(b => {
-        if (b.latestDate && /^\d{4}-\d{2}/.test(b.latestDate)) {
-          monthSet.add(b.latestDate.slice(0, 7));
-        }
+      // Month tabs
+      const monthCounts = new Map();
+      modeFiltered.forEach(b => {
+        const m = (b.latestDate || '').slice(0, 7);
+        if (m) monthCounts.set(m, (monthCounts.get(m) || 0) + 1);
       });
-      const months = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
-      if (shelfMonthFilter !== 'ALL' && !monthSet.has(shelfMonthFilter)) {
-        shelfMonthFilter = 'ALL';
+      const months = Array.from(monthCounts.keys()).sort((a, b) => b.localeCompare(a));
+      if (shelfMonthFilter !== 'all' && !monthCounts.has(shelfMonthFilter)) {
+        shelfMonthFilter = 'all';
       }
 
-      if (monthTabsEl) {
-        const tabs = ['ALL', ...months];
-        monthTabsEl.innerHTML = tabs.map(m => {
-          const active = shelfMonthFilter === m;
-          const count = m === 'ALL'
-            ? (isFin ? allBooks.filter(b => b.status === '已讀完').length : allBooks.length)
-            : allBooks.filter(b => (!isFin || b.status === '已讀完') && (b.latestDate || '').slice(0, 7) === m).length;
-          return `<button type="button" onclick="setShelfMonth('${m}')"
-            class="shrink-0 px-3 py-1 rounded-full text-[11px] tabular-nums transition"
-            style="background-color:${active ? 'var(--secondary-tint)' : 'transparent'}; color:${active ? 'var(--secondary)' : 'var(--text-muted)'}; border:1px solid ${active ? 'var(--secondary)' : 'var(--border)'};">
-            ${formatMonthLabel(m)} <span class="opacity-70">${count}</span>
-          </button>`;
-        }).join('');
+      const monthBox = document.getElementById('bookshelf-month-tabs');
+      if (monthBox) {
+        const pill = (key, label) => {
+          const active = shelfMonthFilter === key;
+          return `<button type="button" onclick="setShelfMonth('${key}')"
+            class="px-2.5 py-1 rounded-full text-[10.5px] shrink-0 transition tabular-nums"
+            style="background-color: ${active ? 'var(--primary)' : 'var(--surface-subtle)'}; color: ${active ? 'var(--primary-ink)' : 'var(--text-secondary)'}; border: 1px solid ${active ? 'var(--primary)' : 'var(--border)'};">${label}</button>`;
+        };
+        monthBox.innerHTML = pill('all', `全部月份 (${modeFiltered.length})`) +
+          months.map(m => {
+            const [y, mo] = m.split('-');
+            return pill(m, `${y} 年 ${Number(mo)} 月 (${monthCounts.get(m)})`);
+          }).join('');
       }
 
-      const monthFiltered = shelfMonthFilter === 'ALL'
-        ? allBooks
-        : allBooks.filter(b => (b.latestDate || '').slice(0, 7) === shelfMonthFilter);
+      const books = shelfMonthFilter === 'all'
+        ? modeFiltered
+        : modeFiltered.filter(b => (b.latestDate || '').slice(0, 7) === shelfMonthFilter);
 
-      const finishedCount = monthFiltered.filter(b => b.status === '已讀完').length;
-      if (counterEl) {
-        const prefix = shelfMonthFilter === 'ALL' ? '' : `${formatMonthLabel(shelfMonthFilter)} · `;
-        counterEl.textContent = isFin
-          ? `${prefix}已讀 ${finishedCount} 本`
-          : `${prefix}共 ${monthFiltered.length} 本`;
+      const counter = document.getElementById('bookshelf-counter');
+      if (counter) {
+        counter.textContent = shelfMode === 'finished' ? `已讀 ${books.length} 本` : `共 ${books.length} 本`;
       }
 
-      if (finishedBtn && allBtn) {
-        finishedBtn.style.backgroundColor = isFin ? 'var(--surface)' : 'transparent';
-        finishedBtn.style.color = isFin ? 'var(--text)' : 'var(--text-muted)';
-        finishedBtn.style.boxShadow = isFin ? 'var(--shadow)' : 'none';
-        allBtn.style.backgroundColor = !isFin ? 'var(--surface)' : 'transparent';
-        allBtn.style.color = !isFin ? 'var(--text)' : 'var(--text-muted)';
-        allBtn.style.boxShadow = !isFin ? 'var(--shadow)' : 'none';
-      }
-      if (legendEl) legendEl.classList.toggle('hidden', isFin);
-
-      const booksToShow = isFin ? monthFiltered.filter(b => b.status === '已讀完') : monthFiltered;
-
-      if (!booksToShow.length) {
-        shelfEl.innerHTML = `
-          <div class="shelf-row">
-            <div class="shelf-books">
-              <div class="shelf-empty">
-                ${shelfMonthFilter !== 'ALL'
-                  ? `${formatMonthLabel(shelfMonthFilter)} 還沒有${isFin ? '已讀完的' : ''}書籍。`
-                  : (isFin ? '書架還是空的，將書本標記為「已讀完」就會自動上架。' : '目前還沒有任何藏書，點右上角「+ 上架書籍」開始收藏。')}
-              </div>
-            </div>
-            <div class="shelf-plank"></div>
-          </div>`;
+      const shelf = document.getElementById('wooden-bookshelf');
+      if (!shelf) return;
+      if (!books.length) {
+        shelf.innerHTML = `<div class="shelf-row"><div class="shelf-empty">這個書架目前是空的，點擊右上角「+ 上架書籍」放上第一本書吧。</div><div class="shelf-plank"></div></div>`;
         return;
       }
 
-      // Wrap ~7 books per row on phone, ~12 on iPad / tablet
       const perRow = window.innerWidth >= 768 ? 12 : 7;
       const rows = [];
-      for (let i = 0; i < booksToShow.length; i += perRow) {
-        rows.push(booksToShow.slice(i, i + perRow));
-      }
+      for (let i = 0; i < books.length; i += perRow) rows.push(books.slice(i, i + perRow));
 
-      shelfEl.innerHTML = rows.map(row => `
+      shelf.innerHTML = rows.map(row => `
         <div class="shelf-row">
           <div class="shelf-books">
-            ${row.map(book => {
-              const v = getBookVisual(book.title);
-              const badgeColor = book.status === '正在閱讀'
-                ? 'var(--primary)'
-                : (book.status === '想讀書單' ? 'var(--secondary)' : '');
-              const encoded = encodeURIComponent(book.title);
-              return `
-                <button type="button"
-                  class="book-spine"
-                  title="${esc(book.title)}${book.author ? ' — ' + esc(book.author) : ''}"
-                  aria-label="開啟 ${esc(book.title)}"
-                  onclick="openBookDetail(decodeURIComponent('${encoded}'))"
-                  style="width:${v.width}px; height:${v.height}px; background-color:${v.color.bg}; color:${v.color.fg};">
-                  ${(!isFin && badgeColor) ? `<span class="spine-dot" style="background-color:${badgeColor};"></span>` : ''}
-                  <span class="spine-foil" style="background-color:${v.color.foil};"></span>
-                  <span class="spine-title">${esc(book.title)}</span>
-                  <span class="spine-foil" style="background-color:${v.color.foil};"></span>
-                </button>`;
+            ${row.map(b => {
+              const v = getBookVisual(b.title);
+              const dotColor = b.status === '正在閱讀' ? 'var(--primary)' : (b.status === '想讀書單' ? 'var(--secondary)' : '');
+              return `<button type="button" data-title="${esc(b.title)}" onclick="openBookDetail(this.dataset.title)" title="${esc(b.title)}"
+                class="book-spine"
+                style="width: ${v.width}px; height: ${v.height}px; background-color: ${v.color.bg}; color: ${v.color.fg};">
+                ${shelfMode === 'all' && dotColor ? `<span class="spine-dot" style="background-color: ${dotColor};"></span>` : ''}
+                <span class="spine-foil" style="background-color: ${v.color.fg};"></span>
+                <span class="spine-title">${esc(b.title)}</span>
+                <span class="spine-foil" style="background-color: ${v.color.fg};"></span>
+              </button>`;
             }).join('')}
           </div>
           <div class="shelf-plank"></div>
@@ -2392,8 +2542,66 @@
     }
 
     function openAddBookToShelfModal() {
-      openReadingNoteModal();
-      document.getElementById('note-status').value = shelfMode === 'finished' ? '已讀完' : '正在閱讀';
+      openShelfBookModal();
+    }
+
+    function openShelfBookModal(bookId) {
+      const titleEl = document.getElementById('modal-shelf-book-title');
+      const editIdEl = document.getElementById('shelf-book-edit-id');
+      const book = bookId ? (appState.books || []).find(b => b.id === bookId) : null;
+
+      if (book) {
+        titleEl.textContent = '編輯書籍資訊';
+        editIdEl.value = book.id;
+        document.getElementById('shelf-book-title').value = book.title || '';
+        document.getElementById('shelf-book-author').value = book.author || '';
+        document.getElementById('shelf-book-status').value = book.status || '已讀完';
+        document.getElementById('shelf-book-source').value = book.source || '手動新增';
+        document.getElementById('shelf-book-date').value = book.date || todayISO();
+      } else {
+        titleEl.textContent = '上架書籍';
+        editIdEl.value = '';
+        document.getElementById('shelf-book-title').value = '';
+        document.getElementById('shelf-book-author').value = '';
+        document.getElementById('shelf-book-status').value = shelfMode === 'finished' ? '已讀完' : '正在閱讀';
+        document.getElementById('shelf-book-source').value = '手動新增';
+        document.getElementById('shelf-book-date').value = todayISO();
+      }
+      openModal('modal-shelf-book');
+    }
+
+    function editCurrentShelfBook() {
+      const book = (appState.books || []).find(b => (b.title || '').trim() === activeDetailBookTitle);
+      if (!book) return;
+      closeModal('modal-book-detail');
+      openShelfBookModal(book.id);
+    }
+
+    async function saveShelfBook() {
+      const title = document.getElementById('shelf-book-title').value.trim();
+      if (!title) { showToast('請輸入書名'); return; }
+      const id = document.getElementById('shelf-book-edit-id').value;
+      const entry = {
+        id: id || ('b_' + Date.now()),
+        title,
+        author: document.getElementById('shelf-book-author').value.trim(),
+        status: document.getElementById('shelf-book-status').value,
+        source: document.getElementById('shelf-book-source').value,
+        date: document.getElementById('shelf-book-date').value || todayISO()
+      };
+      if (!Array.isArray(appState.books)) appState.books = [];
+      if (id) {
+        const idx = appState.books.findIndex(b => b.id === id);
+        if (idx >= 0) appState.books[idx] = entry;
+      } else {
+        const dup = appState.books.find(b => (b.title || '').trim() === title);
+        if (dup) { showToast(`《${title}》已經在書櫃裡了`); return; }
+        appState.books.unshift(entry);
+      }
+      await saveState();
+      closeModal('modal-shelf-book');
+      renderBookshelf();
+      showToast(id ? '已更新書籍資訊' : `已上架《${title}》`);
     }
 
     function openBookDetail(title) {
@@ -2414,7 +2622,7 @@
       document.getElementById('book-detail-count').textContent = `${book.notes.length} 則筆記`;
 
       const notesBox = document.getElementById('book-detail-notes');
-      notesBox.innerHTML = book.notes.map(n => `
+      notesBox.innerHTML = book.notes.length ? book.notes.map(n => `
         <div class="p-3.5 rounded-2xl space-y-1.5" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
           <div class="flex items-center justify-between text-[10.5px]" style="color: var(--text-muted);">
             <span class="tabular-nums">${esc(n.date)}${n.page ? ` · ${esc(n.page)}` : ''} · ${esc(n.type || '佳句劃線')}</span>
@@ -2423,15 +2631,15 @@
           ${n.quote ? `<blockquote class="quote-bar font-serif-tc text-[13px] leading-[1.7]" style="color: var(--text);">${esc(n.quote)}</blockquote>` : ''}
           ${n.reflection ? `<p class="text-[12px] leading-[1.65]" style="color: var(--text-secondary);">${esc(n.reflection)}</p>` : ''}
         </div>
-      `).join('');
+      `).join('') : `<div class="p-5 rounded-2xl text-center text-[12px]" style="background-color: var(--surface-subtle); color: var(--text-muted);">這本書目前還沒有筆記，可點擊下方「+ 新增此書筆記」開始記錄。</div>`;
 
       openModal('modal-book-detail');
     }
 
     async function updateBookStatusFromDetail(newStatus) {
       if (!activeDetailBookTitle) return;
-      appState.readingNotes.forEach(n => {
-        if ((n.bookTitle || '').trim() === activeDetailBookTitle) n.status = newStatus;
+      (appState.books || []).forEach(b => {
+        if ((b.title || '').trim() === activeDetailBookTitle) b.status = newStatus;
       });
       await saveState();
       renderBookshelf();
@@ -2452,14 +2660,60 @@
 
     async function removeCurrentBookFromShelf() {
       if (!activeDetailBookTitle) return;
-      appState.readingNotes = appState.readingNotes.filter(n => (n.bookTitle || '').trim() !== activeDetailBookTitle);
+      const hadNotes = appState.readingNotes.some(n => (n.bookTitle || '').trim() === activeDetailBookTitle);
+      appState.books = (appState.books || []).filter(b => (b.title || '').trim() !== activeDetailBookTitle);
       await saveState();
       closeModal('modal-book-detail');
       renderBookshelf();
-      renderReadingNotes();
       renderHomeStats();
-      showToast(`已從書櫃移除《${activeDetailBookTitle}》`);
+      showToast(hadNotes
+        ? `已從書櫃移除《${activeDetailBookTitle}》（筆記仍保留）`
+        : `已從書櫃移除《${activeDetailBookTitle}》`);
       activeDetailBookTitle = '';
+    }
+
+    // ---------- Reading Notes ----------
+    function setBookStatusFilter(status) {
+      bookStatusFilter = status;
+      renderReadingNotes();
+    }
+
+    function openReadingNoteModal(id) {
+      const titleEl = document.getElementById('modal-note-title');
+      const editIdEl = document.getElementById('note-edit-id');
+      const syncWrap = document.getElementById('note-sync-shelf-wrap');
+      const syncCheck = document.getElementById('note-sync-shelf');
+      const note = id ? appState.readingNotes.find(n => n.id === id) : null;
+
+      if (note) {
+        titleEl.textContent = '編輯閱讀筆記';
+        editIdEl.value = note.id;
+        document.getElementById('note-book-title').value = note.bookTitle || '';
+        document.getElementById('note-book-author').value = note.author || '';
+        document.getElementById('note-status').value = note.status || '正在閱讀';
+        document.getElementById('note-date').value = note.date || todayISO();
+        document.getElementById('note-page').value = note.page || '';
+        document.getElementById('note-type').value = note.type || '佳句劃線';
+        document.getElementById('note-source').value = note.source || '手動新增';
+        document.getElementById('note-quote').value = note.quote || '';
+        document.getElementById('note-reflection').value = note.reflection || '';
+        if (syncWrap) syncWrap.classList.add('hidden');
+      } else {
+        titleEl.textContent = '新增閱讀筆記';
+        editIdEl.value = '';
+        document.getElementById('note-book-title').value = '';
+        document.getElementById('note-book-author').value = '';
+        document.getElementById('note-status').value = '正在閱讀';
+        document.getElementById('note-date').value = todayISO();
+        document.getElementById('note-page').value = '';
+        document.getElementById('note-type').value = '佳句劃線';
+        document.getElementById('note-source').value = '手動新增';
+        document.getElementById('note-quote').value = '';
+        document.getElementById('note-reflection').value = '';
+        if (syncWrap) syncWrap.classList.remove('hidden');
+        if (syncCheck) syncCheck.checked = false;
+      }
+      openModal('modal-reading-note');
     }
 
     async function saveReadingNote() {
@@ -2483,6 +2737,21 @@
         if (idx >= 0) appState.readingNotes[idx] = entry;
       } else {
         appState.readingNotes.unshift(entry);
+        const shouldSync = document.getElementById('note-sync-shelf')?.checked;
+        if (shouldSync) {
+          if (!Array.isArray(appState.books)) appState.books = [];
+          const exists = appState.books.some(b => (b.title || '').trim() === bookTitle);
+          if (!exists) {
+            appState.books.unshift({
+              id: 'b_' + Date.now(),
+              title: bookTitle,
+              author: entry.author,
+              status: entry.status,
+              source: entry.source,
+              date: entry.date
+            });
+          }
+        }
       }
       await saveState();
       closeModal('modal-reading-note');
@@ -2498,404 +2767,278 @@
       renderBookshelf();
       renderReadingNotes();
       renderHomeStats();
-      showToast('已刪除筆記');
+      showToast('已刪除閱讀筆記');
     }
 
     function renderReadingNotes() {
       const statuses = ['全部', '正在閱讀', '想讀書單', '已讀完'];
-      document.getElementById('book-status-tabs').innerHTML = statuses.map(s => {
-        const active = bookStatusFilter === s;
-        return `<button type="button" onclick="bookStatusFilter='${s}';renderReadingNotes()"
-          class="shrink-0 px-3.5 py-1.5 rounded-full text-[12px] transition"
-          style="background-color:${active ? 'var(--primary)' : 'var(--surface)'}; color:${active ? 'var(--primary-ink)' : 'var(--text-secondary)'}; border:1px solid ${active ? 'var(--primary)' : 'var(--border)'};">${s}</button>`;
-      }).join('');
+      const tabsEl = document.getElementById('book-status-tabs');
+      if (tabsEl) {
+        tabsEl.innerHTML = statuses.map(s => {
+          const active = bookStatusFilter === s;
+          return `<button type="button" onclick="setBookStatusFilter('${s}')"
+            class="px-3.5 py-1.5 rounded-full text-[12px] shrink-0 transition"
+            style="background-color: ${active ? 'var(--primary)' : 'var(--surface)'}; color: ${active ? 'var(--primary-ink)' : 'var(--text-secondary)'}; border: 1px solid ${active ? 'var(--primary)' : 'var(--border-strong)'};">${s}</button>`;
+        }).join('');
+      }
 
       const q = (document.getElementById('reading-search-input')?.value || '').trim().toLowerCase();
-      const filtered = appState.readingNotes.filter(n => {
-        if (bookStatusFilter !== '全部' && (n.status || '正在閱讀') !== bookStatusFilter) return false;
+      const list = appState.readingNotes.filter(n => {
+        if (bookStatusFilter !== '全部' && n.status !== bookStatusFilter) return false;
         if (!q) return true;
-        return [n.bookTitle, n.author, n.quote, n.reflection, n.page, n.source].some(v => (v || '').toLowerCase().includes(q));
+        return [n.bookTitle, n.author, n.quote, n.reflection, n.page, n.source]
+          .some(v => (v || '').toLowerCase().includes(q));
       });
 
-      const list = document.getElementById('reading-notes-list');
-      if (!filtered.length) {
-        list.innerHTML = `<div class="paper-card p-8 text-center text-[12px]" style="color:var(--text-muted);">目前沒有符合條件的閱讀筆記。</div>`;
+      const wrap = document.getElementById('reading-notes-list');
+      if (!wrap) return;
+      if (!list.length) {
+        wrap.innerHTML = `<div class="paper-card p-6 text-center text-[12px]" style="color: var(--text-muted);">目前沒有符合條件的閱讀筆記。</div>`;
         return;
       }
 
-      list.innerHTML = filtered.map(n => `
-        <article class="paper-card p-5 space-y-3">
+      wrap.innerHTML = list.map(n => `
+        <article class="paper-card p-4 space-y-2.5">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <div class="flex items-center gap-2 flex-wrap text-[11px]" style="color:var(--text-muted);">
-                <span class="tabular-nums">${esc(n.date)}</span>
-                ${n.page ? `<span class="px-2 py-0.5 rounded-full" style="background-color:var(--secondary-tint); color:var(--secondary);">${esc(n.page)}</span>` : ''}
-                <span>${esc(n.type || '佳句劃線')}</span>
+              <div class="font-serif-tc text-[15px] font-semibold truncate" style="color: var(--text);">${esc(n.bookTitle)}</div>
+              <div class="text-[11px] tabular-nums mt-0.5" style="color: var(--text-muted);">
+                ${n.author ? `${esc(n.author)} · ` : ''}${esc(n.date)}${n.page ? ` · ${esc(n.page)}` : ''}
               </div>
-              <h3 class="font-serif-tc text-[16px] font-semibold mt-1.5" style="color:var(--text);">
-                ${esc(n.bookTitle)}
-                ${n.author ? `<span class="font-sans text-[12px] font-normal ml-1.5" style="color:var(--text-muted);">${esc(n.author)}</span>` : ''}
-              </h3>
             </div>
-            <div class="flex items-center gap-1 shrink-0 text-[11px]" style="color:var(--text-muted);">
-              <button type="button" onclick="openReadingNoteModal('${n.id}')" class="px-1.5 py-1">編輯</button>
-              <button type="button" onclick="deleteReadingNote('${n.id}')" class="px-1.5 py-1">刪除</button>
+            <div class="flex items-center gap-2 shrink-0 text-[11px]">
+              <button type="button" onclick="openReadingNoteModal('${n.id}')" class="underline" style="color: var(--primary);">編輯</button>
+              <button type="button" onclick="deleteReadingNote('${n.id}')" style="color: var(--text-muted);">刪除</button>
             </div>
           </div>
-          ${n.quote ? `<blockquote class="quote-bar font-serif-tc text-[14px] leading-[1.8]" style="color:var(--text);">${esc(n.quote)}</blockquote>` : ''}
-          ${n.reflection ? `<p class="text-[12.5px] leading-[1.75]" style="color:var(--text-secondary);">${esc(n.reflection)}</p>` : ''}
-          <div class="flex items-center justify-between pt-2 hairline-t text-[11px]" style="color:var(--text-muted);">
-            <span>${esc(n.status || '正在閱讀')}</span>
-            <span>${esc(n.source || '手動新增')}</span>
+          <div class="flex flex-wrap gap-1.5 text-[10px]">
+            <span class="px-2 py-0.5 rounded-full" style="background-color: var(--primary-tint); color: var(--primary);">${esc(n.type || '佳句劃線')}</span>
+            <span class="px-2 py-0.5 rounded-full" style="background-color: var(--secondary-tint); color: var(--secondary);">${esc(n.source || '手動新增')}</span>
+            <span class="px-2 py-0.5 rounded-full" style="background-color: var(--surface-subtle); color: var(--text-muted);">${esc(n.status || '正在閱讀')}</span>
           </div>
+          ${n.quote ? `<blockquote class="quote-bar font-serif-tc text-[13.5px] leading-[1.75]" style="color: var(--text);">${esc(n.quote)}</blockquote>` : ''}
+          ${n.reflection ? `<p class="text-[12.5px] leading-[1.7]" style="color: var(--text-secondary);">${esc(n.reflection)}</p>` : ''}
         </article>
       `).join('');
     }
 
     // ---------- HyRead Manual Import ----------
     function openHyreadImportModal() {
-      pendingImportItems = [];
-      document.getElementById('import-raw-text').value = '';
-      document.getElementById('import-preview-area').classList.add('hidden');
+      hyreadImportBuffer = [];
+      document.getElementById('import-preview-area')?.classList.add('hidden');
       openModal('modal-hyread-import');
     }
 
-    function handleHyreadFileSelect(e) {
-      const file = e.target.files?.[0];
+    function handleHyreadFileSelect(event) {
+      const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        document.getElementById('import-raw-text').value = String(reader.result || '');
+        const raw = document.getElementById('import-raw-text');
+        if (raw) raw.value = String(reader.result || '');
         previewHyreadImport();
       };
-      reader.readAsText(file, 'utf-8');
+      reader.readAsText(file);
     }
 
     function previewHyreadImport() {
-      const raw = document.getElementById('import-raw-text').value.trim();
-      const defaultBook = document.getElementById('import-book-title').value.trim() || 'HyRead 匯入書目';
-      const defaultAuthor = document.getElementById('import-book-author').value.trim();
-      if (!raw) { showToast('請先輸入內容或選擇檔案'); return; }
+      const raw = (document.getElementById('import-raw-text')?.value || '').trim();
+      const defaultTitle = (document.getElementById('import-book-title')?.value || '').trim() || 'HyRead 匯入書目';
+      const defaultAuthor = (document.getElementById('import-book-author')?.value || '').trim();
+      if (!raw) { showToast('請先貼上文字或選擇檔案'); return; }
 
       let items = [];
       try {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
           items = parsed.map(x => ({
-            bookTitle: x.bookTitle || x.title || defaultBook,
+            bookTitle: x.bookTitle || x.title || defaultTitle,
             author: x.author || defaultAuthor,
-            status: x.status || '正在閱讀',
-            date: x.date || todayISO(),
             page: x.page || '',
-            type: x.type || '佳句劃線',
-            source: 'HyRead 手動匯入',
-            quote: x.quote || x.text || x.content || '',
+            quote: x.quote || x.text || '',
             reflection: x.reflection || x.note || ''
-          })).filter(x => x.quote || x.reflection);
+          }));
         }
-      } catch {
+      } catch (e) {
         items = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
-          const m = line.match(/^(?:P\.?\s*\d+|第\s*\d+\s*頁)\s*[:：\-]?\s*(.*)$/i);
-          if (m) {
-            return {
-              bookTitle: defaultBook, author: defaultAuthor, status: '正在閱讀', date: todayISO(),
-              page: line.replace(m[1], '').replace(/[:：\-\s]+$/, '').trim(),
-              type: '佳句劃線', source: 'HyRead 手動匯入', quote: m[1].trim(), reflection: ''
-            };
-          }
+          const m = line.match(/^(P\.?\s*\d+)\s+(.*)$/i);
           return {
-            bookTitle: defaultBook, author: defaultAuthor, status: '正在閱讀', date: todayISO(),
-            page: '', type: '佳句劃線', source: 'HyRead 手動匯入', quote: line, reflection: ''
+            bookTitle: defaultTitle,
+            author: defaultAuthor,
+            page: m ? m[1].toUpperCase() : '',
+            quote: m ? m[2] : line,
+            reflection: ''
           };
         });
       }
 
-      pendingImportItems = items;
-      document.getElementById('import-preview-count').textContent = items.length;
-      document.getElementById('import-preview-list').innerHTML = items.map(it => `
-        <div class="p-2.5 rounded-xl text-[11px]" style="background-color:var(--surface-subtle); color:var(--text);">
-          <span style="color:var(--secondary);">${esc(it.page)}</span> ${esc(it.quote || it.reflection)}
-        </div>`).join('');
-      document.getElementById('import-preview-area').classList.toggle('hidden', !items.length);
+      hyreadImportBuffer = items;
+      const area = document.getElementById('import-preview-area');
+      const count = document.getElementById('import-preview-count');
+      const list = document.getElementById('import-preview-list');
+      if (count) count.textContent = String(items.length);
+      if (list) {
+        list.innerHTML = items.map(it => `
+          <div class="p-2 rounded-xl text-[11.5px]" style="background-color: var(--surface-subtle); color: var(--text);">
+            <span class="font-medium">${esc(it.page)}</span> ${esc(it.quote || it.reflection)}
+          </div>
+        `).join('');
+      }
+      if (area) area.classList.remove('hidden');
     }
 
     async function confirmHyreadImport() {
-      if (!pendingImportItems.length) return;
-      const stamped = pendingImportItems.map((it, i) => ({ ...it, id: `rn_imp_${Date.now()}_${i}` }));
-      appState.readingNotes.unshift(...stamped);
+      if (!hyreadImportBuffer.length) { showToast('沒有可匯入的內容'); return; }
+      const today = todayISO();
+      hyreadImportBuffer.forEach((it, idx) => {
+        appState.readingNotes.unshift({
+          id: `rn_imp_${Date.now()}_${idx}`,
+          bookTitle: it.bookTitle,
+          author: it.author,
+          status: '正在閱讀',
+          date: today,
+          page: it.page,
+          type: '佳句劃線',
+          source: 'HyRead 手動匯入',
+          quote: it.quote,
+          reflection: it.reflection
+        });
+      });
       await saveState();
       closeModal('modal-hyread-import');
       renderBookshelf();
       renderReadingNotes();
       renderHomeStats();
-      showToast(`已匯入 ${stamped.length} 則筆記`);
+      showToast(`已匯入 ${hyreadImportBuffer.length} 則筆記`);
+      hyreadImportBuffer = [];
     }
 
     // ---------- Assistant Tools ----------
-    function openAssistant() { openModal('modal-assistant'); }
-
-    function toggleAssistantTool(which) {
-      document.getElementById('tool-calc').classList.toggle('hidden', which !== 'calc' ? true : !document.getElementById('tool-calc').classList.contains('hidden'));
-      document.getElementById('tool-metro').classList.toggle('hidden', which !== 'metro' ? true : !document.getElementById('tool-metro').classList.contains('hidden'));
+    function openAssistant() {
+      openModal('modal-assistant');
     }
 
-    let calcExpr = '';
-    function calcInput(ch) {
-      calcExpr += ch;
-      document.getElementById('calc-display').textContent = calcExpr || '0';
-    }
-    function calcClear() {
-      calcExpr = '';
-      document.getElementById('calc-display').textContent = '0';
-    }
-    function calcEval() {
-      try {
-        if (!/^[0-9+\-*/.() ]+$/.test(calcExpr)) return;
-        const result = Function(`"use strict"; return (${calcExpr})`)();
-        calcExpr = Number.isFinite(result) ? String(Math.round(result * 10000) / 10000) : '';
-        document.getElementById('calc-display').textContent = calcExpr || '0';
-      } catch {
-        document.getElementById('calc-display').textContent = '錯誤';
-        calcExpr = '';
+    function toggleAssistantTool(tool) {
+      const calc = document.getElementById('tool-calc');
+      const metro = document.getElementById('tool-metro');
+      if (tool === 'calc') {
+        calc?.classList.toggle('hidden');
+        metro?.classList.add('hidden');
+      } else {
+        metro?.classList.toggle('hidden');
+        calc?.classList.add('hidden');
       }
     }
 
-    let metroTimer = null;
-    let metroBpm = 180;
-    let audioCtx = null;
+    function calcInput(val) {
+      if (calcExpr === '錯誤') calcExpr = '0';
+      calcExpr = calcExpr === '0' && val !== '.' ? val : calcExpr + val;
+      const el = document.getElementById('calc-display');
+      if (el) el.textContent = calcExpr;
+    }
 
-    function playClick() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.frequency.value = 920;
-      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.04);
+    function calcClear() {
+      calcExpr = '0';
+      const el = document.getElementById('calc-display');
+      if (el) el.textContent = calcExpr;
+    }
+
+    function calcEval() {
+      try {
+        if (!/^[0-9+\-*/.() ]+$/.test(calcExpr)) throw new Error('Invalid');
+        const res = Function(`"use strict"; return (${calcExpr})`)();
+        calcExpr = Number.isFinite(res) ? String(Number(res.toFixed(6))) : '0';
+      } catch (e) {
+        calcExpr = '錯誤';
+      }
+      const el = document.getElementById('calc-display');
+      if (el) el.textContent = calcExpr;
     }
 
     function setMetroBpm(val) {
-      metroBpm = Number(val);
-      document.getElementById('metro-bpm-val').textContent = metroBpm;
-      if (metroTimer) { toggleMetronome(); toggleMetronome(); }
+      metroBpm = Number(val) || 180;
+      const el = document.getElementById('metro-bpm-val');
+      if (el) el.textContent = String(metroBpm);
+      if (metroTimer) {
+        stopMetronome();
+        startMetronome();
+      }
+    }
+
+    function playTick() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.05);
+      } catch (e) {}
+    }
+
+    function startMetronome() {
+      playTick();
+      metroTimer = setInterval(playTick, Math.round(60000 / metroBpm));
+      const btn = document.getElementById('btn-metro-toggle');
+      if (btn) btn.textContent = '停止節拍';
+    }
+
+    function stopMetronome() {
+      clearInterval(metroTimer);
+      metroTimer = null;
+      const btn = document.getElementById('btn-metro-toggle');
+      if (btn) btn.textContent = '開始節拍';
     }
 
     function toggleMetronome() {
-      const btn = document.getElementById('btn-metro-toggle');
-      if (metroTimer) {
-        clearInterval(metroTimer);
-        metroTimer = null;
-        btn.textContent = '開始節拍';
-      } else {
-        playClick();
-        metroTimer = setInterval(playClick, Math.round(60000 / metroBpm));
-        btn.textContent = '停止節拍';
-      }
+      if (metroTimer) stopMetronome();
+      else startMetronome();
     }
 
-    // ---------- Settings, PIN & Backup ----------
-    function getLastBackupDate() {
-      try { return localStorage.getItem(LAST_BACKUP_KEY) || ''; } catch { return ''; }
-    }
-
-    function setLastBackupDate(iso) {
-      try { localStorage.setItem(LAST_BACKUP_KEY, iso); } catch {}
-    }
-
-    function getDaysSinceBackup() {
-      const last = getLastBackupDate();
-      if (!last) return null;
-      const diffMs = new Date(todayISO()).getTime() - new Date(last).getTime();
-      return Math.max(0, Math.floor(diffMs / 86400000));
-    }
-
-    function renderBackupStatus() {
-      const last = getLastBackupDate();
-      const days = getDaysSinceBackup();
-      const statusEl = document.getElementById('backup-status-text');
-      if (statusEl) {
-        if (!last) {
-          statusEl.textContent = '上次備份：尚未手動備份（建議每 30 天備份一次）';
-        } else {
-          statusEl.textContent = `上次備份：${last}（${days === 0 ? '今天' : `${days} 天前`}）`;
-        }
-      }
-
-      const reminder = document.getElementById('home-backup-reminder');
-      const reminderText = document.getElementById('home-backup-reminder-text');
-      if (reminder && reminderText) {
-        const shouldRemind = days !== null && days >= BACKUP_REMIND_DAYS;
-        reminder.classList.toggle('hidden', !shouldRemind);
-        if (shouldRemind) {
-          reminderText.textContent = `上次備份是 ${days} 天前，存一份到 iCloud Drive 更安心`;
-        }
-      }
-    }
-
-    async function requestPersistentStorage() {
-      const badge = document.getElementById('storage-persist-status');
-      if (!navigator.storage || !navigator.storage.persist) {
-        if (badge) {
-          badge.textContent = '瀏覽器未支援持久鎖定';
-          badge.style.color = 'var(--text-muted)';
-        }
-        return;
-      }
-      try {
-        let granted = await navigator.storage.persisted();
-        if (!granted) {
-          granted = await navigator.storage.persist();
-        }
-        if (badge) {
-          badge.textContent = granted ? '已開啟持久儲存' : '一般儲存模式';
-          badge.style.backgroundColor = granted ? 'var(--primary-tint)' : 'var(--surface-subtle)';
-          badge.style.color = granted ? 'var(--primary)' : 'var(--text-muted)';
-        }
-      } catch {
-        if (badge) badge.textContent = '一般儲存模式';
-      }
-    }
-
-    function openSettings() {
-      applyTheme();
-      applyBannerPref();
-      const hyreadInput = document.getElementById('hyread-url-input');
-      if (hyreadInput) hyreadInput.value = getHyreadUrl();
-      document.getElementById('btn-pin-toggle').textContent = appState.pin ? '關閉' : '啟用';
+    // ---------- Render All & Init ----------
+    function renderAll() {
+      renderHomeDate();
+      renderHomeStats();
+      setComposerMode(composerMode);
+      renderJournal();
+      renderTodos();
+      setMealType(currentMealType);
+      renderDiet();
+      updateHyreadUI();
+      renderBookshelf();
+      renderReadingNotes();
       renderBackupStatus();
-      requestPersistentStorage();
-      openModal('modal-settings');
     }
 
-    function togglePinSetting() {
-      if (appState.pin) {
-        appState.pin = '';
-        saveState();
-        document.getElementById('btn-pin-toggle').textContent = '啟用';
-        document.getElementById('pin-setup-row').classList.add('hidden');
-        showToast('已關閉隱私密碼鎖');
-      } else {
-        document.getElementById('pin-setup-input').value = '';
-        document.getElementById('pin-setup-row').classList.toggle('hidden');
-      }
-    }
-
-    async function saveNewPin() {
-      const input = document.getElementById('pin-setup-input');
-      const val = (input?.value || '').trim();
-      if (!/^\d{4}$/.test(val)) {
-        showToast('請輸入 4 位數字');
-        return;
-      }
-      appState.pin = val;
-      await saveState();
-      input.value = '';
-      document.getElementById('pin-setup-row').classList.add('hidden');
-      document.getElementById('btn-pin-toggle').textContent = '關閉';
-      showToast('已啟用 4 位數隱私密碼鎖');
-    }
-
-    function unlockWithPin() {
-      const input = document.getElementById('lock-pin-input');
-      const errEl = document.getElementById('lock-error');
-      const val = (input?.value || '').trim();
-      if (val === appState.pin) {
-        document.getElementById('lock-overlay').classList.add('hidden');
-        if (errEl) errEl.classList.add('hidden');
-        input.value = '';
-      } else {
-        if (errEl) errEl.classList.remove('hidden');
-        input.value = '';
-      }
-    }
-
-    async function exportBackupJson() {
-      const fileName = `LIFEBOOK_backup_${todayISO()}.json`;
-      const jsonStr = JSON.stringify(appState, null, 2);
-      const blob = new Blob([jsonStr], { type: 'application/json' });
-
-      // 優先呼叫 iOS 原生分享選單，方便直接存進 iCloud Drive / 檔案 App
-      if (navigator.share && navigator.canShare) {
-        try {
-          const file = new File([blob], fileName, { type: 'application/json' });
-          if (navigator.canShare({ files: [file] })) {
-            await navigator.share({ files: [file], title: 'LIFEBOOK 備份' });
-            setLastBackupDate(todayISO());
-            renderBackupStatus();
-            showToast('已完成備份');
-            return;
-          }
-        } catch (err) {
-          if (err && err.name === 'AbortError') return; // 使用者取消分享，不提示錯誤
-        }
-      }
-
-      // 桌面或不支援檔案分享時，退回一般下載
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName;
-      a.click();
-      URL.revokeObjectURL(url);
-      setLastBackupDate(todayISO());
-      renderBackupStatus();
-      showToast('已匯出 JSON 備份');
-    }
-
-    function importBackupJson(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || '{}'));
-          if (parsed && typeof parsed === 'object') {
-            appState = {
-              pin: parsed.pin || '',
-              journal: Array.isArray(parsed.journal) ? parsed.journal : [],
-              todos: Array.isArray(parsed.todos) ? parsed.todos : [],
-              diet: Array.isArray(parsed.diet) ? parsed.diet : [],
-              readingNotes: Array.isArray(parsed.readingNotes) ? parsed.readingNotes : []
-            };
-            await saveState();
-            renderHomeStats();
-            renderJournal();
-            renderTodos();
-            renderDiet();
-            renderBookshelf();
-            renderReadingNotes();
-            showToast('備份還原成功');
-          }
-        } catch {
-          showToast('備份檔案格式不正確');
-        }
-      };
-      reader.readAsText(file, 'utf-8');
-    }
-
-    // ---------- Boot ----------
     window.addEventListener('DOMContentLoaded', async () => {
-      applyTheme();
+      ensureBackupStartDate();
+      applyTheme(localStorage.getItem(THEME_KEY) || 'system');
       applyBannerPref();
+      await loadState();
+      requestPersistentStorage();
+      renderAll();
+
+      if (appState.pin) {
+        document.getElementById('lock-overlay')?.classList.remove('hidden');
+      }
+
       if (window.matchMedia) {
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-          if (getThemePref() === 'system') applyTheme();
+          if ((localStorage.getItem(THEME_KEY) || 'system') === 'system') applyTheme('system');
         });
       }
-      window.addEventListener('resize', () => {
-        if (currentView === 'library') renderBookshelf();
-      });
-      renderDateLine();
-      await loadState();
-      if (!getLastBackupDate()) setLastBackupDate(todayISO());
-      if (appState.pin) document.getElementById('lock-overlay').classList.remove('hidden');
-      renderHomeStats();
-      renderBackupStatus();
-      updateHyreadUI();
-      requestPersistentStorage();
+    });
+
+    let resizeRaf = null;
+    window.addEventListener('resize', () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => renderBookshelf());
     });
   </script>
 </body>
