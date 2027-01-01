@@ -836,6 +836,189 @@
         </div>
       </section>
 
+      <!-- ===== VIEW 2: 日誌 (JOURNAL & DIET) ===== -->
+      <section id="view-journal" class="view-panel hidden space-y-5">
+        <div class="pt-2">
+          <h1 class="font-serif-tc text-[22px] font-semibold tracking-[0.06em]" style="color: var(--text);">生活日誌</h1>
+          <p class="text-[12px] mt-1" style="color: var(--text-muted);">記下文字、照片與每日飲食，留給未來的自己</p>
+        </div>
+
+        <!-- Editorial Hero Banner -->
+        <div class="hero-banner">
+          <img id="banner-img-journal"
+               src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80"
+               alt="攤開的紙本筆記本與鋼筆"
+               loading="lazy"
+               onload="this.classList.add('is-loaded')"
+               onerror="this.style.display='none'" />
+          <button type="button" onclick="cycleHeroBanner('journal')" class="hero-banner-switch" aria-label="切換日誌情境照片" title="換一張照片">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <div class="hero-banner-content">
+            <p class="hero-banner-caption">平凡的日子，因為記錄而有了重量。</p>
+          </div>
+        </div>
+
+        <!-- 3-in-1 Composer (文字 / 照片 / 飲食) -->
+        <div class="paper-card p-4 space-y-3">
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
+            <button type="button" data-composer="文字" onclick="setComposerMode('文字')" class="composer-tab py-1.5 rounded-xl text-[12px] transition">文字</button>
+            <button type="button" data-composer="照片" onclick="setComposerMode('照片')" class="composer-tab py-1.5 rounded-xl text-[12px] transition">照片</button>
+            <button type="button" data-composer="飲食" onclick="setComposerMode('飲食')" class="composer-tab py-1.5 rounded-xl text-[12px] transition">飲食</button>
+          </div>
+
+          <!-- Journal Fields (文字 / 照片) -->
+          <div id="composer-journal-fields" class="space-y-3">
+            <textarea id="journal-text-input" rows="3" placeholder="今天有什麼想記下來的嗎？" class="paper-input resize-none leading-relaxed"></textarea>
+            <div id="composer-photo-box" class="hidden space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label class="btn-ghost px-3 py-1.5 text-[11.5px] cursor-pointer">
+                  + 選擇照片（最多 3 張）
+                  <input id="journal-photo-input" type="file" accept="image/*" multiple class="hidden" onchange="handleJournalPhotoSelect(event)" />
+                </label>
+                <span id="journal-photo-count-hint" class="text-[11px]" style="color: var(--text-muted);">已選 0/3 張・自動壓縮並存於本機</span>
+              </div>
+              <div id="journal-photo-preview-wrap" class="hidden grid grid-cols-3 gap-2"></div>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" onclick="saveJournalEntry()" class="btn-primary px-5 py-2 text-[12.5px]">儲存紀錄</button>
+            </div>
+          </div>
+
+          <!-- Diet Fields (飲食) -->
+          <div id="composer-diet-fields" class="hidden space-y-3">
+            <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl" style="background-color: var(--surface-subtle); border: 1px solid var(--border);">
+              <button type="button" data-meal="早餐" onclick="setMealType('早餐')" class="meal-tab py-1 rounded-xl text-[11.5px] transition">早餐</button>
+              <button type="button" data-meal="午餐" onclick="setMealType('午餐')" class="meal-tab py-1 rounded-xl text-[11.5px] transition">午餐</button>
+              <button type="button" data-meal="晚餐" onclick="setMealType('晚餐')" class="meal-tab py-1 rounded-xl text-[11.5px] transition">晚餐</button>
+              <button type="button" data-meal="點心" onclick="setMealType('點心')" class="meal-tab py-1 rounded-xl text-[11.5px] transition">點心</button>
+            </div>
+            <input id="diet-food-input" type="text" oninput="updateDietEstimatePreview()" placeholder="吃了什麼？（例：藜麥毛豆溫沙拉、地瓜）" class="paper-input" />
+            <input id="diet-note-input" type="text" placeholder="備註或心得（選填）" class="paper-input" />
+            <div id="diet-estimate-preview" class="hidden text-[11px] px-3 py-1.5 rounded-xl tabular-nums" style="background-color: var(--primary-tint); color: var(--primary);">
+              估算：<span id="diet-estimate-text">—</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <label class="btn-ghost px-3 py-1.5 text-[11.5px] cursor-pointer">
+                + 餐點照片
+                <input id="diet-photo-input" type="file" accept="image/*" class="hidden" onchange="handleDietPhotoSelect(event)" />
+              </label>
+              <button type="button" onclick="saveDietEntry()" class="btn-primary px-5 py-2 text-[12.5px]">儲存飲食</button>
+            </div>
+            <div id="diet-photo-preview-wrap" class="hidden relative">
+              <img id="diet-photo-preview" alt="餐點照片預覽" class="w-full max-h-40 object-cover rounded-xl" />
+              <button type="button" onclick="clearDietPhoto()" class="absolute top-2 right-2 w-6 h-6 rounded-full text-[11px] flex items-center justify-center" style="background-color: rgba(20,18,16,0.68); color: #fff;">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Pills (Horizontal Scroll with Arrows) -->
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="scrollJournalFilters(-1)" class="btn-ghost w-7 h-7 text-[13px] shrink-0" aria-label="向左滑動分類">‹</button>
+          <div id="journal-filter-pills" class="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" style="touch-action: pan-x;"></div>
+          <button type="button" onclick="scrollJournalFilters(1)" class="btn-ghost w-7 h-7 text-[13px] shrink-0" aria-label="向右滑動分類">›</button>
+        </div>
+
+        <!-- Single-Day Date Switcher -->
+        <div class="paper-card px-3 py-2.5 flex items-center justify-between gap-2">
+          <button type="button" onclick="shiftJournalDate(-1)" class="btn-ghost w-8 h-8 text-[14px] shrink-0" aria-label="前一天">‹</button>
+          <div class="flex flex-col items-center gap-0.5 min-w-0">
+            <div class="flex items-center gap-2">
+              <input id="journal-date-picker" type="date" onchange="setJournalDate(this.value)"
+                class="bg-transparent text-[13px] font-medium tabular-nums outline-none cursor-pointer"
+                style="color: var(--text);" aria-label="選擇日誌日期" />
+              <span id="journal-date-weekday" class="text-[11px]" style="color: var(--text-muted);"></span>
+            </div>
+            <div class="flex items-center gap-2 text-[10.5px]">
+              <span id="journal-date-count" class="tabular-nums" style="color: var(--text-muted);">0 則紀錄</span>
+              <button id="btn-journal-today" type="button" onclick="setJournalDate(todayISO())"
+                class="hidden px-2 py-0.5 rounded-full"
+                style="background-color: var(--primary-tint); color: var(--primary);">回到今天</button>
+              <button id="btn-journal-reset-order" type="button" onclick="resetJournalOrder()"
+                class="hidden px-2 py-0.5 rounded-full"
+                style="background-color: var(--secondary-tint); color: var(--secondary);">恢復最新排序</button>
+            </div>
+          </div>
+          <button type="button" onclick="shiftJournalDate(1)" class="btn-ghost w-8 h-8 text-[14px] shrink-0" aria-label="後一天">›</button>
+        </div>
+
+        <!-- Timeline -->
+        <div id="journal-timeline" class="space-y-3"></div>
+      </section>
+
+      <!-- ===== VIEW 3: 行程 (TODO & SCHEDULE) ===== -->
+      <section id="view-todo" class="view-panel hidden space-y-5">
+        <div class="flex items-end justify-between gap-2 pt-2">
+          <div>
+            <h1 class="font-serif-tc text-[22px] font-semibold tracking-[0.06em]" style="color: var(--text);">行程</h1>
+            <p class="text-[12px] mt-1" style="color: var(--text-muted);">安排日常行程與待辦事項</p>
+          </div>
+          <a href="calshow://" class="btn-ghost px-3 py-1.5 text-[11.5px] shrink-0">📅 行事曆</a>
+        </div>
+
+        <!-- Editorial Hero Banner -->
+        <div class="hero-banner">
+          <img id="banner-img-todo"
+               src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=900&q=80"
+               alt="極簡晨間規劃與茶杯"
+               loading="lazy"
+               onload="this.classList.add('is-loaded')"
+               onerror="this.style.display='none'" />
+          <button type="button" onclick="cycleHeroBanner('todo')" class="hero-banner-switch" aria-label="切換行程情境照片" title="換一張照片">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <div class="hero-banner-content">
+            <p class="hero-banner-caption">從容安排，把時間留給重要的事。</p>
+          </div>
+        </div>
+
+        <!-- Add Todo / Schedule Form -->
+        <div class="paper-card p-4 space-y-3">
+          <input id="todo-text-input" type="text" placeholder="新增行程或待辦事項…"
+            onkeydown="if(event.key==='Enter') addTodoItem()"
+            class="paper-input" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="todo-date-input" type="date" class="paper-input px-2.5 tabular-nums" />
+            <input id="todo-time-input" type="time" class="paper-input px-2.5 tabular-nums" />
+          </div>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-3 text-[12px]" style="color: var(--text-secondary);">
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input type="radio" name="todo-kind" value="schedule" checked class="accent-[#2D4A3E]" />
+                <span>⭕️ 行程</span>
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input type="radio" name="todo-kind" value="todo" class="accent-[#2D4A3E]" />
+                <span>✅ 待辦</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-3 text-[12px]" style="color: var(--text-secondary);">
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input type="radio" name="todo-prio" value="normal" checked class="accent-[#2D4A3E]" />
+                <span>一般</span>
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer">
+                <input type="radio" name="todo-prio" value="high" class="accent-[#9B7A5B]" />
+                <span>重要</span>
+              </label>
+            </div>
+          </div>
+          <button type="button" onclick="addTodoItem()" class="btn-primary w-full py-2.5 text-[12.5px]">+ 加入清單</button>
+        </div>
+
+        <!-- Pending List -->
+        <div class="space-y-2.5">
+          <h2 class="font-serif-tc text-[14px] font-semibold tracking-[0.06em] px-0.5" style="color: var(--text-secondary);">進行中</h2>
+          <div id="todo-pending-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Done List -->
+        <div class="space-y-2.5">
+          <h2 class="font-serif-tc text-[14px] font-semibold tracking-[0.06em] px-0.5" style="color: var(--text-muted);">已完成</h2>
+          <div id="todo-done-list" class="space-y-2"></div>
+        </div>
+      </section>
+
       <!-- ===== VIEW 4: 藏書 (LIBRARY & HYREAD) ===== -->
       <section id="view-library" class="view-panel hidden space-y-5">
         <div class="flex items-end justify-between pt-2">
@@ -2590,7 +2773,7 @@
       const item = appState.journal.find(j => j.id === id);
       if (!item) return;
       const text = (document.getElementById('edit-journal-text').value || '').trim();
-      if (!text && !item.photo) {
+      if (!text && !getEntryPhotos(item).length) {
         showToast('內容不能為空');
         return;
       }
@@ -3798,9 +3981,11 @@
     async function confirmHyreadImport() {
       if (!hyreadImportBuffer.length) { showToast('沒有可匯入的內容'); return; }
       const today = todayISO();
+      const baseTs = Date.now();
       hyreadImportBuffer.forEach((it, idx) => {
         appState.readingNotes.unshift({
-          id: `rn_imp_${Date.now()}_${idx}`,
+          id: `rn_imp_${baseTs}_${idx}`,
+          createdAt: baseTs - idx,
           bookTitle: it.bookTitle,
           author: it.author,
           status: '正在閱讀',
@@ -3969,6 +4154,7 @@
       const scripture = document.getElementById('chant-name-select')?.value || '《金剛經》';
       const entry = {
         id: 'j_' + Date.now(),
+        createdAt: Date.now(),
         date: todayISO(),
         time: nowTime(),
         type: '文字',
