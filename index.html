@@ -953,7 +953,7 @@
             <h1 class="font-serif-tc text-[22px] font-semibold tracking-[0.06em]" style="color: var(--text);">行程</h1>
             <p class="text-[12px] mt-1" style="color: var(--text-muted);">安排日常行程與待辦事項</p>
           </div>
-          <a href="calshow://" class="btn-ghost px-3 py-1.5 text-[11.5px] shrink-0">📅 行事曆</a>
+          <a href="https://calendar.google.com/calendar/" target="_blank" rel="noopener" class="btn-ghost px-3 py-1.5 text-[11.5px] shrink-0">📅 Google 日曆</a>
         </div>
 
         <!-- Editorial Hero Banner -->
@@ -984,11 +984,11 @@
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-3 text-[12px]" style="color: var(--text-secondary);">
               <label class="flex items-center gap-1 cursor-pointer">
-                <input type="radio" name="todo-kind" value="schedule" checked class="accent-[#2D4A3E]" />
-                <span>⭕️ 行程</span>
+                <input type="radio" name="todo-kind" value="schedule" checked onchange="toggleTodoCalendarOption()" class="accent-[#2D4A3E]" />
+                <span>行程</span>
               </label>
               <label class="flex items-center gap-1 cursor-pointer">
-                <input type="radio" name="todo-kind" value="todo" class="accent-[#2D4A3E]" />
+                <input type="radio" name="todo-kind" value="todo" onchange="toggleTodoCalendarOption()" class="accent-[#2D4A3E]" />
                 <span>✅ 待辦</span>
               </label>
             </div>
@@ -1003,6 +1003,10 @@
               </label>
             </div>
           </div>
+          <label id="todo-add-calendar-wrap" class="flex items-center gap-2 text-[12px] cursor-pointer select-none" style="color: var(--secondary);">
+            <input id="todo-add-calendar-check" type="checkbox" class="accent-[#9B7A5B]" />
+            <span>加入時同步開啟 Google 日曆（+ 日曆）</span>
+          </label>
           <button type="button" onclick="addTodoItem()" class="btn-primary w-full py-2.5 text-[12.5px]">+ 加入清單</button>
         </div>
 
@@ -1592,7 +1596,7 @@
       </div>
       <div class="grid grid-cols-2 gap-2">
         <select id="edit-todo-kind" class="paper-input px-2">
-          <option value="schedule">⭕️ 行程</option>
+          <option value="schedule">行程</option>
           <option value="todo">✅ 待辦事項</option>
         </select>
         <select id="edit-todo-prio" class="paper-input px-2">
@@ -2346,7 +2350,7 @@
       const done = todos.filter(t => t.done).length;
       const dietCount = appState.diet.filter(d => d.date === today).length;
       const journalCount = appState.journal.filter(j => j.date === today).length;
-      const notesCount = appState.readingNotes.length;
+      const notesCount = appState.readingNotes.filter(n => n.date === today).length;
 
       const set = (id, text) => {
         const el = document.getElementById(id);
@@ -3065,7 +3069,7 @@
           time: t.time || '',
           createdAt: Number(t.createdAt) || 0,
           seq: idx,
-          label: isTodo ? '✅ 待辦事項' : '⭕️ 行程',
+          label: isTodo ? '✅ 待辦事項' : '行程',
           dotColor: t.prio === 'high' ? 'var(--danger)' : 'var(--secondary)',
           title: t.text,
           done: Boolean(t.done),
@@ -3178,13 +3182,12 @@
           const isHigh = it.prio === 'high';
           if (isHigh) cardStyle = 'border-left: 3px solid var(--secondary);';
           actionBtn = `<div class="flex items-center gap-2">
-            ${!it.isTodo ? `<button type="button" data-id="${esc(it.id)}" onclick="addTodoToGoogleCalendar(this.dataset.id)" class="text-[10.5px] px-2 py-0.5 rounded-full transition hover:opacity-80" style="background-color: var(--secondary-tint); color: var(--secondary);">+ 日曆</button>` : ''}
             <button type="button" data-id="${esc(it.id)}" onclick="toggleTodo(this.dataset.id)" class="text-[10.5px] px-2 py-0.5 rounded-full transition" style="background-color: ${it.done ? 'var(--primary-tint)' : 'var(--surface-subtle)'}; color: ${it.done ? 'var(--primary)' : 'var(--text-muted)'};">${it.done ? '已完成' : '標記完成'}</button>
             <button type="button" data-id="${esc(it.id)}" onclick="openTodoEditModal(this.dataset.id)" class="hover:opacity-70 underline" style="color: var(--primary);">編輯</button>
             <button type="button" data-id="${esc(it.id)}" onclick="deleteTodo(this.dataset.id)" class="hover:opacity-70" style="color: var(--text-muted);">刪除</button>
           </div>`;
           body = `<div class="text-[13.5px] flex items-center gap-1.5 flex-wrap ${it.done ? 'line-through opacity-65' : ''}" style="color: var(--text);">
-            <span>${it.isTodo ? '✅' : '⭕️'}</span>
+            ${it.isTodo ? `<span>✅</span>` : ''}
             ${isHigh ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full font-medium shrink-0" style="background-color: var(--secondary-tint); color: var(--secondary);">重要</span>` : ''}
             <span>${esc(it.title)}</span>
           </div>`;
@@ -3217,6 +3220,15 @@
     }
 
     // ---------- Todos ----------
+    function toggleTodoCalendarOption() {
+      const kind = document.querySelector('input[name="todo-kind"]:checked')?.value || 'schedule';
+      const wrap = document.getElementById('todo-add-calendar-wrap');
+      const chk = document.getElementById('todo-add-calendar-check');
+      const isSchedule = kind === 'schedule';
+      if (wrap) wrap.classList.toggle('hidden', !isSchedule);
+      if (!isSchedule && chk) chk.checked = false;
+    }
+
     async function addTodoItem() {
       const input = document.getElementById('todo-text-input');
       const text = (input?.value || '').trim();
@@ -3225,7 +3237,8 @@
       const time = document.getElementById('todo-time-input')?.value || '';
       const prio = document.querySelector('input[name="todo-prio"]:checked')?.value || 'normal';
       const kind = document.querySelector('input[name="todo-kind"]:checked')?.value || 'schedule';
-      appState.todos.unshift({
+      const addToCal = kind === 'schedule' && Boolean(document.getElementById('todo-add-calendar-check')?.checked);
+      const newTodo = {
         id: 't_' + Date.now(),
         createdAt: Date.now(),
         text,
@@ -3234,9 +3247,17 @@
         kind,
         done: false,
         date
-      });
+      };
+      appState.todos.unshift(newTodo);
+      if (addToCal) {
+        addTodoToGoogleCalendar(newTodo);
+      }
       await saveState();
       if (input) input.value = '';
+      const timeInput = document.getElementById('todo-time-input');
+      if (timeInput) timeInput.value = '';
+      const calChk = document.getElementById('todo-add-calendar-check');
+      if (calChk) calChk.checked = false;
       renderTodos();
       renderJournal();
       renderHomeStats();
@@ -3261,8 +3282,10 @@
       renderHomeStats();
     }
 
-    function addTodoToGoogleCalendar(id) {
-      const t = appState.todos.find(item => item.id === id);
+    function addTodoToGoogleCalendar(todoOrId) {
+      const t = typeof todoOrId === 'string'
+        ? appState.todos.find(item => item.id === todoOrId)
+        : todoOrId;
       if (!t) return;
       const dateStr = t.date || todayISO();
       const [y, m, d] = dateStr.split('-').map(Number);
@@ -3293,23 +3316,24 @@
         const isTodo = t.kind === 'todo';
         const isHigh = t.prio === 'high';
         return `
-        <div class="paper-card px-4 py-3 flex items-center justify-between gap-3" style="${isHigh && !t.done ? 'border-left: 3px solid var(--secondary); background-color: var(--surface);' : ''}">
-          <button type="button" data-id="${esc(t.id)}" onclick="toggleTodo(this.dataset.id)" class="flex items-center gap-3 min-w-0 flex-1 text-left">
-            <span class="todo-check ${t.done ? 'checked' : ''}" style="${isHigh && !t.done ? 'border-color: var(--secondary);' : ''}">
+        <div class="paper-card p-3.5 space-y-2" style="${isHigh && !t.done ? 'border-left: 3px solid var(--secondary); background-color: var(--surface);' : ''}">
+          <button type="button" data-id="${esc(t.id)}" onclick="toggleTodo(this.dataset.id)" class="flex items-start gap-3 w-full text-left">
+            <span class="todo-check mt-0.5 ${t.done ? 'checked' : ''}" style="${isHigh && !t.done ? 'border-color: var(--secondary);' : ''}">
               ${t.done ? `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
             </span>
             <div class="min-w-0 flex-1">
-              <div class="text-[13.5px] leading-snug flex items-center gap-1.5 flex-wrap ${t.done ? 'line-through opacity-55' : ''}" style="color: var(--text);">
-                <span class="text-[12px]">${isTodo ? '✅' : '⭕️'}</span>
+              <div class="text-[14px] leading-snug break-words flex items-center gap-1.5 flex-wrap ${t.done ? 'line-through opacity-55' : ''}" style="color: var(--text);">
+                ${isTodo ? `<span class="text-[12px]">✅</span>` : ''}
                 ${isHigh && !t.done ? `<span class="text-[10px] px-1.5 py-0.5 rounded-full font-medium shrink-0" style="background-color: var(--secondary-tint); color: var(--secondary);">重要</span>` : ''}
                 <span class="${isHigh && !t.done ? 'font-medium' : ''}">${esc(t.text)}</span>
               </div>
-              <div class="text-[11px] tabular-nums mt-0.5" style="color: var(--text-muted);">${esc(t.date || todayISO())}${t.time ? ` ${esc(t.time)}` : ''} · ${isTodo ? '待辦事項' : '行程'}</div>
+              <div class="text-[11px] tabular-nums mt-1" style="color: var(--text-muted);">${esc(t.date || todayISO())}${t.time ? ` ${esc(t.time)}` : ''} · ${isTodo ? '待辦事項' : '行程'}</div>
             </div>
           </button>
-          ${!isTodo ? `<button type="button" data-id="${esc(t.id)}" onclick="addTodoToGoogleCalendar(this.dataset.id)" class="text-[11px] shrink-0 px-2 py-1 rounded-full transition hover:opacity-80" style="background-color: var(--secondary-tint); color: var(--secondary);">+ 日曆</button>` : ''}
-          <button type="button" data-id="${esc(t.id)}" onclick="openTodoEditModal(this.dataset.id)" class="text-[11px] shrink-0 px-1.5 py-1 underline hover:opacity-70" style="color: var(--primary);">編輯</button>
-          <button type="button" data-id="${esc(t.id)}" onclick="deleteTodo(this.dataset.id)" class="text-[11px] shrink-0 px-1.5 py-1 hover:opacity-70" style="color: var(--text-muted);">刪除</button>
+          <div class="flex items-center justify-end gap-3 pt-1.5 hairline-t text-[11px]">
+            <button type="button" data-id="${esc(t.id)}" onclick="openTodoEditModal(this.dataset.id)" class="underline hover:opacity-70" style="color: var(--primary);">編輯</button>
+            <button type="button" data-id="${esc(t.id)}" onclick="deleteTodo(this.dataset.id)" class="hover:opacity-70" style="color: var(--text-muted);">刪除</button>
+          </div>
         </div>
       `;
       };
